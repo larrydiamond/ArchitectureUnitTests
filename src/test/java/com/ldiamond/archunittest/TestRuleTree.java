@@ -171,8 +171,8 @@ class TestRuleTree {
         assertNoEmptyGroups(root);
         assertEquals(ArchitectureRule.values().length, root.getRuleCount());
         List<String> versions = root.getChildren().stream().map(RuleTreeNode::getId).collect(Collectors.toList());
-        assertEquals(List.of("5.1.0", "5.0.0", "4.0.2", "4.0.0", "2.0.0", "1.0.0"), versions);
-        assertEquals("Since 5.1.0", root.getChildren().get(0).getLabel());
+        assertEquals(List.of("5.2.0", "5.1.0", "5.0.0", "4.0.2", "4.0.0", "2.0.0", "1.0.0"), versions);
+        assertEquals("Since 5.2.0", root.getChildren().get(0).getLabel());
         leaves(root).forEach((rule, paths) -> assertEquals(List.of(List.of(rule.getSince())), paths, rule.name()));
     }
 

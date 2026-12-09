@@ -13,7 +13,7 @@ plugins {
 }
 
 group = 'com.ldiamond'
-version = '5.1.0'
+version = '5.2.0_snapshot'
 // Built and tested with JDK 25, but compiled to Java 17 bytecode against the Java 17 API so consumers on Java 17 keep working
 java {
     toolchain {
@@ -52,6 +52,10 @@ dependencies {
     testCompileOnly 'org.springframework:spring-web:7.0.9'
     testCompileOnly 'org.springframework:spring-tx:7.0.9'
     testImplementation 'jakarta.persistence:jakarta.persistence-api:3.2.0'
+
+    // Needed to test the OPTIONAL_NOT_NULLABLE rules (spring-core and jspecify arrive transitively)
+    testCompileOnly 'jakarta.annotation:jakarta.annotation-api:3.0.0'
+    testCompileOnly 'com.google.code.findbugs:jsr305:3.0.2'
 
     // Needed to test Guava rules
     testImplementation("com.google.guava:guava:33.7.2-jre")

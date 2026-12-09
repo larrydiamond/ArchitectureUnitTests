@@ -244,20 +244,26 @@ public enum ArchitectureRule {
     /**
      * Optional methods should return Empty and not be nullable.
      */
-    OPTIONAL_NOT_NULLABLE(noMethods().that().areAnnotatedWith("jakarta.annotation.Nullable").should().haveRawReturnType(Predicates.annotatedWith("java.util.Optional")).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE Optional methods should return Optional.empty not null"),
+    OPTIONAL_NOT_NULLABLE(noMethods().that().areAnnotatedWith("jakarta.annotation.Nullable").should().haveRawReturnType(java.util.Optional.class).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE Optional methods should return Optional.empty not null"),
             RuleCategory.NULL_SAFETY, "1.0.0", RuleTag.NULL_SAFETY, RuleTag.JAKARTA),
 
     /**
      * Optional methods should return Empty and not be nullable.
      */
-    OPTIONAL_NOT_NULLABLE_JAVAX(noMethods().that().areAnnotatedWith("javax.annotation.Nullable").should().haveRawReturnType(Predicates.annotatedWith("java.util.Optional")).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE_JAVAX Optional methods should return Optional.empty not null"),
+    OPTIONAL_NOT_NULLABLE_JAVAX(noMethods().that().areAnnotatedWith("javax.annotation.Nullable").should().haveRawReturnType(java.util.Optional.class).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE_JAVAX Optional methods should return Optional.empty not null"),
             RuleCategory.NULL_SAFETY, "1.0.0", RuleTag.NULL_SAFETY, RuleTag.JAVAX),
 
     /**
      * Optional methods should return Empty and not be nullable.
      */
-    OPTIONAL_NOT_NULLABLE_JSPECIFY(noMethods().that().areAnnotatedWith("org.jspecify.annotations.Nullable").should().haveRawReturnType(Predicates.annotatedWith("java.util.Optional")).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE_JSPECIFY Optional methods should return Optional.empty not null"),
+    OPTIONAL_NOT_NULLABLE_JSPECIFY(noMethods().that(haveReturnTypeUseAnnotatedWith("org.jspecify.annotations.Nullable")).should().haveRawReturnType(java.util.Optional.class).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE_JSPECIFY Optional methods should return Optional.empty not null"),
             RuleCategory.NULL_SAFETY, "1.0.0", RuleTag.NULL_SAFETY, RuleTag.JSPECIFY),
+
+    /**
+     * Optional methods should return Empty and not be nullable.
+     */
+    OPTIONAL_NOT_NULLABLE_SPRING(noMethods().that().areAnnotatedWith("org.springframework.lang.Nullable").should().haveRawReturnType(java.util.Optional.class).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE_SPRING Optional methods should return Optional.empty not null"),
+            RuleCategory.NULL_SAFETY, "5.2.0", RuleTag.NULL_SAFETY, RuleTag.SPRING),
 
     /**
      * JUnit 5 tests are ignored if they are static
@@ -406,6 +412,25 @@ public enum ArchitectureRule {
         // ArchUnit's own areAnnotatedWith() reads "that are annotated with", keep the same wording
         return noMethods().that(annotated.as("are %s", annotated.getDescription()))
                 .should(beCalledByAnyMethodInTheSameClass()).allowEmptyShould(true).because(because);
+    }
+
+    /*
+     * Matches methods whose return type carries the given TYPE_USE annotation, such as JSpecify's @Nullable.
+     * ArchUnit does not import type annotations, so this falls back to reflection; that only works for annotations with runtime retention.
+     * A method whose class cannot be loaded is treated as not matching.
+     */
+    static DescribedPredicate<JavaMethod> haveReturnTypeUseAnnotatedWith(String annotationClassName) {
+        return new DescribedPredicate<>("have return type annotated with @" + annotationClassName.substring(annotationClassName.lastIndexOf('.') + 1)) {
+            @Override
+            public boolean test(JavaMethod javaMethod) {
+                try {
+                    return Arrays.stream(javaMethod.reflect().getAnnotatedReturnType().getAnnotations())
+                            .anyMatch(annotation -> annotation.annotationType().getName().equals(annotationClassName));
+                } catch (RuntimeException | LinkageError e) {
+                    return false;
+                }
+            }
+        };
     }
 
     /*
