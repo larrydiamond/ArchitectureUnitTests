@@ -13,7 +13,7 @@ plugins {
 }
 
 group = 'com.ldiamond'
-version = '5.2.0_snapshot'
+version = '6.0.0_snapshot'
 // Built and tested with JDK 25, but compiled to Java 17 bytecode against the Java 17 API so consumers on Java 17 keep working
 java {
     toolchain {

@@ -263,7 +263,7 @@ public enum ArchitectureRule {
      * Optional methods should return Empty and not be nullable.
      */
     OPTIONAL_NOT_NULLABLE_SPRING(noMethods().that().areAnnotatedWith("org.springframework.lang.Nullable").should().haveRawReturnType(java.util.Optional.class).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE_SPRING Optional methods should return Optional.empty not null"),
-            RuleCategory.NULL_SAFETY, "5.2.0", RuleTag.NULL_SAFETY, RuleTag.SPRING),
+            RuleCategory.NULL_SAFETY, "6.0.0", RuleTag.NULL_SAFETY, RuleTag.SPRING),
 
     /**
      * JUnit 5 tests are ignored if they are static
