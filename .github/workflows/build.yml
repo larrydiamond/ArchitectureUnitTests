@@ -34,6 +34,8 @@ jobs:
   # The library is compiled to Java 17 bytecode; prove the tests pass on every supported Java, not only the build JDK
   test:
     name: Test on JDK ${{ matrix.java }}
+    # Run after build rather than alongside it, so four jobs do not hit Maven Central at once and get rate limited (429)
+    needs: build
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -59,6 +61,7 @@ jobs:
   # Mutation testing checks that the tests actually catch changes to the code, not just that they cover it
   mutation:
     name: Mutation testing (PIT)
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
