@@ -21,15 +21,24 @@ package com.ldiamond.archunittest;
 
 import org.junit.jupiter.api.Test;
 
+import com.tngtech.archunit.base.DescribedPredicate;
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.domain.JavaMethod;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+
 import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class TestArchitectureUnitTest {
-    @Test
-    void testPackageFailsRuleset() {
-        AssertionError ae = assertThrowsExactly(AssertionError.class, () -> ArchitectureUnitTest.testArchitecture("com.ldiamond.archunittest.testpackage"));
+    private static final List<ArchitectureRule> OPTIONAL_NOT_NULLABLE_RULES = List.of(ArchitectureRule.OPTIONAL_NOT_NULLABLE,
+            ArchitectureRule.OPTIONAL_NOT_NULLABLE_JAVAX, ArchitectureRule.OPTIONAL_NOT_NULLABLE_JSPECIFY, ArchitectureRule.OPTIONAL_NOT_NULLABLE_SPRING);
+
+    @Test void testpackageFailsRuleset () {
+        AssertionError ae = assertThrowsExactly (AssertionError.class, () -> {
+            ArchitectureUnitTest.testArchitecture("com.ldiamond.archunittest.testpackage");
+        });
         assertTrue(ae.toString().contains("Architecture Violation [Priority: MEDIUM] - Rule 'no classes should call constructor Vector.<init>(), because Use ArrayList instead of Vector because Arraylist is unsynchronized and faster' was violated (1 times):"));
         assertTrue(ae.toString().contains("Constructor <com.ldiamond.archunittest.testpackage.ClassWithViolationsUnderTest.<init>()> calls constructor <java.util.Vector.<init>()> in (ClassWithViolationsUnderTest.java:26)"));
         assertTrue(ae.toString().contains("Architecture Violation [Priority: MEDIUM] - Rule 'no classes should call constructor Hashtable.<init>(), because Use HashMap instead of HashTable because HashMap is unsynchronized and faster' was violated (1 times):"));
@@ -318,5 +327,28 @@ class TestArchitectureUnitTest {
 
     @Test void testApacheCommonsLang3TupleNotUsedDoesNotFailRuleset() { // positive test for DO_NOT_CONSTRUCT_APACHE_COMMONS_LANG3_TUPLE_CLASSES
         ArchitectureUnitTest.testArchitecture("com.ldiamond.archunittest.commonslang3tuple.good");
+    }
+
+    @Test void testNullableOptionalFailsRuleset() { // negative test for OPTIONAL_NOT_NULLABLE, OPTIONAL_NOT_NULLABLE_JAVAX, OPTIONAL_NOT_NULLABLE_JSPECIFY, OPTIONAL_NOT_NULLABLE_SPRING
+        JavaClasses classes = new ClassFileImporter().importPackages("com.ldiamond.archunittest.optionalnullable.bad");
+        for (ArchitectureRule rule : OPTIONAL_NOT_NULLABLE_RULES) {
+            AssertionError ae = assertThrowsExactly(AssertionError.class, () -> rule.getRule().check(classes), rule.name());
+            assertTrue(ae.getMessage().contains(rule.name() + " Optional methods should return Optional.empty not null"), rule.name());
+            assertTrue(ae.getMessage().contains("was violated (1 times)"), rule.name() + ": " + ae.getMessage());
+        }
+    }
+
+    @Test void testNonNullableOptionalDoesNotFailRuleset() { // positive test for OPTIONAL_NOT_NULLABLE, OPTIONAL_NOT_NULLABLE_JAVAX, OPTIONAL_NOT_NULLABLE_JSPECIFY, OPTIONAL_NOT_NULLABLE_SPRING
+        assertDoesNotThrow(() -> ArchitectureUnitTest.testArchitecture("com.ldiamond.archunittest.optionalnullable.good"));
+    }
+
+    @Test void testReturnTypeUsePredicate() {
+        DescribedPredicate<JavaMethod> predicate = ArchitectureRule.haveReturnTypeUseAnnotatedWith("org.jspecify.annotations.Nullable");
+        assertEquals("have return type annotated with @Nullable", predicate.getDescription());
+        JavaClasses classes = new ClassFileImporter().importPackages("com.ldiamond.archunittest.optionalnullable");
+        assertTrue(predicate.test(classes.get("com.ldiamond.archunittest.optionalnullable.bad.JSpecifyNullableOptional").getMethod("find")));
+        assertFalse(predicate.test(classes.get("com.ldiamond.archunittest.optionalnullable.bad.SpringNullableOptional").getMethod("find")));
+        assertFalse(predicate.test(classes.get("com.ldiamond.archunittest.optionalnullable.good.GoodOptionalUsage").getMethod("find")));
+        assertFalse(predicate.test(classes.get("com.ldiamond.archunittest.optionalnullable.good.GoodOptionalUsage").getMethod("findNonNull")));
     }
 }
