@@ -1,0 +1,19 @@
+build.gradle
+  s_c023062a07a6a4::t_a1340f95a68cc6 9,151-218
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b47d9c43e9b84a2dea0ec1c9926a2040b95a4119",
+  "prompts": {},
+  "sessions": {
+    "s_c023062a07a6a4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "075795f1-83e7-4c64-a332-eef3d1859dd0",
+        "model": "unknown"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
