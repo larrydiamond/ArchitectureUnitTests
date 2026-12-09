@@ -1,0 +1,58 @@
+build.gradle
+  s_c023062a07a6a4::t_7c890bf81cf151 56-59
+  h_bb8abe7e00e0ce 16
+src/test/java/com/ldiamond/archunittest/optionalnullable/bad/JSpecifyNullableOptional.java
+  s_c023062a07a6a4::t_7c890bf81cf151 1-10
+src/test/java/com/ldiamond/archunittest/optionalnullable/bad/JavaxNullableOptional.java
+  s_c023062a07a6a4::t_7c890bf81cf151 1-10
+src/test/java/com/ldiamond/archunittest/TestRuleTree.java
+  s_c023062a07a6a4::t_e5167229217b05 174-175
+src/test/java/com/ldiamond/archunittest/optionalnullable/bad/JakartaNullableOptional.java
+  s_c023062a07a6a4::t_7c890bf81cf151 1-10
+README.md
+  s_c023062a07a6a4::t_e5167229217b05 169
+src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java
+  s_c023062a07a6a4::t_7c890bf81cf151 25,27-28,30,408-409,411-417,420-421
+  s_c023062a07a6a4::t_2ffc962e1844e9 24,26,422-430
+  s_64b588b886a73f::t_e3ddc00cd79d0a 407,410,418-419,432
+  s_c023062a07a6a4::t_cd1f87e2837e9a 431
+src/main/java/com/ldiamond/archunittest/ArchitectureRule.java
+  s_c023062a07a6a4::t_e5167229217b05 263-264,266-267
+  s_c023062a07a6a4::t_3ad1619cc2d066 259,417-433
+  s_c023062a07a6a4::t_53e5a34732e65b 247,253,265
+  s_c023062a07a6a4::t_5b225903ef6cc3 262,434-435
+src/test/java/com/ldiamond/archunittest/optionalnullable/bad/SpringNullableOptional.java
+  s_c023062a07a6a4::t_7c890bf81cf151 1-10
+src/test/java/com/ldiamond/archunittest/optionalnullable/good/GoodOptionalUsage.java
+  s_c023062a07a6a4::t_cd1f87e2837e9a 10-14
+  s_c023062a07a6a4::t_7c890bf81cf151 1-9,15-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c5e6eb14a9ef0a020cecd254361231b1fa0b1111",
+  "prompts": {},
+  "humans": {
+    "h_bb8abe7e00e0ce": {
+      "author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  },
+  "sessions": {
+    "s_64b588b886a73f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a48bdbf6-a1e3-4f76-b4bd-1f53ced64aae",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    },
+    "s_c023062a07a6a4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "075795f1-83e7-4c64-a332-eef3d1859dd0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
