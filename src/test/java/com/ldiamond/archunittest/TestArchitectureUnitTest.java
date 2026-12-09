@@ -32,6 +32,9 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TestArchitectureUnitTest {
+    private static final List<ArchitectureRule> OPTIONAL_NOT_NULLABLE_RULES = List.of(ArchitectureRule.OPTIONAL_NOT_NULLABLE,
+            ArchitectureRule.OPTIONAL_NOT_NULLABLE_JAVAX, ArchitectureRule.OPTIONAL_NOT_NULLABLE_JSPECIFY, ArchitectureRule.OPTIONAL_NOT_NULLABLE_SPRING);
+
     @Test void testpackageFailsRuleset () {
         AssertionError ae = assertThrowsExactly (AssertionError.class, () -> {
             ArchitectureUnitTest.testArchitecture("com.ldiamond.archunittest.testpackage");
@@ -405,9 +408,6 @@ class TestArchitectureUnitTest {
         ArchitectureUnitTest.testArchitecture("com.ldiamond.archunittest.commonslang3tuple.good");
     }
 
-    private static final List<ArchitectureRule> OPTIONAL_NOT_NULLABLE_RULES = List.of(ArchitectureRule.OPTIONAL_NOT_NULLABLE,
-            ArchitectureRule.OPTIONAL_NOT_NULLABLE_JAVAX, ArchitectureRule.OPTIONAL_NOT_NULLABLE_JSPECIFY, ArchitectureRule.OPTIONAL_NOT_NULLABLE_SPRING);
-
     @Test void testNullableOptionalFailsRuleset() { // negative test for OPTIONAL_NOT_NULLABLE, OPTIONAL_NOT_NULLABLE_JAVAX, OPTIONAL_NOT_NULLABLE_JSPECIFY, OPTIONAL_NOT_NULLABLE_SPRING
         JavaClasses classes = new ClassFileImporter().importPackages("com.ldiamond.archunittest.optionalnullable.bad");
         for (ArchitectureRule rule : OPTIONAL_NOT_NULLABLE_RULES) {
@@ -418,7 +418,7 @@ class TestArchitectureUnitTest {
     }
 
     @Test void testNonNullableOptionalDoesNotFailRuleset() { // positive test for OPTIONAL_NOT_NULLABLE, OPTIONAL_NOT_NULLABLE_JAVAX, OPTIONAL_NOT_NULLABLE_JSPECIFY, OPTIONAL_NOT_NULLABLE_SPRING
-        ArchitectureUnitTest.testArchitecture("com.ldiamond.archunittest.optionalnullable.good");
+        assertDoesNotThrow(() -> ArchitectureUnitTest.testArchitecture("com.ldiamond.archunittest.optionalnullable.good"));
     }
 
     @Test void testReturnTypeUsePredicate() {
