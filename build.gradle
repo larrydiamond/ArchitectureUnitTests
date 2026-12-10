@@ -6,7 +6,7 @@ plugins {
     id "org.sonarqube" version "7.5.0.8588"
 	id "org.owasp.dependencycheck" version "13.0.0"
     // Pinned below latest.release: 7.40.0/7.41.0 depend on rewrite-bom 8.91.0, which isn't published to Maven Central yet
-    id("org.openrewrite.rewrite") version("7.39.0")
+    id("org.openrewrite.rewrite") version("7.39.0") apply false
 	id 'se.patrikerdes.use-latest-versions' version '0.2.19'
     id 'io.github.ben-manes.versions' version '0.67.0'
 	id 'info.solidsoft.pitest' version '1.19.0'
@@ -62,12 +62,6 @@ dependencies {
 
     // Needed to test the Apache Commons Lang3 tuple rule
     testImplementation("org.apache.commons:commons-lang3:3.21.0")
-
-    rewrite("org.openrewrite.recipe:rewrite-migrate-java:3.42.1")
-    rewrite("org.openrewrite.recipe:rewrite-rewrite:0.30.0")
-    rewrite("org.openrewrite.recipe:rewrite-spring:6.37.1")
-    rewrite("org.openrewrite.recipe:rewrite-static-analysis:2.41.1")
-    rewrite("org.openrewrite.recipe:rewrite-testing-frameworks:3.44.0")
 }
 
 // ./gradlew test -PtestJdk=17 runs the tests on another JDK, to prove the Java 17 bytecode works on every supported Java
@@ -154,60 +148,74 @@ sonar {
     }
 }
 
-// gradle rewriteRun
-rewrite {
-	activeRecipe("org.openrewrite.java.testing.archunit.ArchUnit0to1Migration")
-	activeRecipe("org.openrewrite.java.testing.cleanup.AssertEqualsBooleanToAssertBoolean")
-	activeRecipe("org.openrewrite.java.testing.cleanup.AssertEqualsNullToAssertNull")
-	activeRecipe("org.openrewrite.java.testing.cleanup.AssertFalseEqualsToAssertNotEquals")
-	activeRecipe("org.openrewrite.java.testing.cleanup.AssertFalseNegationToAssertTrue")
-	activeRecipe("org.openrewrite.java.testing.cleanup.AssertFalseNullToAssertNotNull")
-	activeRecipe("org.openrewrite.java.testing.cleanup.AssertLiteralBooleanToFailRecipes")
-	activeRecipe("org.openrewrite.java.testing.cleanup.AssertNotEqualsBooleanToAssertBoolean")
-	activeRecipe("org.openrewrite.java.testing.cleanup.AssertTrueComparisonToAssertEquals")
-	activeRecipe("org.openrewrite.java.testing.cleanup.AssertTrueEqualsToAssertEquals")
-	activeRecipe("org.openrewrite.java.testing.cleanup.AssertTrueNegationToAssertFalse")
-	activeRecipe("org.openrewrite.java.testing.cleanup.AssertTrueNullToAssertNull")
-	activeRecipe("org.openrewrite.java.testing.junit5.CleanupAssertions")
-	activeRecipe("org.openrewrite.java.testing.junit5.RemoveTryCatchFailBlocks")
-	
-	activeRecipe("org.openrewrite.staticanalysis.AtomicPrimitiveEqualsUsesGet")
-	activeRecipe("org.openrewrite.staticanalysis.BooleanChecksNotInverted")
-	activeRecipe("org.openrewrite.staticanalysis.BufferedWriterCreationRecipes")
-	activeRecipe("org.openrewrite.staticanalysis.CaseInsensitiveComparisonsDoNotChangeCase")
-	activeRecipe("org.openrewrite.staticanalysis.CatchClauseOnlyRethrows")
-	activeRecipe("org.openrewrite.staticanalysis.NoEmptyCollectionWithRawType")
-	activeRecipe("org.openrewrite.staticanalysis.EqualsAvoidsNull")
-	activeRecipe("org.openrewrite.staticanalysis.IndexOfReplaceableByContains")
-	activeRecipe("org.openrewrite.staticanalysis.IsEmptyCallOnCollections")
-	activeRecipe("org.openrewrite.staticanalysis.ReplaceThreadRunWithThreadStart")
-	activeRecipe("org.openrewrite.staticanalysis.ReplaceWeekYearWithYear")
-	activeRecipe("org.openrewrite.staticanalysis.StringLiteralEquality")
-	activeRecipe("org.openrewrite.staticanalysis.UnnecessaryPrimitiveAnnotations")
-	activeRecipe("org.openrewrite.staticanalysis.WriteOctalValuesAsDecimal")
+// OpenRewrite is applied only when a rewrite task is requested (e.g. ./gradlew rewriteRun or rewriteDryRun),
+// so normal builds don't resolve the recipe libraries from Maven Central.
+// Rewrite tasks are therefore not listed by ./gradlew tasks, and abbreviated task names such as rR are not recognised.
+if (gradle.startParameter.taskNames.any { it.contains('rewrite') }) {
+	apply plugin: 'org.openrewrite.rewrite'
 
-	activeRecipe("org.openrewrite.java.migrate.CastArraysAsListToList")
-	activeRecipe("org.openrewrite.java.migrate.guava.NoGuavaJava11")
-	activeRecipe("org.openrewrite.java.migrate.guava.NoGuavaDirectExecutor")
-	activeRecipe("org.openrewrite.java.migrate.guava.NoGuavaListsNewArrayList")
-	activeRecipe("org.openrewrite.java.migrate.guava.NoGuavaMapsNewHashMap")
-	activeRecipe("org.openrewrite.java.migrate.guava.PreferJavaUtilCollectionsSynchronizedNavigableMap")
-	activeRecipe("org.openrewrite.java.migrate.guava.PreferJavaUtilOptional")
-	activeRecipe("org.openrewrite.java.migrate.jacoco.UpgradeJaCoCo")
-	activeRecipe("org.openrewrite.java.migrate.lang.StringRulesRecipes")
-	activeRecipe("org.openrewrite.java.migrate.lang.UseStringIsEmptyRecipe")
-	activeRecipe("org.openrewrite.java.migrate.ThreadStopDestroy")
-	activeRecipe("org.openrewrite.java.migrate.util.IteratorNext")
-	activeRecipe("org.openrewrite.java.migrate.util.JavaUtilAPIs")
-	activeRecipe("org.openrewrite.java.migrate.util.ListFirstAndLast")
-	activeRecipe("org.openrewrite.java.migrate.util.OptionalNotEmptyToIsPresent")
-	activeRecipe("org.openrewrite.java.migrate.util.OptionalNotPresentToIsEmpty")
-	activeRecipe("org.openrewrite.java.migrate.util.OptionalStreamRecipe")
-	activeRecipe("org.openrewrite.java.migrate.util.UseEnumSetOf")
-	activeRecipe("org.openrewrite.java.migrate.util.UseLocaleOf")
-	activeRecipe("org.openrewrite.java.migrate.util.UseMapOf")
+	dependencies {
+		rewrite("org.openrewrite.recipe:rewrite-migrate-java:3.42.1")
+		rewrite("org.openrewrite.recipe:rewrite-rewrite:0.30.0")
+		rewrite("org.openrewrite.recipe:rewrite-spring:6.37.1")
+		rewrite("org.openrewrite.recipe:rewrite-static-analysis:2.41.1")
+		rewrite("org.openrewrite.recipe:rewrite-testing-frameworks:3.44.0")
+	}
 
-	setExportDatatables(true)
+	rewrite {
+		activeRecipe("org.openrewrite.java.testing.archunit.ArchUnit0to1Migration")
+		activeRecipe("org.openrewrite.java.testing.cleanup.AssertEqualsBooleanToAssertBoolean")
+		activeRecipe("org.openrewrite.java.testing.cleanup.AssertEqualsNullToAssertNull")
+		activeRecipe("org.openrewrite.java.testing.cleanup.AssertFalseEqualsToAssertNotEquals")
+		activeRecipe("org.openrewrite.java.testing.cleanup.AssertFalseNegationToAssertTrue")
+		activeRecipe("org.openrewrite.java.testing.cleanup.AssertFalseNullToAssertNotNull")
+		activeRecipe("org.openrewrite.java.testing.cleanup.AssertLiteralBooleanToFailRecipes")
+		activeRecipe("org.openrewrite.java.testing.cleanup.AssertNotEqualsBooleanToAssertBoolean")
+		activeRecipe("org.openrewrite.java.testing.cleanup.AssertTrueComparisonToAssertEquals")
+		activeRecipe("org.openrewrite.java.testing.cleanup.AssertTrueEqualsToAssertEquals")
+		activeRecipe("org.openrewrite.java.testing.cleanup.AssertTrueNegationToAssertFalse")
+		activeRecipe("org.openrewrite.java.testing.cleanup.AssertTrueNullToAssertNull")
+		activeRecipe("org.openrewrite.java.testing.junit5.CleanupAssertions")
+		activeRecipe("org.openrewrite.java.testing.junit5.RemoveTryCatchFailBlocks")
+
+		activeRecipe("org.openrewrite.staticanalysis.AtomicPrimitiveEqualsUsesGet")
+		activeRecipe("org.openrewrite.staticanalysis.BooleanChecksNotInverted")
+		activeRecipe("org.openrewrite.staticanalysis.BufferedWriterCreationRecipes")
+		activeRecipe("org.openrewrite.staticanalysis.CaseInsensitiveComparisonsDoNotChangeCase")
+		activeRecipe("org.openrewrite.staticanalysis.CatchClauseOnlyRethrows")
+		activeRecipe("org.openrewrite.staticanalysis.NoEmptyCollectionWithRawType")
+		activeRecipe("org.openrewrite.staticanalysis.EqualsAvoidsNull")
+		activeRecipe("org.openrewrite.staticanalysis.IndexOfReplaceableByContains")
+		activeRecipe("org.openrewrite.staticanalysis.IsEmptyCallOnCollections")
+		activeRecipe("org.openrewrite.staticanalysis.ReplaceThreadRunWithThreadStart")
+		activeRecipe("org.openrewrite.staticanalysis.ReplaceWeekYearWithYear")
+		activeRecipe("org.openrewrite.staticanalysis.StringLiteralEquality")
+		activeRecipe("org.openrewrite.staticanalysis.UnnecessaryPrimitiveAnnotations")
+		activeRecipe("org.openrewrite.staticanalysis.WriteOctalValuesAsDecimal")
+
+		activeRecipe("org.openrewrite.java.migrate.CastArraysAsListToList")
+		activeRecipe("org.openrewrite.java.migrate.guava.NoGuavaJava11")
+		activeRecipe("org.openrewrite.java.migrate.guava.NoGuavaDirectExecutor")
+		activeRecipe("org.openrewrite.java.migrate.guava.NoGuavaListsNewArrayList")
+		activeRecipe("org.openrewrite.java.migrate.guava.NoGuavaMapsNewHashMap")
+		activeRecipe("org.openrewrite.java.migrate.guava.PreferJavaUtilCollectionsSynchronizedNavigableMap")
+		activeRecipe("org.openrewrite.java.migrate.guava.PreferJavaUtilOptional")
+		activeRecipe("org.openrewrite.java.migrate.jacoco.UpgradeJaCoCo")
+		activeRecipe("org.openrewrite.java.migrate.lang.StringRulesRecipes")
+		activeRecipe("org.openrewrite.java.migrate.lang.UseStringIsEmptyRecipe")
+		activeRecipe("org.openrewrite.java.migrate.ThreadStopDestroy")
+		activeRecipe("org.openrewrite.java.migrate.util.IteratorNext")
+		activeRecipe("org.openrewrite.java.migrate.util.JavaUtilAPIs")
+		activeRecipe("org.openrewrite.java.migrate.util.ListFirstAndLast")
+		activeRecipe("org.openrewrite.java.migrate.util.OptionalNotEmptyToIsPresent")
+		activeRecipe("org.openrewrite.java.migrate.util.OptionalNotPresentToIsEmpty")
+		activeRecipe("org.openrewrite.java.migrate.util.OptionalStreamRecipe")
+		activeRecipe("org.openrewrite.java.migrate.util.UseEnumSetOf")
+		activeRecipe("org.openrewrite.java.migrate.util.UseLocaleOf")
+		activeRecipe("org.openrewrite.java.migrate.util.UseMapOf")
+
+		setExportDatatables(true)
+	}
 }
 
 ext.isReleaseVersion = !version.endsWith("SNAPSHOT")
