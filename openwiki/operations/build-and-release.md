@@ -69,7 +69,7 @@ Key settings in `build.gradle`:
 | Job | Runs | Command |
 |---|---|---|
 | `build` — Build and analyze (JDK 25) | first | `./gradlew build sonar --info` with the `SONAR_TOKEN` secret. Full git history (`fetch-depth: 0`) for Sonar's new-code analysis; caches `~/.sonar/cache` |
-| `test` — Test on JDK 17 and 21 (matrix, `fail-fast: false`) | after `build` | `./gradlew test -PtestJdk=<17|21>`, with JDK 25 also installed for compiling |
+| `test` — Test on JDK 17 and 21 (matrix, `fail-fast: false`) | after `build` | `./gradlew test -PtestJdk=17` (or `=21`), with JDK 25 also installed for compiling |
 | `mutation` — PIT | after `build` | `./gradlew pitest`, uploading `build/reports/pitest/` as the `pitest-report` artifact even when it fails |
 
 The `test` and `mutation` jobs declare `needs: build`. They start only after `build` succeeds, rather than four jobs resolving dependencies at the same moment, which had triggered HTTP 429 rate limiting from Maven Central. If `build` fails (including the Sonar step), those jobs are skipped.
