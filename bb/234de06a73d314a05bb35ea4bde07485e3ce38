@@ -1,0 +1,21 @@
+src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java
+  s_c023062a07a6a4::t_daf5588fac4eab 23,359-360,363-368
+  s_c023062a07a6a4::t_3bf3396dc2c6a7 30-33,361-362
+  s_c023062a07a6a4::t_83966c46334490 369
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bb234de06a73d314a05bb35ea4bde07485e3ce38",
+  "prompts": {},
+  "sessions": {
+    "s_c023062a07a6a4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "075795f1-83e7-4c64-a332-eef3d1859dd0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
