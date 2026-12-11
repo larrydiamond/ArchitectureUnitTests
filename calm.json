@@ -2,11 +2,213 @@
   "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
   "nodes": [
     {
+      "unique-id": "maintainer",
+      "node-type": "actor",
+      "name": "Library maintainer",
+      "description": "Adds and refines rules, builds and publishes the library, and generates the rules tree report."
+    },
+    {
+      "unique-id": "consumer-project-test-suite",
+      "node-type": "system",
+      "name": "Consumer project test suite",
+      "description": "A JUnit test in a project that uses the library. It calls ArchitectureUnitTest.testArchitecture with its own packages, optionally excluding rules that do not fit, so the project's architecture is checked on every test run."
+    },
+    {
       "unique-id": "architecture-unit-tests-library",
       "node-type": "system",
       "name": "Architecture Unit Tests Library",
-      "description": "Java library (com.ldiamond:architectureunittests) that bundles an opinionated set of common-sense ArchUnit rules so projects can enforce their architecture from a single unit test call, with support for excluding rules that do not fit a project."
+      "description": "Java library (com.ldiamond:architectureunittests) that bundles an opinionated set of common-sense ArchUnit rules so projects can enforce their architecture from a single unit test call, with support for excluding rules that do not fit a project. Compiled to Java 17 bytecode so it works on Java 17 and later."
+    },
+    {
+      "unique-id": "architecture-unit-test-entry-point",
+      "node-type": "service",
+      "name": "ArchitectureUnitTest",
+      "description": "Public entry point. testArchitecture imports the given packages' classes, checks every rule that is not excluded, and throws one AssertionError listing all violations so a single test reports every problem at once."
+    },
+    {
+      "unique-id": "architecture-rule-catalog",
+      "node-type": "service",
+      "name": "ArchitectureRule catalog",
+      "description": "The ArchitectureRule enum: each rule pairs an ArchUnit rule with metadata (a RuleCategory, the version that introduced it, and RuleTags), so the set of rules and how they are grouped live in one place."
+    },
+    {
+      "unique-id": "rule-tree-report-generator",
+      "node-type": "service",
+      "name": "Rules tree report generator",
+      "description": "RuleTree and RuleTreeReport build navigable views of the rule catalog by category, tag and version from the rule metadata. Run through the rulesTree Gradle task."
+    },
+    {
+      "unique-id": "rules-tree-report",
+      "node-type": "data-asset",
+      "name": "Rules tree report",
+      "description": "Generated index.html and rules-tree.json under build/reports/rules-tree that let people browse every rule by category, tag and the version that introduced it."
+    },
+    {
+      "unique-id": "archunit",
+      "node-type": "system",
+      "name": "ArchUnit",
+      "description": "Open-source Java architecture testing library (com.tngtech.archunit:archunit-junit5). The library's only runtime dependency: it imports compiled classes and evaluates the rules."
+    },
+    {
+      "unique-id": "maven-central",
+      "node-type": "system",
+      "name": "Maven Central",
+      "description": "Public Maven repository. Releases are published through Sonatype OSSRH, and consumer projects and CI builds resolve dependencies from it."
+    },
+    {
+      "unique-id": "github-actions-ci",
+      "node-type": "system",
+      "name": "GitHub Actions CI",
+      "description": "The build workflow, run on pushes to main and on pull requests: builds with JDK 25 and enforces coverage, re-runs the tests on JDK 17 and 21, and runs PIT mutation testing. The test and mutation jobs wait for the build job to limit load on Maven Central."
+    },
+    {
+      "unique-id": "sonarqube-cloud",
+      "node-type": "system",
+      "name": "SonarQube Cloud",
+      "description": "Hosted static analysis service that receives code quality analysis from the CI build job."
     }
   ],
-  "relationships": []
+  "relationships": [
+    {
+      "unique-id": "library-composed-of-components",
+      "description": "The library's main components.",
+      "relationship-type": {
+        "composed-of": {
+          "container": "architecture-unit-tests-library",
+          "nodes": [
+            "architecture-unit-test-entry-point",
+            "architecture-rule-catalog",
+            "rule-tree-report-generator"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "consumer-calls-entry-point",
+      "description": "The consumer's unit test calls ArchitectureUnitTest.testArchitecture in process, as a test-scoped dependency.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "consumer-project-test-suite" },
+          "destination": { "node": "architecture-unit-test-entry-point" }
+        }
+      }
+    },
+    {
+      "unique-id": "consumer-resolves-from-maven-central",
+      "description": "The consumer's build downloads com.ldiamond:architectureunittests and ArchUnit from Maven Central.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "consumer-project-test-suite" },
+          "destination": { "node": "maven-central" }
+        }
+      }
+    },
+    {
+      "unique-id": "entry-point-checks-rule-catalog",
+      "description": "The entry point evaluates every rule in the catalog that the caller did not exclude.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "architecture-unit-test-entry-point" },
+          "destination": { "node": "architecture-rule-catalog" }
+        }
+      }
+    },
+    {
+      "unique-id": "entry-point-uses-archunit",
+      "description": "The entry point uses ArchUnit's ClassFileImporter to import the packages under test.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "architecture-unit-test-entry-point" },
+          "destination": { "node": "archunit" }
+        }
+      }
+    },
+    {
+      "unique-id": "rule-catalog-built-on-archunit",
+      "description": "Each rule is an ArchUnit ArchRule, either written with ArchUnit's rule DSL and custom predicates or conditions, or taken from ArchUnit's GeneralCodingRules.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "architecture-rule-catalog" },
+          "destination": { "node": "archunit" }
+        }
+      }
+    },
+    {
+      "unique-id": "report-generator-reads-rule-catalog",
+      "description": "The report generator reads each rule's category, version and tags.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "rule-tree-report-generator" },
+          "destination": { "node": "architecture-rule-catalog" }
+        }
+      }
+    },
+    {
+      "unique-id": "report-generator-writes-report",
+      "description": "The report generator writes the HTML and JSON report files.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "rule-tree-report-generator" },
+          "destination": { "node": "rules-tree-report" }
+        }
+      }
+    },
+    {
+      "unique-id": "library-published-to-maven-central",
+      "description": "Releases are signed and published to Maven Central through Sonatype OSSRH.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "architecture-unit-tests-library" },
+          "destination": { "node": "maven-central" }
+        }
+      }
+    },
+    {
+      "unique-id": "ci-builds-library",
+      "description": "CI builds and tests the library on every push to main and every pull request.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "github-actions-ci" },
+          "destination": { "node": "architecture-unit-tests-library" }
+        }
+      }
+    },
+    {
+      "unique-id": "ci-resolves-from-maven-central",
+      "description": "CI jobs download Gradle plugins and dependencies from Maven Central, cached between runs by the Gradle setup action.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "github-actions-ci" },
+          "destination": { "node": "maven-central" }
+        }
+      }
+    },
+    {
+      "unique-id": "ci-sends-analysis-to-sonarqube-cloud",
+      "description": "The CI build job uploads static analysis results to SonarQube Cloud.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "github-actions-ci" },
+          "destination": { "node": "sonarqube-cloud" }
+        }
+      }
+    },
+    {
+      "unique-id": "maintainer-interacts",
+      "description": "The maintainer develops and publishes the library and reads the generated rules tree report.",
+      "relationship-type": {
+        "interacts": {
+          "actor": "maintainer",
+          "nodes": [
+            "architecture-unit-tests-library",
+            "rules-tree-report"
+          ]
+        }
+      }
+    }
+  ]
 }

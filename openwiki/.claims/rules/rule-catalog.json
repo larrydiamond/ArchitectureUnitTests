@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2a4ce954dc6b06a3e314d3a5fcfcac871d774a5f222b499f3e3f09ac8eaa27ab",
+  "pageVersion": "sha256:b8c6c8cd84a5e95da59dab0361caff80d811befa72931f1109bf5bf72785c330",
   "claims": [
     {
       "id": "claim_de10f8854e6f41d0876bd87c2c3aaede",
       "statement": "The seven ARCHUNIT_* constants re-export ArchUnit GeneralCodingRules rules, and only the field-injection one adds allowEmptyShould(true).",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L36-L82",
-          "version": "repo-lines-v1:sha256:1ac0bb30567005b5ae16c7c98ecb1772d663de6f65ccbf78f3a9a9495238b3c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZDY1NzdkOGM4Nzc5ODQxMzM2NzYzNmI1ZjU0ZjA2ZDUyYTkwNDEwMGJhMjM4Y2I3MTI4ZWRjNjg4NjVlYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NDI2MGYwMWRmZjZjNzhjNTc5ZWU0Nzg0NzQ0YWNmNmQyMWNjOTIzNmU3NTIxZDVjZWIyNjk3NzY2NDdlODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NWVhZTg5Yzc5OThkOWRlMDhmYjhiYTZmMGZlMzRjNzdhYjY2MTc5NWQ4ZjY3ODBjMTlkYThiYTU0ZDg3MDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkOGE1NzBhZDk5NmU4NzM2YmEyYWQ3MzY5NDg0ODRiZTI1ZTQzNDk4ZTc5NGQzN2JhNzM4Njg5NWZhZDllYzEifQ"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L50-L91",
+          "version": "repo-lines-v1:sha256:bc1c22f9df88eac04d66efb99eba74f66cdf4ef83d83e990bd05c2fe85abcd78:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMDg2ZTk0NGZmM2Y4NGUwNGY3NDUyZjA4MzdiYjJkMzdmNjViOGNkZWZiZjA1N2JmNThlMjUyMjQ0MjM1NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2MzczOWMwY2UwNzNlZjM1ZDhhMTBjYTdjYTkzNGMwNTQ5MDNhNzBmZWY2YTFlMzgwNGYzOWQ0NmFhZTVkYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkOGE1NzBhZDk5NmU4NzM2YmEyYWQ3MzY5NDg0ODRiZTI1ZTQzNDk4ZTc5NGQzN2JhNzM4Njg5NWZhZDllYzEifQ"
         }
       ]
     },
@@ -17,8 +17,8 @@
       "statement": "The JPA coupling rules forbid methods annotated with GetMapping, PostMapping, or RequestMapping from returning a type annotated with jakarta.persistence.Entity, with _JAVAX variants checking javax.persistence.Entity.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L135-L164",
-          "version": "repo-lines-v1:sha256:b35b06f2f4c549368128b4e96296e29a795e8e3042800c4369addfbae225eb86:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4OTY2ZWQ2ODhmZDFiNTFmMWIzNTA3MGIxYjA5NjY1YTkwZWZiYTNjMGMzNGE2MzJjYjE0MzA2NjM4YTZmYmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyOGU5ODNmOWVmMTA0MWQ4M2NkNDQyZWU0NWRhMzM4OTRiNmU1YmMyNmY4MDk3OWUzOGE2NzI4YzMwYmM0NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiOGU2M2FiYTc3ZmEwZjUwMjYyNGFhNDExNDAxZjc2ODJiYjFiMDkzZGY1YmM3ODY0NTk2ZGIxMTk4M2QyYzIifQ"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L154-L189",
+          "version": "repo-lines-v1:sha256:e186cced19155686e372b3748c447694004ce079d39ac1b92dba663820a406a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYzMyODQ5Y2I0YjA5YWYxYzZmMjc1M2RiZjQ5YmYxNzYzNTRmZmQzZTAxN2UyOTJlMTA3NjQ5YjBmY2ZmNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4ZGY1OTNkZDJmMThjYzZkYTUxYjViNzEwNmY2ZDk4Zjc0MmQ1NzY5MTk2YzA3YTc5NjQ0OWJmYWVhZjViZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiOGU2M2FiYTc3ZmEwZjUwMjYyNGFhNDExNDAxZjc2ODJiYjFiMDkzZGY1YmM3ODY0NTk2ZGIxMTk4M2QyYzIifQ"
         }
       ]
     },
@@ -27,8 +27,8 @@
       "statement": "The Spring mapping placement rules require RequestMapping, GetMapping, and PostMapping methods to be declared in classes annotated with RestController or Controller.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L166-L188",
-          "version": "repo-lines-v1:sha256:113f316386155ab94b08ea8cffbef0ae99808a3af0773668a301ec48b828bc05:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZWUxZDIwM2QyZTIyMjUyY2EwYjgzMmJkMmY1OWM3ZGU1OWJmYWJlOTBmMTRlNzQ1MjI1M2EyYTE1NDM1ZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhNGVhNGZhNjMzZTdmODBmNmI4MmQ1OTM0OTMwMGUzZWE4YWU0MDc2ZTQ1MzU4NTQ2MDcwMzJjY2ZjMGZiNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMjc0MjkxNTdhZTRiMmQ1ZTJlYjNmNjM4MDE3MjYyNzZmMzFjNzBjZTNjYjgxOTNiODJjNTQ4ZDUzYTgyMTMifQ"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L191-L216",
+          "version": "repo-lines-v1:sha256:a479e61c4abd06f28a218d8e5d04b0be8e043502cf5bb3d3da7f6e4044d45f72:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViODg3OGViN2UyNWQzNGQ3Y2ZjMzE2NzgyMTNiNTdkNTRjZTBlNDM1ZGZiMzlkZjc0MzJhZWY4YjUwOWQxNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkMDJmNjFiZTE0NmFkMTY3OTQwMzBkNzY0MGQwZWIxNDI4ZmExYTUwMjdiMThkYWYwYjEyZDM3NWUzZGNiMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMjc0MjkxNTdhZTRiMmQ1ZTJlYjNmNjM4MDE3MjYyNzZmMzFjNzBjZTNjYjgxOTNiODJjNTQ4ZDUzYTgyMTMifQ"
         }
       ]
     },
@@ -37,8 +37,8 @@
       "statement": "JUNIT5_TESTS_CANT_BE_STATIC and JUNIT5_TESTS_CANT_BE_PRIVATE forbid methods annotated with org.junit.jupiter.api.Test from being static or private.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L228-L238",
-          "version": "repo-lines-v1:sha256:ced53c968fb546f4a62c4dcafef52d558e4e3341fe3a5d65b4e1cd7ef08f469b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZTA3NjBjM2UwNTI4ZWUzMGIxZjIxNDU0MDJiZTQ3ZDVkZTQwNzUyNGJjZDU0MGY5YjY4OThhNDU4YTQ3NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5OWRmMmU1NGU2Yjk0YTJmNjAxMmE2OWRmZmVjNmYyYzZmNzczYTA2MTRiMDU3NDBkNWZhNDY5M2NjNzhjZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxZTQwNDRhMjgwNjNkOGVlZTg5MDQwZmRmNzM2ODliODJmMDZiZDIzYjMyMTI3NGFjYTQzNWZkOWYwMGZhYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2ZmU1Zjc1YmRjZGJlNTIyMmY5NzQ3MzVlMzI3YjY3MzFhNDlhYTc2NjcyNzI0ZmY3MWYwZGFkMzk5NDhkMzcifQ"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L268-L280",
+          "version": "repo-lines-v1:sha256:a4961b0adf183e09cfa45c5547f43924099106cd76e9f497e8827943782c2120:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5OGZjNWM4NDliODM2YWQzYmE2MTVlN2NiODRkMDY3NGQxOTdiNmUxYmVlZjFlZDg0MzQwYjBhODc2YjAyNDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1OGVlZjdjYTgxZGFhYTg4ZGY0YTVmMmQ1N2MwMDQ4YzBmZjQxMGZjNjAzZWNmODlhMDU3Mjk3MTgyYmEzMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2ZmU1Zjc1YmRjZGJlNTIyMmY5NzQ3MzVlMzI3YjY3MzFhNDlhYTc2NjcyNzI0ZmY3MWYwZGFkMzk5NDhkMzcifQ"
         }
       ]
     },
@@ -47,12 +47,12 @@
       "statement": "The Guava cache, Guava EventBus, and commons-lang3 tuple rules forbid any class from depending on classes in com.google.common.cache, com.google.common.eventbus, and org.apache.commons.lang3.tuple respectively.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L240-L252",
-          "version": "repo-lines-v1:sha256:69c13ae6a9bb6459bac78dc505f35e12d7089dcf66bd5169c3d2f81bf41b6980:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMTgxZDY5ZjIwNTcyZWZkOWU3ZjkzM2Y3ZDdiMWFmMTg0NjhjOGExYmIxZDAyM2I2ODZlOGE5YjYwMDYzMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlNWM1OWVmMmE5NDhlZTc0ODFhMTkxZmEzMjMxZTJmMzM0NjA5MGRjNWI5ZDczYzViMzk5NmZkYzZmNTEzODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2ZmQzOWUwY2IwZDY1NmE1OGI4YzRkODU2NWEyZjRiM2Q4OGIzZjdkZTBhN2I1OGY3NzA5YTNlYmFjMTg1NzIifQ"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L282-L296",
+          "version": "repo-lines-v1:sha256:5bb61489e14e7ff3ccb5498adc058e998bff4752411b00c4e6803f277fd34b3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyOWZmMGIwNWExY2QwNDM5OGFiMWY4MmUzYjk2OWViZTZhODMxMTNjMTgyZGY4ZjE1MzIzYjBjMDM2MGQ2MTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhYWNjZWE2ODU0Nzk2ZmNiMWI1ZmFjODc5MGZmMzFiYWU4ZTBlZWE3YzE4NTQ3MDk0MWYzOWZkNTFmY2QyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjNjkzYjNlYmQyMWViMDkyODc2MGMwNTg2NjQxNGMwY2YwOTVmNWMxYzJiZTE1ZDExNGMwNTE5OTdlNDFkMmIifQ"
         },
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L290-L295",
-          "version": "repo-lines-v1:sha256:776ad1bb8bfa590918a40f13c698948d04ac0968f891d11c26d31fcec4e4d59e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2NlMzNlNjdjN2ZkMTkxMzYxNWI2NDVmODFmNjkxZTc5YmEyODQ3ODgyYzE2ZTk3ZTE5OWU4MzI4ZmFkZTljMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhlMTNmNmJjZjg3NTFiMmVmMjczNGIxNzFmMGIyMzEyM2I0MTk2ZmUxZjM5ZmQ2ZTg1MzAyOTRlMGM4ZDNmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFiN2U1NjMyNGVhMzQ5OTY0MTNlMDdlNDg0ZWEzODg1OWQ3MWJkOTIxYWRmNzg3NzRmNmY3YThlZTY4Njg0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGUxNTRjNzA4YWE1NGFiZDhjYTkxYzU3N2M2ZWQ3NjAzNjQzODAxY2ZhOGIwNDEwNjdmN2Q2OGNhZTUwYWY1ZCJ9"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L344-L350",
+          "version": "repo-lines-v1:sha256:b58aa6816b8610072125c29547802f15d4d5b6bfc810354ae624d56561f46b2c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYmJjNjU0NjlkYjFjYTI4NDJlZmQ5N2RmN2VlMmNlNmNjMTU3MTQ4MmQwMWExOGI3OTBhMTBjN2M1MTBmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmE0NTBmOWZlNjNkN2M5OTgxOWY2OTVhODk5ODA5MTkyZWI3YmU5ZmYyMWE1YTNiYWI1ZTRlNDliZTBkYTUwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZhOTA2ZmNmZjQ1ZmI3MmExNzhiY2ZlNjcwMTdiNDY4Y2U5NzJhZDNkZDlkZTgxZTc0MWUxMzNkODFlYzk5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDlhZDI1MmUxZGE0MmM0NTM2Njk2Y2QwNDRlMjU4NDZmZjJjODc2OTY1ZWEwZDY3MGY2YzJmYjk5Njg4ZTQzYiJ9"
         }
       ]
     },
@@ -61,8 +61,8 @@
       "statement": "RESTATE_ISNOT_METHODS_AS_POSITIVE selects methods matching isNot[A-Z][a-zA-Z]+ and asserts none start with isNot, so every such method is a violation.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L207-L211",
-          "version": "repo-lines-v1:sha256:6a60047b70bdff08f52405869f0d9ce7c052401ac95283fa4edf54647828629c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYmJjNjU0NjlkYjFjYTI4NDJlZmQ5N2RmN2VlMmNlNmNjMTU3MTQ4MmQwMWExOGI3OTBhMTBjN2M1MTBmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA4OTkzMjYzZmIyMjQ5ODQ4ZWIzMTYzMTliM2VjMTI5Yjc2NDcxYmZlZWZjY2QzMmQ0MzFlMzNiNmFjYTZhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTgwZjNmZWJjODI1ZDc3ZGRiMWM3YTY2MjlhZTFjYjJmM2FjNGU1YzU4MTU1ZDllMzY1ZDUxNjYyZTE3Y2I3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTAyOWQxYWE3OWI4MWM2Y2I1M2M4MTJmMDdmZGY3YWRiZjRmMTkzYzQxYWQ3YmYwMWRkYTE0YTg4NTAyYzVmNyJ9"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L237-L242",
+          "version": "repo-lines-v1:sha256:f6076242555adc1fc1d0ebba790c372cc95babbee4e917fde433a995185082a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYmJjNjU0NjlkYjFjYTI4NDJlZmQ5N2RmN2VlMmNlNmNjMTU3MTQ4MmQwMWExOGI3OTBhMTBjN2M1MTBmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDllM2FjNjYxYzdhNTk1NmRiMWZiY2JkY2QwNmFkMmRhZjgyOTI2NTBkN2ZkNTdkOWE5ZTZiNGZjZTQ0MmViNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTkxNWZhODc2N2RhZjYwNjQ3MDY3MmM4MTQ1ZjFkZjE0OWIwZTZlZWIwNWRmMzMwMDQxMmY5N2ExNTk3M2U4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2UzOTdmMzVhYzI1NzZjZTJmZGMzYjMyZGQ0OTZlMWE0N2E0ZjJiZTMxNDk5MTc5MmM3MjdjMDQ1Zjc4ODM3NiJ9"
         }
       ]
     },
@@ -72,13 +72,33 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:861ff3da38e4879b26b010c00b963e474b8044be845721becac77d6088f6d638"
+          "version": "repo-file-v1:sha256:1f018ba569ae7a1ff9d7575f2de6db2d47b8f44f4cbeac903e2dfa707ad39b2a"
+        }
+      ]
+    },
+    {
+      "id": "claim_74458ee419d44de5b2cbee96b8b0e385",
+      "statement": "The four OPTIONAL_NOT_NULLABLE rules differ only in which @Nullable they recognise (jakarta, javax, JSpecify, Spring) and all forbid such methods from returning java.util.Optional.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L244-L266",
+          "version": "repo-lines-v1:sha256:2170af14130e5520e56cadb92512d27dd5f82e99a9e8e7f40616db8257f4ea28:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZjRhMTk2YWZiNmM0NTE0ZTEyYjBjNTRhNzRmZjg4YmU3NGUyODlkM2QzYzk1YTQwODEyYTc4YTAxNWU5NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0YWEwYmE2OGY4YzUyNmVhNmNiMTlkYzA4NmRhMDIwOTdmN2QxZmQwMjdhMzhkMDZhODJmYzQyZDBhMjk1OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxOTIxZThmN2VkZGYyMDBkNjg2N2UzZWU0OTA2NWQwMDI3ZGYwYzhkYzc1ZDA5YTQyMWI4MzY1NGExZTNiMTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2548a40d497a437b8069d2a027903b24",
+      "statement": "Rules are filed under six top-level categories: general coding practices, performance and concurrency, Spring, persistence and API boundaries, testing, and third-party libraries.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/RuleCategory.java#L28-L120",
+          "version": "repo-lines-v1:sha256:47894fc9eba48fed7bf5b54460ea2cd3b16d8c35dce7347fbc7e670d7201811e:eyJzZWxlY3RlZExpbmVDb3VudCI6OTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4NzA2OWQzZDIyZmJjYjRkOTVkMGNiNzM1OTNlNDA1MWY2NTE2OTg0Mjg1NDBhNTFmMWI1MzQ0NTVlNGFjZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OGVhMzdlZDcyMzdlMjFhYWE1MTE1MTcyZWIyNGUzMTAxZDk0ODQ4MDQ3NTJkOWVhYTczOGFiOGM5MmZiMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxM2ZlZmNiMTRiYzUyZjljYTFkNjczMWY5Njk4NGQ3ZWM0NWMyMDM4NjIzMzRjYjZlMTEzODc2NTgxODhhNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4ZjJhZTdiZTRkOTczMzNhNDY2MmRkNTY4NmQwNWFiNWIwODQ4OTJjYTg4MTMzMjk3OWMzYmU2MDZkYmJkM2MifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-11-05T03:23:32.912Z"
+    "at": "2026-12-11T00:10:59.877Z"
   }
 }

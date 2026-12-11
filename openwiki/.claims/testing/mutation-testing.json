@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9e182134b9e9b8bfd7d722fcd61b7f316101559f4f07814f48144ec389c42b17",
+  "pageVersion": "sha256:93970972c7dbe32cdf5e42e8d92e52237578048f0747fde3309213fd4a401c47",
   "claims": [
     {
       "id": "claim_3ca54e90a1894973886c937375ff9165",
-      "statement": "The build applies the info.solidsoft.pitest plugin configured with PIT 1.30.1, the JUnit 5 plugin 1.2.3, target classes and tests com.ldiamond.archunittest.*, one thread per available processor, HTML and XML output, non-timestamped reports, and exported line coverage.",
+      "statement": "The build applies the info.solidsoft.pitest plugin configured with PIT 1.30.2, the JUnit 5 plugin 1.2.3, target classes and tests com.ldiamond.archunittest.*, one thread per available processor, HTML and XML output, non-timestamped reports, and exported line coverage.",
       "evidence": [
         {
           "resource": "repo://build.gradle#L12-L12",
-          "version": "repo-lines-v1:sha256:32db7d08ed21212d1d53df12046a18ab024dd1523c8f9df2e74359076985f4bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzJkYjdkMDhlZDIxMjEyZDFkNTNkZjEyMDQ2YTE4YWIwMjRkZDE1MjNjOGY5ZGYyZTc0MzU5MDc2OTg1ZjRiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzJkYjdkMDhlZDIxMjEyZDFkNTNkZjEyMDQ2YTE4YWIwMjRkZDE1MjNjOGY5ZGYyZTc0MzU5MDc2OTg1ZjRiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDE3ODdiMjE3ZjM2YWE1NTc2YzdjZDRlMGM2NjdhMzE1ODkwMzllYTNjNWI1MzU2Mzc0ZDNmNDdiNjhlODU5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzgxMWU5MmJiNjBmZDgwZmFmNDFlODllZGNkNjQ0OTc1ZTQ2ZjU2ZmNmNzE3MDE5MDY3N2JhYjJkZjgxYzkyZCJ9"
+          "version": "repo-lines-v1:sha256:32db7d08ed21212d1d53df12046a18ab024dd1523c8f9df2e74359076985f4bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzJkYjdkMDhlZDIxMjEyZDFkNTNkZjEyMDQ2YTE4YWIwMjRkZDE1MjNjOGY5ZGYyZTc0MzU5MDc2OTg1ZjRiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzJkYjdkMDhlZDIxMjEyZDFkNTNkZjEyMDQ2YTE4YWIwMjRkZDE1MjNjOGY5ZGYyZTc0MzU5MDc2OTg1ZjRiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTNmY2E3MjRkMWM4ZTQyMWY0ZDZjNTkwY2JiMjkyOGFmODllNzAyYmI4MDhjNWYyMTljYjg4MGJhNzQzNjMxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzgxMWU5MmJiNjBmZDgwZmFmNDFlODllZGNkNjQ0OTc1ZTQ2ZjU2ZmNmNzE3MDE5MDY3N2JhYjJkZjgxYzkyZCJ9"
         },
         {
-          "resource": "repo://build.gradle#L64-L74",
-          "version": "repo-lines-v1:sha256:573d974d90ae31472a321a3834d3de4172f2f9b6320836dff840a42135ab2991:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOGY2ZGJjYmVmMjM1ODM1OWQxMzMwZjBjODI0MTY2ZTFlMWYyMTM0NWFmYWM0YTM5Njk3YWVhMjRhNzRmMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZDY0ZGU5MWQ4YzA4ZDYxZDg0YjgyMDVkN2MxMGU3YTc1NGU5MjQ3MjNjNTYxNjcwZjMwY2U1OTU3ZTBhMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NTI1YzNhMDg4ZjI3N2U1ZGIxYmU0ZDQwMzg0ZDU2NzhlNzJkZDg3ZDg1ZGJiZDNjNTgxMWU4YmZlMTQ2MjYifQ"
+          "resource": "repo://build.gradle#L126-L140",
+          "version": "repo-lines-v1:sha256:b2dbdbf515d2bfe6e8f25ba6ff3e437ae0b3a835e66aff521199b226115bf89b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOGY2ZGJjYmVmMjM1ODM1OWQxMzMwZjBjODI0MTY2ZTFlMWYyMTM0NWFmYWM0YTM5Njk3YWVhMjRhNzRmMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NDIwMjM0YjdkNmZjZWFhMDBlNjk2NTI1YWZjYThkNWJkNGZlM2M1NDQ2OWIwYjQzYWY3ZWFlMTEwYzIwYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NTI1YzNhMDg4ZjI3N2U1ZGIxYmU0ZDQwMzg0ZDU2NzhlNzJkZDg3ZDg1ZGJiZDNjNTgxMWU4YmZlMTQ2MjYifQ"
         }
       ]
     },
     {
       "id": "claim_bca6b3985948467ba23cf50f87d98934",
-      "statement": "Rule definitions are constructed in enum constant initializers via ArchUnit's DSL, so PIT cannot mutate them; only the runner, the primitive-boolean predicate, the self-invocation condition's check method, and getRule() are mutable.",
+      "statement": "Rule definitions are constructed in enum constant initializers via ArchUnit's DSL, so PIT cannot mutate them; the mutable code is the runner, the hand-written predicates and conditions, the metadata accessors, and the rules tree classes.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L194-L199",
-          "version": "repo-lines-v1:sha256:37804d85e639981ec366d567d76f42cc877cf7c26b7a0827b5e6d782a9b62ce4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYyNTc2ZDZkOTdhMmNlMjQwOTRhNGQ5NTRhMTVhMzQ2ZTk1N2ViNzZlZjlkMDVmZjFmNTkxY2IzNDE3MWZkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM4MGJiOWQwZGY5NzhkMzc3ODViZmMzYTQ4YTJhZDM2YTkyYWM2ODk1ODhlM2RmMTY0YmZiMjBmZTdhMDFlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDllZWI2YWQxOGVkMmEwZjE0MzJjYTQxYWU1MGQ4ODdlMDgxZjdkYTgwZjEzMTE4YWM1NWFkMDU1MWEwMWM0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI2ZThmYmQxMGE5NWY2OGFlMjk0NWQyMzlhMGY0YmM4ZmVlM2NhZjM5ZGJlYWFiMWJkYWEwNjNhZjE0NWM2NCJ9"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L218-L228",
+          "version": "repo-lines-v1:sha256:4d7a2d902d280e5755e56f547380a1ee00a66aa6a0d459042bc17a9d44f26660:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ODk2YTg0MWI5MjZmODY4MTU3YWI1ZGU3YWM3NjRmMDUyNWM0MGFiZDFiMTg3ZmY3OTA1N2FhNGU3YmU4OWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YjUwNjgxMGMwMWFmMDI2MmRlYmY0MTJhYzYwOTA3N2JhOWI4OWM5NDI2ODJkN2Y4YWRkNDU1ZWM5YmVkYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjN2QyZWVjYmQxZmZlZjZmYjg5MzY1YzMzYjI0N2NhZTExN2NkM2FhOWJkZjVkMGMxYWE1MTUzMWUyNzhhMTgifQ"
         },
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L298-L326",
-          "version": "repo-lines-v1:sha256:6ed29b8e1a3ef15d0d3dcdbd2af521e95b9177d18b8762e7f817ca9825d0ef94:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MzZlMDU2MWEyYWM5N2MzZDM4Mzk3NDA5ZTgyZTkzMmM1ZTE2NDE0NTM2MTU4YjIxMTBjNzUzNjc1MDAyNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzNzI1Nzg3NWNhN2QwYzVmYzg5OTRkMWRkZTQyYzIxOWZmNDg0NjM2OWQxYWE1MGY3NjkwYTQyYzAyOTBhYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzOGRlNzRiZTk3YmYzYWJhNzg3MmE2MWJhMGU0MjA4NDAwOGM4MWU4YTIwMmE2MTIxMzRjNzU1YWFmN2ZhMDYifQ"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L402-L474",
+          "version": "repo-lines-v1:sha256:53a2d5b19cff0fe0cb8476f9346ba48c81bc863d7d164668074c7284a9a728d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODU2NDkwN2M0OWM4ZGFiZGUzZTI0Y2FkMjdiMjE4OTJlN2M5NGE3ZmYxZmU2NzBjMDlhMWVmNzllNmNjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MmIyNTA3OThiYjgyOGUxOWRkMzU0YWU3YTRlMzI4ZjRhYjMxNGQ1ZDJlNDcyNTdjMmI0MDg1Y2UyY2U5MWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         },
         {
           "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureUnitTest.java#L43-L74",
@@ -36,31 +36,41 @@
     },
     {
       "id": "claim_05008c6e4603425aa563fcba0a84feb6",
-      "statement": "beCalledByAnyMethodInTheSameClass is invoked only from enum constant initializers, so a mutant that makes it return null cannot be killed by tests.",
+      "statement": "beCalledByAnyMethodInTheSameClass is invoked only while the enum constants are initialized, so a mutant that makes it return null cannot be killed by tests.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L257-L264",
-          "version": "repo-lines-v1:sha256:ab2516366ed12915d5d06f8b329769000a79db4ba421a9e00127175eae2a4686:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhlNDhkYTk3YWFiNjgwY2FmNjMwY2U2YmVhYzcyYjFiNTA1MDIxZThmZDkwYjcwNWI1NWFjMzhmNWE5Y2IyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVjY2ViMGQ0NzcyN2RmMzEyNmIwNWQ2NjM4NjA2YmJiYzE0YTZlZGJiYmMyODlhNGMxOTBkMGM2MzBkNWIyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTE3NTg4ODkyNmY4MTg4Y2UxYmNhNWE3Y2Q4ZmVlMDRjMjk5ZTRjZDU2YTVjZDJlMDhkYzU3Y2Q1MzU5MjVmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRhNDAxZDg4ZjVmZDFhZjhhY2MzZTIzY2M2YmFlZDNkMDliYzYwNGEzY2IxYmI3ZjI0M2M2Yjg4Yjg0NjNjMyJ9"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L331-L342",
+          "version": "repo-lines-v1:sha256:b507a6e4a9313ee5e5e1c2fb440fa29d918d2e0220d982960fef43d2604a0d64:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MDExZThjNjAzMTgwYjhhOTI3ODlhZjk5NmQzMjUzNTkzZTY0Mjg0OGU4NTMyMzhkMTQwNWY5MzQxYTZlYTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5YzZlZTMxMzZkYjYwZThmMmRlMTA2ZGZlZTk3NDk4YmJiZDk3ODI5OGM5MGNiNDY2ZmZjYzJlMDI2MzVhMzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkMGM4YWZiNWU4MWU5YmUwMWEwODQ5ODFlNjRiZTMzMGZiZTJjMDFkOWY4MWUzZmZlYzE0ZTAwYTNhNTk5NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2NGU2ZmE0OGUwYzAwNGY3YWI3ZjEwM2RjNWNiZTA1YWEzYjc3YWE3NWVlNjFiNmZmOGNhOTA0ODdlMTA0YzQifQ"
         },
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L311-L312",
-          "version": "repo-lines-v1:sha256:4cec16a73d3d5aef362d899d71c6635a32aa93dccb8eb0cc9c18fac2539e2520:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUzOTI1MWY0NGQ5N2RhZjI5NDc5M2JiZmM2ZjNhM2YyNzk2YzA0ZDViNmQ2ODJiY2RmYzBlM2IwNzdkNDU3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQxY2EwMTk0NzY2MDNmMzRlOGIwNzc5ZmZkYzJlM2JjMGY2NzNmZDc4M2NiYzA1YTNjN2Q2ODljYTU0NGJlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjg4MjY1ZGI1ZDg0OWQwMDU5NTk0YjcyNjcwN2ZkMzA4OWUwZWMzYmZmYWIzOWJiMjZmN2RhZjE0M2RiN2RjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDIyZDc2MjY1NWY4OTMzZjFiYzZmNTMwYzY0Y2U2Mzc1N2ViYmM1YjlhMzg3M2IxMTgyMDlkM2Q4NGIyOTE2MCJ9"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L407-L415",
+          "version": "repo-lines-v1:sha256:038deb51aebaf337465cb3eb9b1ecf7152492afbafc6f85e82e16456af56dd0f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I4NmUzN2YzOThmM2I4YTk5ZDA0NTU0ZmQ5YjVlYzI4Y2JmZjE0Yjc4ZGNlYWYwZTIxMmVlNGJhMGU5ODQxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzg3OGFmNzE5YjNiYzBjZTI3YzQ4NDJhMGNjOWIxY2I3ZTcxOWQzNmNiMTc5YzU0MTIzMjYyZTFmNDRhODI4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGU0ZjU2MThkYmQxOTAzOGIzOTFiNmQxZmQ0YjU3MTAxYTk0NmY0MzhlZDNjZTI1MTI3MTFmOTBjOTBhZGM0NiJ9"
         }
       ]
     },
     {
-      "id": "claim_a291c217ec8e4539b0d20cd6024c26bc",
-      "statement": "The CI workflow does not run pitest; mutation testing runs only when invoked with ./gradlew pitest.",
+      "id": "claim_bac53bfdc1eb456dbcf4629c844f0e01",
+      "statement": "PIT fails the run below a mutation score of 85%, line coverage of 95% or test strength of 85%.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/build.yml",
-          "version": "repo-file-v1:sha256:941c4d600ec6e058de0e5b536e8dd0c224ba627a033fb693c758a7899c5e3d4f"
+          "resource": "repo://build.gradle#L136-L139",
+          "version": "repo-lines-v1:sha256:34926de8b70ef7ebe821e1133809eea8e9cf53f9b667b5013c7f6ecdaf7e97ac:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODA4Y2RjMzA4YmY0ZjIxNmEwYzAyZDVkYTY4NzZhM2IzMDI1NDU0M2E0Yjk2NDNjNjAwNjZiZGQ2ZTlkMmY2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdmMTY3MDdlZWE3MTE0NTllOTEyYzg0NTU4ODBjZmQzYTQ5ZDRhYWJkNjI0YzAxMzIwOGQ2ZjM4YTE4ZDZkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2VjMzEwYjM0YzZmMGNjOWQ5ZTU1ZmQyMzcyNjkzY2E1OWMxYWExMTExN2I1NWI5MzcxZDdmYTBiZWQ1ZDFiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmFhYTFiYzZiMWVmZGJmOWU4ODBlMGM5OTlmMDAzNjdkZGIyOGUxNDFhZTU3YjhiYzg3ZmU1N2E0NTI5OTgwMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a49383405d84694a2c31cef4773103c",
+      "statement": "CI runs ./gradlew pitest in a mutation job after the build job and uploads build/reports/pitest as the pitest-report artifact even when the run fails.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/build.yml#L60-L83",
+          "version": "repo-lines-v1:sha256:caa8a8fe64a76bda39ed6e0d5d3dafa80ef0f46179e6f5e6956eebaa0ca10712:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNWE4OTM2ZTk5MTM1OGU0YmY5ODM4NDliODE2YzkzYTUwZjRhNWU2MTMxZWUyZTg2ZWE0N2FmNWNiZGQyOGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiMzg2ZjNiYmE2N2QxZTJkYWVhMDVhMmY0YTk4YzJhYzA3MzA1ODkwODZiY2MxOWFiNTlhZTlhNjBmODFjNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-11-05T03:23:32.912Z"
+    "at": "2026-12-11T00:10:59.877Z"
   }
 }

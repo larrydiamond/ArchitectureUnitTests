@@ -3,13 +3,13 @@ type: architecture
 title: Rule Runner and Failure Aggregation
 description: Control flow of ArchitectureUnitTest.testArchitecture — importing classes, skipping excluded rules, checking each rule, and combining every violation into one AssertionError.
 tags: [architecture, runner, error-handling, exclusions]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-11-05T03:23:32.912Z
 sources:
   - id: openwiki-source-b689dec9efff60172d53fbbb
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureUnitTest.java
 generated: { by: "claude-code", at: "2026-11-05T03:23:32.912Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-11T00:10:59.877Z
 ---
 
 # Rule Runner and Failure Aggregation

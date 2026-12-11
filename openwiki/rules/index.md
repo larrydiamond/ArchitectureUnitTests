@@ -1,5 +1,5 @@
 # Files
 
-- [Custom Conditions and Predicates](custom-conditions.md) - The two hand-written ArchUnit extensions in ArchitectureRule — the same-class self-invocation condition behind the Spring @Cacheable/@Transactional rules, and the primitive-boolean return-type predicate.
-- [Known Rule Issues and Gaps](known-issues.md) - Verified defects and surprises in the current ArchitectureRule definitions — Optional rules that can never match, copy-pasted because messages, Spring rules based on package names, tuple rule scope — and the rules that no test exercises.
-- [Rule Catalog](rule-catalog.md) - All 43 ArchitectureRule enum constants grouped by concern, with what each group matches, how empty matches and because-messages are handled, and the version each group arrived in.
+- [Custom Conditions and Predicates](custom-conditions.md) - The hand-written ArchUnit extensions in ArchitectureRule — the Spring proxy self-invocation rule builder and its self-injection check, the reflection-based type-use annotation predicate used for JSpecify @Nullable, and the primitive-boolean predicate — with their boundaries and tests.
+- [Known Rule Issues and Gaps](known-issues.md) - Defects, surprising behaviour and missing negative tests in the current ArchitectureRule definitions — wrong because messages, rules that match more or less than their names suggest, and the 21 rules no fixture proves can fire.
+- [Rule Catalog](rule-catalog.md) - All 43 ArchitectureRule constants grouped by their RuleCategory, with how each group matches code, the version that introduced it, and the conventions every rule follows.
