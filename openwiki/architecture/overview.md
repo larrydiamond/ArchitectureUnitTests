@@ -1,21 +1,25 @@
 ---
 type: architecture
 title: Architecture Overview
-description: How the ArchitectureUnitTests library is structured — a single enum of ArchUnit rules plus a static facade that runs them all against a consumer's packages.
-tags: [architecture, archunit, library-design, public-api]
+description: How the ArchitectureUnitTests library is put together — the ArchitectureRule enum and its metadata, the testArchitecture facade, the rules tree report, the external systems modelled in calm.json, and the design choices behind them.
+tags: [architecture, overview, archunit, calm]
 verified:
   - by: openwiki/0.8.0
-    at: 2026-11-05T03:23:32.912Z
+    at: 2026-12-11T00:10:59.877Z
 sources:
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
   - id: openwiki-source-18fdeaac7d12c7b7f20e3a74
     resource: repo://build.gradle
+  - id: openwiki-source-5332caa67e8393f94a11deae
+    resource: repo://calm.json
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
   - id: openwiki-source-340a47dea971929d3117d18b
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java
   - id: openwiki-source-b689dec9efff60172d53fbbb
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureUnitTest.java
-generated: { by: "claude-code", at: "2026-11-05T03:23:32.912Z" }
+generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
 ---
 
 # Architecture Overview
@@ -24,14 +28,16 @@ ArchitectureUnitTests (Maven coordinates `com.ldiamond:architectureunittests`) i
 
 ## Components
 
-The whole production surface is two classes in `com.ldiamond.archunittest`:
+All production code is in the `com.ldiamond.archunittest` package:
 
 | Class | Role |
 |---|---|
-| `ArchitectureRule` (enum) | The rule registry. Each enum constant wraps one ArchUnit `ArchRule`, exposed through `getRule()`. The enum currently declares 43 constants. |
-| `ArchitectureUnitTest` (final-by-convention utility class) | The facade. It has a private constructor and two static `testArchitecture` overloads that import classes and check every enum rule. |
+| `ArchitectureRule` (enum) | The rule registry. Each of the 43 constants wraps one ArchUnit `ArchRule` (`getRule()`) and declares metadata: a `RuleCategory` (`getCategory()`), the library version that introduced it (`getSince()`, e.g. `"5.1.0"`), and an unmodifiable set of `RuleTag`s (`getTags()`). It also holds the hand-written ArchUnit extensions (see [Custom Conditions and Predicates](../rules/custom-conditions.md)). |
+| `ArchitectureUnitTest` | The facade consumers call. A private constructor and two static `testArchitecture` overloads that import classes and check every rule that isn't excluded. |
+| `RuleCategory`, `RuleTag` | Enums describing the rule metadata: a category hierarchy (each category has an optional parent) and flat cross-cutting labels. |
+| `RuleTree`, `RuleTreeNode`, `RuleTreeReport` | Build navigable views of the rules (by category, by tag, by version) and render them as a self-contained HTML page and JSON. Used by the `rulesTree` Gradle task. See [Rule Metadata and the Rules Tree Report](rule-metadata-and-tree.md). |
 
-There is no configuration file, no service loader, and no runtime state beyond the arguments of a single call. The library is meant to be added as a **test** dependency by consumers (the README recommends `testImplementation`), while the library itself declares `com.tngtech.archunit:archunit-junit5` as an `implementation` dependency so ArchUnit comes along transitively.
+There is no configuration file, no service loader, and no runtime state beyond the arguments of a single call. Consumers add the library as a **test** dependency (the README recommends `testImplementation`). The library itself declares `com.tngtech.archunit:archunit-junit5` as its only `implementation` dependency, pinned to an exact version (currently 1.5.1) because the version is copied into the published POM. ArchUnit therefore comes along transitively.
 
 ## How a consumer uses it
 
@@ -47,18 +53,33 @@ public void runArchitectureTests() {
 3. Every `ArchitectureRule` constant not in the exclusion collection is checked.
 4. All violations are combined into one `AssertionError`, which fails the consumer's JUnit test.
 
-The details of step 3–4 are in [Rule Runner and Failure Aggregation](rule-runner.md).
+Steps 3–4 are covered in detail in [Rule Runner and Failure Aggregation](rule-runner.md).
+
+## External systems (the CALM model)
+
+`calm.json` at the repository root describes this architecture in [CALM](https://calm.finos.org), the open-source FINOS specification for machine-readable, version-controlled architecture models (schema release 1.3). It models:
+
+- the library, composed of three components: the `ArchitectureUnitTest` entry point, the `ArchitectureRule` catalog, and the rules tree report generator, plus the generated report as a data asset;
+- **consumer project test suites**, which call the entry point in-process and download the library from Maven Central;
+- **ArchUnit**, used by both the entry point (class import) and the rule catalog (rule definitions);
+- **Maven Central** (publishing through Sonatype OSSRH), **GitHub Actions CI**, and **SonarQube Cloud**;
+- the **maintainer** as the actor who develops and publishes the library and reads the report.
+
+`AGENTS.md` requires that any change that alters this architecture (a new public entry point, external system or connection) updates `calm.json` in the same commit and is validated with `npx @finos/calm-cli validate -a calm.json`. Adding or editing a rule doesn't count as an architecture change.
 
 ## Design choices
 
-- **Rules are enum constants.** Because the enum is iterated with `values()`, adding a constant automatically includes the rule in every consumer's run after they upgrade. The README describes this as intentional: projects pick up new rules simply by upgrading the library version.
-- **Opt-out, not opt-in.** Every rule is on by default; consumers disable rules by passing the enum constants to exclude. Exclusion is the only customization point.
+- **Rules are enum constants.** Because the enum is iterated with `values()`, adding a constant automatically includes the rule in every consumer's run after they upgrade, and in the rules tree. The README describes this as intentional: projects pick up new rules simply by upgrading the library version.
+- **Opt-out, not opt-in.** Every rule is on by default; consumers disable rules by passing the enum constants to exclude. Exclusion is the only customization point. This makes the constant names a public API: the CHANGELOG treats removing or renaming one as a breaking change.
+- **Metadata lives on the rule.** Category, since-version and tags are constructor arguments of each constant, so the documentation views can't drift from the rule set. Tests enforce that every rule has a category, a `x.y.z` since-version and at least one tag.
 - **Rules are built at class-load time.** Each constant's `ArchRule` is constructed by ArchUnit's fluent DSL inside the enum constructor argument, so rule definitions are declarative values rather than executable methods. This has consequences for testing — see [Mutation Testing with PIT](../testing/mutation-testing.md).
-- **Framework-aware without framework dependencies.** Spring, JPA, Guava and other framework rules reference annotations and packages by fully qualified **string** names (for example `"org.springframework.stereotype.Service"`), so the library does not need Spring or JPA on its classpath. Rules that refer to JDK types (such as `java.util.Vector.class`) use class literals.
+- **Framework-aware without framework dependencies.** Spring, JPA, Guava and other framework rules reference annotations and packages by fully qualified **string** names (for example `"org.springframework.stereotype.Service"`), so the library doesn't need those frameworks on its classpath. Rules that refer to JDK types (such as `java.util.Vector.class` or `java.util.Optional.class`) use class literals.
 - **Empty matches are tolerated.** Most rules call `allowEmptyShould(true)`, so a rule whose "that" clause matches nothing (for example, Spring rules in a non-Spring project) passes instead of failing.
+- **Java 17 compatible.** The library is built with JDK 25 but compiled with `--release 17`, and CI re-runs the tests on JDK 17 and 21 (see [Build, CI, and Release](../operations/build-and-release.md)).
 
 ## Where to go next
 
-- [Rule Catalog](../rules/rule-catalog.md) — every rule grouped by concern.
+- [Rule Catalog](../rules/rule-catalog.md) — every rule grouped by category.
+- [Rule Metadata and the Rules Tree Report](rule-metadata-and-tree.md) — categories, tags and the generated report.
 - [Custom Conditions and Predicates](../rules/custom-conditions.md) — the hand-written ArchUnit extensions.
-- [Build, CI, and Release](../operations/build-and-release.md) — how the jar is built and published.
+- [Build, CI, and Release](../operations/build-and-release.md) — how the jar is built, checked and published.

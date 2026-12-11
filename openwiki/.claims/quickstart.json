@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5bf9b223238b2bd0665284b535d00d621d0103d9c66b66190a3e37bb052d5c43",
+  "pageVersion": "sha256:f911f6231b50536c3423eddc0d09ebc5508848b65639e3c2944dfc31f7dcb93c",
   "claims": [
     {
       "id": "claim_a079424c25e54b46a484b67d07977f29",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:861ff3da38e4879b26b010c00b963e474b8044be845721becac77d6088f6d638"
+          "version": "repo-file-v1:sha256:1f018ba569ae7a1ff9d7575f2de6db2d47b8f44f4cbeac903e2dfa707ad39b2a"
         },
         {
           "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureUnitTest.java#L37-L74",
@@ -18,15 +18,15 @@
     },
     {
       "id": "claim_cce78700e8dc4845a9b02f06261b82bd",
-      "statement": "The library is published as com.ldiamond:architectureunittests at version 5.1.0.",
+      "statement": "The library is published as com.ldiamond:architectureunittests, and the main branch builds version 6.0.0_snapshot.",
       "evidence": [
         {
           "resource": "repo://build.gradle#L15-L16",
-          "version": "repo-lines-v1:sha256:6bd44bad9514f5096cd5e62fa1b29621638da7ca0bee5b7f5d5b5f270788d7d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlmMzcyMDlhNDM3YWJjNmVkYmFjMWNlOTgzZjU3YTZkYTU3ODRiMzAwYmM4NTgxNGJmMWI3OWFmOTFmYWQwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ1NzIzZmI2ZmI3YTNhNjI0OTdmMjFhZGIwYTVjYWQ3NWI5YTlmMGJkYTEwZmE5MzBkMjRlYzY0ZjllMWQ0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgyNDk4YmQ0ZWQ3MzA1NDgyOTM4ODI2MTdjNjBkZTFkN2JjZTQwOTg2YzVjOTg2ODAyOTJhODY3NjlmNzY5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTllNjkxYjc1MjdhYzZmOTQ1NzNiYjljZGMyZjlhODE0YmE2Njc1NGY1OWI0MDE4NTFlNGI5NzIxZjE3NDM0NCJ9"
+          "version": "repo-lines-v1:sha256:1f52317c26d74e83386457b27b9093b1d3b04c7e4469951d0a19f93567f3c787:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlmMzcyMDlhNDM3YWJjNmVkYmFjMWNlOTgzZjU3YTZkYTU3ODRiMzAwYmM4NTgxNGJmMWI3OWFmOTFmYWQwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGRiNTIyNzNkMjZmNWQ3NDUzODNmNDk0YTQwODU3NjQzMDQwZjdlZjExYmMwMWMwMmQ1OWUxMjViMzBkMzk0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgyNDk4YmQ0ZWQ3MzA1NDgyOTM4ODI2MTdjNjBkZTFkN2JjZTQwOTg2YzVjOTg2ODAyOTJhODY3NjlmNzY5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA4ODM5NzU5YWY4ZmYxYWFmNDI0N2QxNjA2ODdiMTU2Yjg5MWIzNWU5NWEwNWIzNTRhODBmYjY3ZjkzNmI5YiJ9"
         },
         {
-          "resource": "repo://build.gradle#L189-L193",
-          "version": "repo-lines-v1:sha256:66cfa786910d66a16ad2fe24fb0c3d23a43d655a85ecad57799e707daba05963:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2MxODY5MTQzMTRkMWRmMDAwMDI1ZTcwYzRlM2JjZjIwYjM5ZWZmOWQ1NTk4ZTlhNzBmODMzMmJiOGY1YWUxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkwOGE3NjgyZmNkNjEzYWE5YTdkMzY3NjM3MmVhMzhiZjBmNjIyOTBiZGY1NDQ3MzVhNDA1OTRmMzE4ZmJkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWIyYzJhZjA0ZWY0MmY5NThiMzFhMmJkNjRhMmIzNjE2NDg3ZWRiNDY4OWY4NjFlZGJjYmNjMWM1YTRmZTg2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDk0ZjkzNTM0NjI5YmQ2ZTM0NDIyNGFlZDBjMmM2NmJiMWRjOWMwZTI0ZWQ0OTY0NGVjZmE4NzIxNzgxZmFmMCJ9"
+          "resource": "repo://build.gradle#L248-L252",
+          "version": "repo-lines-v1:sha256:da78b2a287bc8f6dc3072b90448c0c09bc262ddd85ccbe070175c92fea32a0d2:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFiMzIzZjlhZWM0MzczNTQyNTI1NDZlZDgxZTE1Y2I1YmQyOTg5NTYzNDk3MTdiMDdmMTI2MWE0ZDI5NWYzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmOWY1NzNiY2M5OTc2YjEzNGJlYzAxMGI5N2Q5NDM4ZTdlMzU5ZWY2ZDlhMjExODdkMjBlODhiMTQ1NzczNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDc0ZGM5NTUxZDgxN2Q1MTBlYWYwMzE5ZTVlZjZkNWMzOWYyM2I4YzJkMTUxMjNkYTI3NDA4YzAwODY4ZWU0MCJ9"
         }
       ]
     },
@@ -43,6 +43,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-11-05T03:23:32.912Z"
+    "at": "2026-12-11T00:10:59.877Z"
   }
 }

@@ -1,11 +1,11 @@
 ---
 type: guide
 title: Quickstart
-description: Orientation for the ArchitectureUnitTests repository — what the library does, how consumers call it, how to build and test it, and which wiki page to read for each task.
+description: Orientation for the ArchitectureUnitTests repository — what the library does, how consumers call it, how to build, test and browse the rules, and which wiki page to read for each task.
 tags: [quickstart, overview, navigation]
 verified:
   - by: openwiki/0.8.0
-    at: 2026-11-05T03:23:32.912Z
+    at: 2026-12-11T00:10:59.877Z
 sources:
   - id: openwiki-source-18fdeaac7d12c7b7f20e3a74
     resource: repo://build.gradle
@@ -13,12 +13,12 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b689dec9efff60172d53fbbb
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureUnitTest.java
-generated: { by: "claude-code", at: "2026-11-05T03:23:32.912Z" }
+generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
 ---
 
 # Quickstart
 
-**ArchitectureUnitTests** (`com.ldiamond:architectureunittests`, currently version 5.1.0) is a Java 17+ library that bundles 43 opinionated [ArchUnit](https://www.archunit.org) rules. A consumer project adds it as a test dependency and runs every rule with one call:
+**ArchitectureUnitTests** (`com.ldiamond:architectureunittests`) is a Java 17+ library that bundles 43 opinionated [ArchUnit](https://www.archunit.org) rules. The latest release shown in the README is 5.1.0; `main` builds `6.0.0_snapshot`. A consumer project adds it as a test dependency and runs every rule with one call:
 
 ```java
 @Test
@@ -31,7 +31,7 @@ To skip rules that don't fit a project, pass the enum constants to exclude:
 
 ```java
 ArchitectureUnitTest.testArchitecture(
-    Arrays.asList(ArchitectureRule.USE_ARRAYLIST_INSTEAD_OF_VECTOR),
+    List.of(ArchitectureRule.USE_ARRAYLIST_INSTEAD_OF_VECTOR),
     "com.example.myproject");
 ```
 
@@ -41,39 +41,46 @@ If any rule is violated, the test fails with one `AssertionError` listing every 
 
 | Path | What's there |
 |---|---|
-| `src/main/java/com/ldiamond/archunittest/ArchitectureRule.java` | The enum holding every rule, plus the two hand-written ArchUnit extensions |
+| `src/main/java/com/ldiamond/archunittest/ArchitectureRule.java` | The enum holding every rule with its category, since-version and tags, plus the hand-written ArchUnit extensions |
 | `src/main/java/com/ldiamond/archunittest/ArchitectureUnitTest.java` | The static `testArchitecture` facade |
-| `src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java` | All tests |
+| `src/main/java/com/ldiamond/archunittest/RuleCategory.java`, `RuleTag.java` | Rule metadata enums |
+| `src/main/java/com/ldiamond/archunittest/RuleTree*.java` + `src/main/resources/…/rules-tree-template.html` | The browsable rules tree (HTML/JSON) |
+| `src/test/java/com/ldiamond/archunittest/Test*.java` | The three test classes |
 | `src/test/java/com/ldiamond/archunittest/<topic>/{good,bad}/…` | Fixture packages that pass or break specific rules |
-| `build.gradle` | Build, coverage, PIT, OpenRewrite, Sonar and publishing configuration |
-| `.github/workflows/build.yml` | CI: build and SonarCloud analysis |
-| `README.md` | User docs and the rule table with "Since" versions |
+| `build.gradle`, `settings.gradle`, `gradle.properties` | Build: JDK 25 toolchain, Java 17 bytecode, coverage and PIT gates, on-demand OpenRewrite, Sonar, publishing |
+| `.github/workflows/build.yml` | CI: build + Sonar, tests on JDK 17/21, PIT |
+| `calm.json` | FINOS CALM model of the architecture; `AGENTS.md` says when to update it |
+| `README.md`, `CHANGELOG.md` | User docs with the rule table ("Since" versions), and release notes |
 
 ## Everyday commands
 
 ```bash
-./gradlew build    # compile, run tests, JaCoCo coverage, jars
-./gradlew test     # tests only
-./gradlew pitest   # mutation testing -> build/reports/pitest/
+./gradlew build              # compile, tests, coverage gate, jars
+./gradlew test -PtestJdk=17  # tests on another JDK
+./gradlew pitest             # mutation testing -> build/reports/pitest/
+./gradlew rulesTree          # browsable rules -> build/reports/rules-tree/index.html
 ```
 
 ## Where to read next
 
 | I want to… | Read |
 |---|---|
-| Understand how the library is put together | [Architecture Overview](architecture/overview.md) |
+| Understand how the library is put together, and its external systems | [Architecture Overview](architecture/overview.md) |
 | Know exactly what happens inside `testArchitecture` | [Rule Runner and Failure Aggregation](architecture/rule-runner.md) |
+| Understand rule categories, tags, versions and the generated rules tree | [Rule Metadata and the Rules Tree Report](architecture/rule-metadata-and-tree.md) |
 | Look up what a rule checks | [Rule Catalog](rules/rule-catalog.md) |
-| Understand the Spring `@Cacheable`/`@Transactional` self-call rules | [Custom Conditions and Predicates](rules/custom-conditions.md) |
-| Know which rules are broken or untested | [Known Rule Issues and Gaps](rules/known-issues.md) |
+| Understand the Spring proxy self-call rule or the JSpecify `@Nullable` check | [Custom Conditions and Predicates](rules/custom-conditions.md) |
+| Know which rules have wrong messages or no test | [Known Rule Issues and Gaps](rules/known-issues.md) |
 | Add or change a rule | [Adding a New Rule](workflows/adding-a-rule.md) |
 | Understand the fixture-based tests and their exact-length assertions | [Test Suite and Fixture Packages](testing/test-suite.md) |
 | Run or interpret mutation testing | [Mutation Testing with PIT](testing/mutation-testing.md) |
-| Build, run CI or publish a release | [Build, CI, and Release](operations/build-and-release.md) |
+| Build, run CI, use OpenRewrite or publish a release | [Build, CI, and Release](operations/build-and-release.md) |
 
 ## Things that surprise newcomers
 
-- Rules are **opt-out**: upgrading the library turns on any new rules automatically.
+- Rules are **opt-out**: upgrading the library turns on any new rules automatically. Rule names are public API, because consumers type them to exclude rules.
 - Each test runs **all** rules, so fixture code must follow every rule except the one it targets.
-- The PIT mutation score covers only the runner and two custom extensions, not the declarative rules.
+- Every rule must declare a category, a since-version and tags, or `TestRuleTree` fails.
+- `build` fails if line or branch coverage drops below 98% / 90%, even when every test passes.
+- OpenRewrite tasks only exist when you name them (`./gradlew rewriteRun`); they aren't listed by `./gradlew tasks`.
 - Release signing is commented out in `build.gradle` and must be re-enabled to publish to Maven Central.

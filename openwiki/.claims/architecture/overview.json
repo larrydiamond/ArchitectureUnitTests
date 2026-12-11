@@ -1,21 +1,7 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a1d85bf971295685fd9d8835f1516577d090cabc32055dd2cb27d32c8dc83821",
+  "pageVersion": "sha256:7da31589410e3d07d0dba809276c31b17d366c032d67a489a47d93090922d8ae",
   "claims": [
-    {
-      "id": "claim_fcb76d9a8f7b400a91db279762a49023",
-      "statement": "The production code consists of the ArchitectureRule enum, whose constants each wrap one ArchUnit ArchRule exposed via getRule(), and the ArchitectureUnitTest utility class with a private constructor and static testArchitecture methods.",
-      "evidence": [
-        {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L47-L306",
-          "version": "repo-lines-v1:sha256:f52dbf86f60cc08a2ab32821902c0e4c44efb64569517adb14e5d23253399b39:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2ZDc2MGNjNTg0MWE3MjFkNGY5ZDRkY2YyYjRhNTFkYWI3ZWY5MDViNDFmZDM4MDlmMjdmYzk2ZDc0NTE3ODYyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3ZWI3NjcwZDVjMzM4NzI2NzM2ZWNlZmQ5NzE4ZGE0YmRhYTg2MzQ5ZmNiZGU1MWMxZjliMDBlMTMxZmMxNmU2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1OGNkMTA2YzAxMDcxOTQxMWIwNGFkNmUzOGI1NDdlZTIzMDU3YjZkMWI4ZmIwYWNkZTM2OTI1OWYzNzM5MjgwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5NWEwNzJjZTlmZTNhNjk3N2E2MjNmYzJmMjk3NTMyNmEwMjgyMjA2NjI2MzUxMWVkZjc4MTRlZDg4ZmQ3M2MzIn0"
-        },
-        {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureUnitTest.java#L33-L76",
-          "version": "repo-lines-v1:sha256:02b61536264130f4b70d7227e8c40f8d75e214d968e5704a4281c781824b6aa3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlY2UwMDVlMjY3MzI5M2YzMzhlNmRiNWIxNDljMjQ4ZmZjYTUxMWQwZTg5MDhhZjIwZDliNDQ5MGYwZjcwN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljZDlkZjhmNDNiNzE5Mzc0MjQwZDE1OGNlZWE0OGFhNWQ1OTU5NGFiN2VjNDdjNTliODY3YTA0ZjcwNzkzMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        }
-      ]
-    },
     {
       "id": "claim_8bb3030f9e0d4047ac3358b5276da4be",
       "statement": "testArchitecture iterates ArchitectureRule.values(), so every enum constant not explicitly excluded is checked; adding a constant automatically includes the rule for all consumers.",
@@ -45,12 +31,12 @@
       "statement": "Framework-specific rules reference Spring, JPA, and other annotations by fully qualified string names, so the library only depends on archunit-junit5 at implementation scope and keeps Spring/JPA as test-only dependencies.",
       "evidence": [
         {
-          "resource": "repo://build.gradle#L36-L52",
-          "version": "repo-lines-v1:sha256:b5ffc90958a84ccd120beef9451c4ea9e238bbc8478e0acec7388d633004fbe4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhNzc4MGI4M2VjYjI4Yzg1ZTRiY2I0ODVkZWRjNjg3MzQwYjE4MThmODc0MmU0MmM2OWVmOGRhMzIyYzBiNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiMjNhMmQ0ZDg4YWFlOThlNzU5Y2M5Y2E0ZjcyMTY0MTA4NmM0MDk5NTUxMjk3YmFiNzRiZTgyYzUxODJjNjcifQ"
+          "resource": "repo://build.gradle#L42-L65",
+          "version": "repo-lines-v1:sha256:348f645b2aa834d05c836b93f07cba83efa0241ff9d840ba5a51e422394f3b52:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYTMxNDVhZWUwZGEwNTkyNGQzYWQwYjFlZWI0YWRlNzc2MWI2NjdkOGE5NjE0NmRlZWYzOWFiZDFjZTQ4Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiMGY2NTJjOTVkYTcyZDBhOWRjZTMzZjVhMDYxYzU2MjgyMTY4YmE5Y2NhZDdiOGZjYWQ4ZTUwZGZjYzQ5N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5OTdmOGU2MTgwNjk1MmY5NGY4ZWVmZjJhN2FlNzQ4MDhhMzE1ZTA1NWE3MjJhZGExYjVjNWFjMWQ3NzdiMDcifQ"
         },
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L139-L188",
-          "version": "repo-lines-v1:sha256:3b3b41fd3a93fff5dadd6e1feef4d9516c508fda5f46e06eebfd2554499f24c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0OWQ1YzZhYWU2MDg5MWEyMjQzODJhYmUwYjc3YTIwYWY1MTgyOTViOGMzMDUzOGJkOWM5YWFmMmY5ZDFkNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZWUxZDIwM2QyZTIyMjUyY2EwYjgzMmJkMmY1OWM3ZGU1OWJmYWJlOTBmMTRlNzQ1MjI1M2EyYTE1NDM1ZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMjdhYmJlMGIxOGE3ODVkMTM3MTJhN2U2MWRmOTcxM2VjMDVlMWVkN2RiNWJiNmZkM2U1YTVjMjYwYThhYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMjc0MjkxNTdhZTRiMmQ1ZTJlYjNmNjM4MDE3MjYyNzZmMzFjNzBjZTNjYjgxOTNiODJjNTQ4ZDUzYTgyMTMifQ"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L158-L189",
+          "version": "repo-lines-v1:sha256:e92912aa10588ee2bd4ca4a45d8b39db0a60d04d44cf553bafcc9c1ae52d7be4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiOWY2ZDZlMTJkNjNhMWMzZjdkMTIzNTQ1NDllOTkzYjM1MjE4NDdhOTJjNzcwMTI3NGUzYjYzZmM1ZTA5OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYzMyODQ5Y2I0YjA5YWYxYzZmMjc1M2RiZjQ5YmYxNzYzNTRmZmQzZTAxN2UyOTJlMTA3NjQ5YjBmY2ZmNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMjdhYmJlMGIxOGE3ODVkMTM3MTJhN2U2MWRmOTcxM2VjMDVlMWVkN2RiNWJiNmZkM2U1YTVjMjYwYThhYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiOGU2M2FiYTc3ZmEwZjUwMjYyNGFhNDExNDAxZjc2ODJiYjFiMDkzZGY1YmM3ODY0NTk2ZGIxMTk4M2QyYzIifQ"
         }
       ]
     },
@@ -59,14 +45,54 @@
       "statement": "Most rules call allowEmptyShould(true) so that a rule whose selection matches no classes passes rather than failing.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L114-L133",
-          "version": "repo-lines-v1:sha256:08a32727e7512ad373a607c33e994953bbcc9632fb66686f537bec52ec7d9e96:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NzEwOWJjMjdiYjJjZWM3ZWJiNDcxMTYzZjY1ZjlmOTgyODhjOGRhZDE1NDRmNDRiM2U4OGE1ODdlNzU5ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3ZmY5MzUyNDc3YmMwNWI4M2MyNTExMTJiOTIzYTYzYzRhYWU2NmJkYjE0ODQ3OTVkNGMwZjE1NmYyY2RkYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0NWRjNWRiYjdhNzllZDM1ODlhM2ZmYmVhYzZmNmM0YzQyOGZkNDZiY2VmODAwZWIxMjkzMTUwMDkzZTQ4YTMifQ"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L132-L145",
+          "version": "repo-lines-v1:sha256:853c321fcd16171c7b5d7e209702234ff3c66d32ca6a17b58382b2442375f5dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlMTM1ZGM4YmNkMjg1NDFkZDg5YjY0YjFlNzhlZDcwNDg1MDM3NDc4OTY0Y2M0OTFlNmY0NzViNGQ5NGJmMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MGE1MDZjMDZlM2VjMTQzNzgwZWQ1NmM2YzA2ZjM4N2RmNTMwOGM5MDk1MjIzOTNjOTkwNDllMGUxMTRlNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkYzgxNTlkZjkxYjUyZmMyY2IyZTE1NzI3YzQ0M2M4ZjkwYjc3YzQwY2JjNjljMjkzNTU2NTBmY2IxYWY2NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkMzlkMmY2MWE5MTZjMDUzZDhhNzUzMTE4ZDI3ZWVkZjA0M2E5MjhiOTk3MmQxNTdkOTE0ODdkYTJlZDlmYzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0246c4134f04aff8fa113a92ae9538e",
+      "statement": "Each ArchitectureRule constant wraps one ArchUnit ArchRule and declares a RuleCategory, the library version that introduced it, and an unmodifiable set of RuleTags as constructor arguments.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L352-L400",
+          "version": "repo-lines-v1:sha256:9b0a9d2f1d468cd8ce2d250d78d95fd72d8b0c866f26b7970b9c8ad664011763:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MzZlMDU2MWEyYWM5N2MzZDM4Mzk3NDA5ZTgyZTkzMmM1ZTE2NDE0NTM2MTU4YjIxMTBjNzUzNjc1MDAyNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNmFjOGQ2NjBmYWRkZDI0NTQzNDYzMTU5YTM1NzkxZWFkNWQ2ZmFlZDE4MGYyNDhjZTQ1ZTA3ZDYxZmI1MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0YTc1YmM5MmNkYjZlMWMxNjZjMTI4MmRlOGI3YTk0Y2FkY2Y2ODI0MDhhZDYyMGFjNzNhZDQ5NzY1N2NmZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_904a5b551eb248a4ad88bafca2ed6893",
+      "statement": "The ArchUnit dependency is pinned to an exact version because the declared version is copied into the published POM.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle#L42-L44",
+          "version": "repo-lines-v1:sha256:8474679e9db29ce0b0d2c652ef733d3e094921e07cbb4476dd3c1f86ff4619f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JhMzE0NWFlZTBkYTA1OTI0ZDNhZDBiMWVlYjRhZGU3NzYxYjY2N2Q4YTk2MTQ2ZGVlZjM5YWJkMWNlNDhjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM0MmE0MjI0ZGM5ZTJjMzIwOGU5MDQzNzZhMGFkZDQ4ZWI4Y2JmZTZlMjVlYzJjYzkzM2ZjOThjZDQ3ZWZkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2IwZjY1MmM5NWRhNzJkMGE5ZGNlMzNmNWEwNjFjNTYyODIxNjhiYTljY2FkN2I4ZmNhZDhlNTBkZmNjNDk3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBmN2VhZDRlMDkxODMwOTM4YTllM2U2NWNmYWM4YjIyYzdhNDdmMDJlZGRlMzlmNTYzOTE4MDQwYmQ5N2JmOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3439184a35ae4c61a2042804fb87e35f",
+      "statement": "calm.json models the library as a CALM 1.3 architecture composed of the ArchitectureUnitTest entry point, the ArchitectureRule catalog and the rules tree report generator, connected to consumer test suites, ArchUnit, Maven Central, GitHub Actions CI and SonarQube Cloud.",
+      "evidence": [
+        {
+          "resource": "repo://calm.json",
+          "version": "repo-file-v1:sha256:d4fbdfc5f17a3c61c5728e5e216895cb07aef61d26d2ea803a5945bd8898884e"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1c17c1862834867aa5c375e279bed64",
+      "statement": "AGENTS.md requires calm.json to be updated in the same commit as any change that alters the architecture and validated with the FINOS CALM CLI, while rule additions, tests and dependency bumps do not require an update.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L1-L26",
+          "version": "repo-lines-v1:sha256:83ba25bb49a6e2d19e278d54ca16bf454f39fac0974977054abd3bd50436bf9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MDFhYTg0OTUyYjFlNDMwMmU1MDQ3YzJjNDI4NDkyMTg1NGE0ZmNmOWM2ZmIxZThjYWQzNmZlNGZkOGVmZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5YjQ4YzFjOTNhZjYzMmQwZDU0ZjM3NWYzNGJlNjNiZmUwODRkYTIxZGJmOThkODlmMmM1MTc0ZjRmNTY2ZWEifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-11-05T03:23:32.912Z"
+    "at": "2026-12-11T00:10:59.877Z"
   }
 }

@@ -1,4 +1,4 @@
 # Files
 
-- [Mutation Testing with PIT](mutation-testing.md) - How PIT mutation testing is configured in the Gradle build, how to run it and read its reports, and why its score covers only the small amount of procedural code in this library.
-- [Test Suite and Fixture Packages](test-suite.md) - How the library tests its rules — each JUnit test runs the full rule set against a small fixture package under src/test, asserting either a clean pass or an exact violation message and length.
+- [Mutation Testing with PIT](mutation-testing.md) - How PIT mutation testing is configured and enforced for ArchitectureUnitTests, how it runs in CI, how to read its reports, and why the score covers the runner, the custom rule logic and the rules tree code but not the declarative rule definitions.
+- [Test Suite and Fixture Packages](test-suite.md) - How ArchitectureUnitTests is tested — fixture packages that break or follow specific rules, positive and negative tests through testArchitecture, exact-length message assertions, direct rule checks, the rule-metadata and report tests, and the JaCoCo coverage gate.

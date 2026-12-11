@@ -1,38 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cd78edec920084782fd46f01a4ef40163f53239668c3eda7ab7e3ba58918ca28",
+  "pageVersion": "sha256:c86c45c34009cdf8f68f51078bdbd6e3b43634dcd743e3ed04882cbfa5234518",
   "claims": [
     {
-      "id": "claim_ee05495917b04889b9db4899323528c8",
-      "statement": "The library compiles with source and target compatibility of Java 17 and depends on archunit-junit5 at the floating version latest.release.",
-      "evidence": [
-        {
-          "resource": "repo://build.gradle#L16-L20",
-          "version": "repo-lines-v1:sha256:dd4256ef0658e815f686a54aedc40038a4218e1dcae509029df372b28ada316f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ1NzIzZmI2ZmI3YTNhNjI0OTdmMjFhZGIwYTVjYWQ3NWI5YTlmMGJkYTEwZmE5MzBkMjRlYzY0ZjllMWQ0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgxMWU5MmJiNjBmZDgwZmFmNDFlODllZGNkNjQ0OTc1ZTQ2ZjU2ZmNmNzE3MDE5MDY3N2JhYjJkZjgxYzkyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY1YzI3ODgzNTNjNjUyNDQzOWYzNjliZTU1NmIwODI3MjU4MGM4OTdkZjgzNzAzYzBmYjViMzJmNTQ5YWY0NiJ9"
-        },
-        {
-          "resource": "repo://build.gradle#L35-L35",
-          "version": "repo-lines-v1:sha256:2f1b7d8e72c2b157eb7471d7399de33599fe909a75b37f9cafa0b58d45cba8fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmYxYjdkOGU3MmMyYjE1N2ViNzQ3MWQ3Mzk5ZGUzMzU5OWZlOTA5YTc1YjM3ZjljYWZhMGI1OGQ0NWNiYThmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmYxYjdkOGU3MmMyYjE1N2ViNzQ3MWQ3Mzk5ZGUzMzU5OWZlOTA5YTc1YjM3ZjljYWZhMGI1OGQ0NWNiYThmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZhYzljNGViYjBmZTMyMzNkYWJiMjg1ZGRmYTNlNTY0YTJiMThiOGQ1MWVlN2RhOWQ0MTQ1OTRjMDk1YjA5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBmN2VhZDRlMDkxODMwOTM4YTllM2U2NWNmYWM4YjIyYzdhNDdmMDJlZGRlMzlmNTYzOTE4MDQwYmQ5N2JmOSJ9"
-        }
-      ]
-    },
-    {
       "id": "claim_df3aedef5ccf4ab896c715663afc4e7e",
-      "statement": "Spring, Jakarta Persistence, Guava, and commons-lang3 are declared only as test (or test compile-only) dependencies to compile fixture classes.",
+      "statement": "Spring, Jakarta Persistence, Jakarta Annotations, JSR-305, Guava, and commons-lang3 are declared only as test (or test compile-only) dependencies to compile fixture classes.",
       "evidence": [
         {
-          "resource": "repo://build.gradle#L37-L51",
-          "version": "repo-lines-v1:sha256:80a8ff3a1a2259b2bc30db301c7daf9dd99994039e3d9b64889c0d254f0b1990:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MTU2OTcyMTc0ZDFhMzBlZWMzMjBlZDEyM2IwMTk4NDY4MWFiOGM4ZjZmZTg4ZTZiM2M5Nzc1YmJiOGU2M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZjlkMzI2MDYzZjdjOWUxMmZlNmIwNGY3Yzk0ZTgzOGMwZGVjMDEwMDM3ZDM3ZmU2YWEyNmYwZjk2NzJlNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0YWU4ODAwNWUzODI4MzQ1N2QxZjkwNmY3ZjhjNzZiNWRhYWU5ZjBiMzU2ZThlMTQ3NDk5OTIwMTVlNmZlYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMTNiY2RjODY1NmY5ZmJiMWE1NmFkMWQ3NGE4OGFjNTUwMWU5ODU2YTU2YTIwNzYxOTk1ZDc3NDI0NWIzZjQifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_e9a4dcafb48d41408f8d17a23e223f99",
-      "statement": "The GitHub Actions workflow runs on pushes to main and on pull requests, sets up JDK 17, and runs './gradlew build sonar --info' using the SONAR_TOKEN secret.",
-      "evidence": [
-        {
-          "resource": "repo://.github/workflows/build.yml",
-          "version": "repo-file-v1:sha256:941c4d600ec6e058de0e5b536e8dd0c224ba627a033fb693c758a7899c5e3d4f"
+          "resource": "repo://build.gradle#L46-L64",
+          "version": "repo-lines-v1:sha256:c9b9195e27e2f4c533071ace1304798c3f12fc448eec34c427bc73ee632971ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MTU2OTcyMTc0ZDFhMzBlZWMzMjBlZDEyM2IwMTk4NDY4MWFiOGM4ZjZmZTg4ZTZiM2M5Nzc1YmJiOGU2M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZjlkMzI2MDYzZjdjOWUxMmZlNmIwNGY3Yzk0ZTgzOGMwZGVjMDEwMDM3ZDM3ZmU2YWEyNmYwZjk2NzJlNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5OTRlMDQyMzZmNmIzNjQ1ZmEwMGQ4N2VjMTI2M2VkMzI2YTExOGFmNjFmZTNkYzM1NjgzYjBmOTE4YTRhYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliN2FmNDc5MGNhMzUyZmJkYTk0MDIyODVjZTIwYmE4NzI2YmI2YzdlYjBhN2QxYWU2NTE5NDE0YTkxOGZjYTYifQ"
         }
       ]
     },
@@ -41,8 +17,8 @@
       "statement": "The test task is finalized by jacocoTestReport, which produces XML, CSV, and HTML coverage reports.",
       "evidence": [
         {
-          "resource": "repo://build.gradle#L141-L154",
-          "version": "repo-lines-v1:sha256:5fa2107eca69c14a007f3bf38f23d7eb9772215461cc082f9b73cea20e0dfbc8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYzM5N2U0MTA1MjEzYzVmMWM4ZmU1MWEwMzVhYWU0YmE4MjlmMzA5YTI0NjdkOTI4NjA5MThlYTAwY2Q2ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzOWQ0OWRiYjg0ZGRkNGIzMzAyYzhmNTBmNDM4MjkwMDFjOTAxMmQ3MmRlNjFhMDVmODkyOTgxMGJkMzY3NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5ZTZjYmNlNzA3NWViNGI4NWQ2ZTMyMzVlNmY5YjNjYmQ5OWQ4MjUzZTk5OTQ5ZjQ1MDkyNzc1ZmEwODIwODgifQ"
+          "resource": "repo://build.gradle#L69-L84",
+          "version": "repo-lines-v1:sha256:be06a913627c562ec37d181f0981e40523bd2606890f8836efe5b16d8d79af20:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZGNlZDA5MTA0NTU0ZGU3NzQ4OTcxZDBhY2IxZTE5Mjc0Mjc3ZThkZjVhNmNjODczYmM4NmJjMzU4MjI2YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5OTdmOGU2MTgwNjk1MmY5NGY4ZWVmZjJhN2FlNzQ4MDhhMzE1ZTA1NWE3MjJhZGExYjVjNWFjMWQ3NzdiMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1MWJkMGU1NDU1OTA5Y2Q2MWMyNWNjN2E3NTA4YzY4OGY5ZTcwODVkOWVhNWQ0ZGQ2MTE1YjUzNWM4Mzc0OTUifQ"
         }
       ]
     },
@@ -51,7 +27,7 @@
       "statement": "Publishing targets a local build/repo directory and Sonatype OSSRH, choosing the snapshot or release staging URL depending on whether the version ends in SNAPSHOT, with credentials from Gradle properties or OSSRH_USERNAME/OSSRH_PASSWORD.",
       "evidence": [
         {
-          "resource": "repo://build.gradle#L161-L184",
+          "resource": "repo://build.gradle#L221-L244",
           "version": "repo-lines-v1:sha256:393047da3b12b6017045d896ce8199f6a6b751559ac00f0564e549779da7a810:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YTEwYjRhYWVkNjEyODFkNWVmMTVkZGMxMzM1ZTNhZDA0NjZlMWZmMWY4YzNmNTk5Njk3NDdlZWNlN2QzMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzNzkwMmZkYTZjOWY1NTQyNDIzMmQ4ZjU1MzAwMTg5OTgzZDJjY2M5YjdlYTU4ZjkyYzc0ODlhNTBiMDY5MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgifQ"
         }
       ]
@@ -61,28 +37,100 @@
       "statement": "Artifact signing is commented out in build.gradle and must be re-enabled for release builds.",
       "evidence": [
         {
-          "resource": "repo://build.gradle#L220-L232",
+          "resource": "repo://build.gradle#L280-L292",
           "version": "repo-lines-v1:sha256:4eb26062972367cb196ed2e7d9a630708adf574e0535982a5d3f6062557b1001:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjY2M1ZThhOWE3YWQ2MDhhMDRmMjQyNTMwMzQ1Njk0YmQ3MTUwYmQ3MzMxNTUxMzI4NDE0MmI2YTM5YmE0YjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmMjkxYzdjZTkxOWY0NjU0ZjY2ZTk0ZjY1NDdkMzQyYzU0MWQ2MGZlMjUwNTNjZTEyODc3NDcxN2QwMGFmMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_584b508b6f5845f7888d67d6d2d99126",
-      "statement": "The OpenRewrite plugin is pinned to 7.39.0 and configured with a curated list of active recipes that run only via rewriteRun.",
+      "statement": "The OpenRewrite plugin is pinned to 7.39.0, declared with apply false, and applied with its recipe dependencies and curated recipe list only when a requested task name contains 'rewrite'.",
       "evidence": [
         {
-          "resource": "repo://build.gradle#L8-L9",
-          "version": "repo-lines-v1:sha256:c353eedda11c20ca46db036440934960be4fc142a71afeb700049611bc9f7d55:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE0MWU5NDg3YWE2MTJjOWJjYzVlMWJjN2U0M2ZjNjgxNDAzODE0MTM4ZGY5YzFkMTFhOTEyYTYwYTY3MTc1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIxN2E0MTVkYzkyYmM1Mjk4YzFhYzZmM2ViYmYwYWMwYjE2N2VmZGJkNTc2Mjg3Mzg4MTg1MDRhZTQ1MDQzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1NGI1NGI1NTNkY2VmOWIxYWViN2Q5NTNjMGY5YmMwMzZkNWEyYjViMDI4Y2UxMDYwMWRhZDI4YzU2Mzc5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzdlZGU3MjU5M2U4YjMxNzJiMTZlZDEyOGU0NGM4ZGUzNmUwNjZhNTc0NTUzYmM1OGQ5MjkxN2NlMThjYWQyMSJ9"
+          "resource": "repo://build.gradle#L151-L219",
+          "version": "repo-lines-v1:sha256:71af9885d503ac47adfe2b2ec7556dd90a5ebc2e1bc6ea40566311889a11ded7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkODhkYWVlMGM4ZDAxMmJjZjdmMjNkZGZiZjliMWJhODRmOThhYWE5NDdjZTZmM2Y0YTlmMzVlNWFjMzAxNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkOTc0NmYyM2JhZjJiYjRiNjFhMjI2YTg0OThiN2E2OGU1YWI1ZmNkZmEzNTczYTU4NTE0YzRlMGY0ODhjY2MifQ"
         },
         {
-          "resource": "repo://build.gradle#L85-L139",
-          "version": "repo-lines-v1:sha256:91afc4da06401ccf07682ac731e62e76f63f23c6a2af2f1ae724c02840117e89:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZjU4NzA2Yjk4NzBiOWEwNmEyNGE2YWEzMzExNmE4NGZhMzZlM2U1YTQ2MGZkZjgwMjU5NmEyZDhhZTZkMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkY2NmZDA5OTc0NGIzYzY5OTBlM2E1M2I1NGI3ZjRlNGFjOGI3MTIyNDIxZTgxMTljYjA2Mzc4NzM5OGFhNWMifQ"
+          "resource": "repo://build.gradle#L8-L9",
+          "version": "repo-lines-v1:sha256:c8a121e16983286aba5de78a57a808246db391e9bf0ecba393c45742e1439551:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE0MWU5NDg3YWE2MTJjOWJjYzVlMWJjN2U0M2ZjNjgxNDAzODE0MTM4ZGY5YzFkMTFhOTEyYTYwYTY3MTc1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTA0NmU2M2UyZTRjYjZiYTEwZjE1NTM3ODU4ZjNlNGRiNDgwOTRhYjcwZDFiNTFiOGQzMDc4NTc1OWVmNzNmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1NGI1NGI1NTNkY2VmOWIxYWViN2Q5NTNjMGY5YmMwMzZkNWEyYjViMDI4Y2UxMDYwMWRhZDI4YzU2Mzc5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQ4ZjRiMTMzYzQ2ZWYyYTFkNzdiNDI3OTVkNzVjOThjYzA0ZDdhMDQxNGE1NmMzYjdmOWUyNjIyY2I3NGZiMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0be1585015d4e34a3d6c3f39c530391",
+      "statement": "The build uses a JDK 25 toolchain but compiles every JavaCompile task with release 17, and the testJdk property switches the test launcher to another JDK.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle#L17-L28",
+          "version": "repo-lines-v1:sha256:4c65821e77b993e1ddb3a176b6c2d45061e42dfeff2fd8cbe467cb480b51aab5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjMzI5ZmY3Y2I2OWIxNWFjZDVjMTU2ZTkyNDYyYjQ2NTE4ZmU1ZTU3MmM3MmE0YWViMzNkNjNjMTZjMjU2Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiNjEzMzAyYmY5MzRmOWZmOGFmNWQ1MzYxODlkMjlkMzdmNGFhYzMyNzcxYmViMTliNjNlMzFlOThmMmVlZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NWMyNzg4MzUzYzY1MjQ0MzlmMzY5YmU1NTZiMDgyNzI1ODBjODk3ZGY4MzcwM2MwZmI1YjMyZjU0OWFmNDYifQ"
+        },
+        {
+          "resource": "repo://build.gradle#L67-L75",
+          "version": "repo-lines-v1:sha256:a418168464aba39dce7d594c8b1407f7a0cfcddc806cbd728498b0ddd48c0726:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM5ZWVjOTZmYTJhYmYyNDM0MmEwNjAwNGU0YzIwOThlMjE1MWVlY2I2MjM5OTIwM2Y2YTFhZGI5YWZjZTYzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDUwZjA2MDQ2MGNjNTRhY2JmMzVhOWJkMjVmZWNlMTE2MTgwMDdlNDdhNmJlODFjNzg2NmU0MzU5YmY2NjJkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzgxNGQxNDllNmQxZmE5MThjOGE0M2ZjODUwYzA3ZmZjNzNlYzk5ZDgxZTEwNmY4ZDBjYTA2MWU3YzgzM2VmMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d97547a76e9441978b3104e82a300bee",
+      "statement": "The check task depends on JaCoCo coverage verification, which fails the build below 98% line or 90% branch coverage.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle#L86-L106",
+          "version": "repo-lines-v1:sha256:027718266faaaca48c8bf4c30988c1a39a452a216a8b7a980f95f6184529b2ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1NGExMjdlNTMxZDMxYzc2N2FkZjIwNGQ3NTU4NGM4NzcyNDk5NDAzMzU1N2ZiMjdiOGYwMDQyZTdkY2JjODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllODRiOGZmNTdmZjRiNTNmY2U1ZDdmZDcyMDU1MzgyYzlmYmU3Yjg1Y2ZmMjI1OWUxNDBlNWE3MTQ3OTE5OWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_da0a6f35690246819a2c1457df062404",
+      "statement": "The configuration cache is enabled for every build in gradle.properties, and rewrite and dependencyCheck tasks are marked incompatible with it.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle#L108-L111",
+          "version": "repo-lines-v1:sha256:30f5ecab37cf3cc3b3b2a5710e1014b92039387e9bdce007de8537e084865579:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI3NjY1NDIzYmNlNmIyMWRiNDUxNWU0ODQ4M2ExZmY4NjlkNGNmZDkxNGExN2Y5OTgxYzMyOGUxZDk1Y2I2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ZiMTAyY2UwZGQ0YzUwYjU1ZWJiMzhjZDVmZmYyMmRlNzZkNDQ0ZTQ1ZmZiNjc4OTNiMTg1Yzg1NTM5OWM0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjlkYThlNzc2YzNkZTU0NTIxNTVhYzliMGQ4N2EzNTNkNTIwN2MyMGJlZjc1NDBmOTdiYWU1NTEwODk0MjE4ZSJ9"
+        },
+        {
+          "resource": "repo://gradle.properties",
+          "version": "repo-file-v1:sha256:ab2556d77ef55fe5458f8411dc700a059d0a38c31529a1f7f3fa47113ed1c888"
+        }
+      ]
+    },
+    {
+      "id": "claim_a32d565b76ab4f65ba05cad55238ac52",
+      "statement": "CI runs a build job with JDK 25 that runs build and Sonar analysis, then test jobs on JDK 17 and 21 and a PIT mutation job that both wait for the build job.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/build.yml#L8-L83",
+          "version": "repo-lines-v1:sha256:bf8b4dd0d5348c71c2d3d72c95ad411042bce1dbe770bfebc62c73850756c9d2:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNWE4OTM2ZTk5MTM1OGU0YmY5ODM4NDliODE2YzkzYTUwZjRhNWU2MTMxZWUyZTg2ZWE0N2FmNWNiZGQyOGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwOTA5MzIyMmIxYzhjMDBiOWE0NWVhYWNkNTZiMTYxMjQxNzYzZGVkNTgyNTE1OTllN2M3ODM3NDI1YjgzNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7aa4c235f43e40a0bbd791e7a6fc7ddc",
+      "statement": "isReleaseVersion checks for an upper-case SNAPSHOT suffix, so the lower-case version 6.0.0_snapshot is treated as a release version for OSSRH publishing.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle#L16-L16",
+          "version": "repo-lines-v1:sha256:0db52273d26f5d745383f494a40857643040f7ef11bc01c02d59e125b30d3946:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGRiNTIyNzNkMjZmNWQ3NDUzODNmNDk0YTQwODU3NjQzMDQwZjdlZjExYmMwMWMwMmQ1OWUxMjViMzBkMzk0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGRiNTIyNzNkMjZmNWQ3NDUzODNmNDk0YTQwODU3NjQzMDQwZjdlZjExYmMwMWMwMmQ1OWUxMjViMzBkMzk0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgxMWU5MmJiNjBmZDgwZmFmNDFlODllZGNkNjQ0OTc1ZTQ2ZjU2ZmNmNzE3MDE5MDY3N2JhYjJkZjgxYzkyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA4ODM5NzU5YWY4ZmYxYWFmNDI0N2QxNjA2ODdiMTU2Yjg5MWIzNWU5NWEwNWIzNTRhODBmYjY3ZjkzNmI5YiJ9"
+        },
+        {
+          "resource": "repo://build.gradle#L221-L238",
+          "version": "repo-lines-v1:sha256:bc5cc3da14ac95431d0a087f1311e134827aa942ad92d35f749dcdcdca6c571e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YTEwYjRhYWVkNjEyODFkNWVmMTVkZGMxMzM1ZTNhZDA0NjZlMWZmMWY4YzNmNTk5Njk3NDdlZWNlN2QzMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4MGJlMmFiOTk3M2NmYjc4OTI3Yjc0NzU5ZDRhY2E4N2U4ZDM4ZjY4NGFjZWUxMWU0OGZlNmYzNDI5NjBjZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2303b5703824aafbbf825b07d370d10",
+      "statement": "Release signing and the sign task dependencies are inside a block comment and must be re-enabled to publish a release.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle#L281-L292",
+          "version": "repo-lines-v1:sha256:f588eecf27d3b68139da9472e41f6bfb43218c37ab102df35a33b6b49b44a162:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYzgyYzQ5MDdkNmM5MzkyMzM1ZjhjNjZjNjk2ZTA2NzM3MTBjY2M3MGYwYTQ0OThjNzk4Zjg1ZGM4MTI2ZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjY2M1ZThhOWE3YWQ2MDhhMDRmMjQyNTMwMzQ1Njk0YmQ3MTUwYmQ3MzMxNTUxMzI4NDE0MmI2YTM5YmE0YjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-11-05T03:23:32.912Z"
+    "at": "2026-12-11T00:10:59.877Z"
   }
 }

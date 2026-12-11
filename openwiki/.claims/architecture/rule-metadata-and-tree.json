@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c319ad9012f6e8d48da659f0c3b31158b4096e88581b1d0f4a7759a0b3a32142",
+  "claims": [
+    {
+      "id": "claim_a92b7cc5bfba46419e15b2079f45ac70",
+      "statement": "RuleCategory forms a hierarchy: each category has an optional parent, and getPath returns the chain from the top-level category down to the category itself.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/RuleCategory.java#L125-L170",
+          "version": "repo-lines-v1:sha256:c2b5ecd631957d61ea3d38e49d35cfb473806c62b08225cf717f9081fe5c00cf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0Yjg0YzgxOWY3MzYzYWY0NDQzZjAxMzNkMTNlYjBlYThjN2UwYTU0ZjIzZTU2YWUwNzA1ZjM1MmI3MjRiNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d62aadad14d47308ffcc4bdb97e94ce",
+      "statement": "RuleTree offers three views of any rule collection: byCategory places each rule exactly once under its category path, byTag lists a rule once per tag, and bySince groups rules by introducing version newest first.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/RuleTree.java#L36-L100",
+          "version": "repo-lines-v1:sha256:6817dbb58a4f9680445e19b8a5ddd83ecc70a6f49b4d69afef0b5628e14d3637:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MTA5MzQ1NDdkYTVlZDBlMTZlMGZhYmVlNDllNTM1YzkwNDUwNTIyMDlhNDdmN2NlMWEzNzczODdhYjM5YzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiZmM5NTc0YzZkMzgwMjMxNDA4ODJiYzgzYmFmOTg4MGVlYzE3ZDc3MTE0MzA4NTgzMTAzN2VhMmI1YWZhZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMmI5ZTIxZmRjODZmYzJjMmVlNDQ3MjE4NWQ2NzY0NjdiZGQxY2JmMmUyNGI0ZGM2NDRhYjFhYmIzMzI1NDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3aa25828679e49e2a59204dc1be4df15",
+      "statement": "RuleTree builders ignore input order and duplicates by sorting the input into enum declaration order with distinct().sorted().",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/RuleTree.java#L102-L109",
+          "version": "repo-lines-v1:sha256:a0e2dacc74afc330e2aa0f4a2dc44252843e15b36b98d729ded4f5e0cdef1125:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhmOGEyYzlkMGE3YzAxYmI5YWRhZGFhOTU2NWUyYmZlMzljYTFlOTIxMWQ4NjczMmE0Mjc4OWQ3MzQ1YTFlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf08db278d15476393eb2969130af84e",
+      "statement": "RuleTree.VERSION_ORDER compares dotted version strings numerically part by part, treating missing parts as zero, so 10.0.0 sorts after 9.0.0.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/RuleTree.java#L19-L33",
+          "version": "repo-lines-v1:sha256:687b1d1a4be04a2740e91c6d5ec394cd13b1d3df1aefb3154ab99a141a4452e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2MmVkYTZlY2YwNDBlYzY4YjY4OGY4NTVjY2Q1NWQxOTAzOWY3ZGNmMDJhNDljODM0MWMzM2Y2N2NiMzljNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZGQ5MDc0YjhkNDUxYzM1N2I5NzQzYThhNWEwZThhNTVjY2QxZmRhNGYzODA5MjIwMDBkNzIzMTAyNmY4ZTgifQ"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/RuleTree.java#L98-L101",
+          "version": "repo-lines-v1:sha256:90f8be0e2bdf3faab5d7f969570720eb6e513c0464ec37c2a43eea15e12b3db9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTY2OTEzMDE0N2ExMTlkOTAxZWRkZWMyYTY2YTlmOGVmYzhjMDNlNTc4ZWJkNjQyOWVmMGE4ZWM3ZmNhYjI3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjU1OGE3MGVmYjhlNmUyZjRkMDQ3MDU2MzIwZWNiZjY4NWY5MWQ4YWQ4NWM3NGEyMDEzODdhMGY5NDMyMjI0MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_57f1e8e3a13f425bb3e84e9840401395",
+      "statement": "A RuleTreeNode's rule count is computed at construction as 1 for a rule leaf and otherwise the sum of its children's counts.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/RuleTreeNode.java#L40-L64",
+          "version": "repo-lines-v1:sha256:50b8ed516866c548bbed294bf9581a797455a6bb68431ac9ba542c1992484df0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZGMyMGQyZmUyNzgxYjkxYTRkZGFkMjZjZmRiODAzY2VkNzQ2OWY1YmJhOGE5N2EzMGQ2M2I0OWY5ODVhNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1MTMwNDg3NGE1NmNjNDc3ZmRjNmNhMjMwNzhlZTIxMWQzOGI2MGY0YjJjMTQ4YThkYzMzMmI1NzFjZWM3MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmNGQxMGIyZTRmYjBjMzgwOGNiMGE4NDQ0MmQwMmU1Y2E5MjIyMDE5NjIyY2ZlYWQyYTkzMWNkZmE1OWJjODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f1bc445a4014338aef961c11012e894",
+      "statement": "RuleTreeReport renders the category, tag and since views into a self-contained HTML page by filling placeholders in the rules-tree-template.html classpath resource, and throws IllegalStateException if the template is missing.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/RuleTreeReport.java#L195-L204",
+          "version": "repo-lines-v1:sha256:e0a2e0eb7145aee24ee55de7bb2d417b4b3ce074f73754d135434091ed0778f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NzE5ZGNjZmExNTlkZTM3NzUzY2VhMmJhYzYxZjQ1YmY3NGU2MjIyNTcxZjEwY2EwMTk3MzdlNWUwOGFmNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiNTM1YjMxZWJlM2RjNjVhOGE5Y2I4YmVmNmQ4MTI0YWVhNjdiZWE3NzNjYjlmODJkY2NjZGE0ODA5YjMwODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxMDRmMDU1NjViZDYxMzY5NjljYWMxMTUxZDAyMDBkNDIwYWYwYzg4MGViNDNhNjRiMDJiOGY4MjEwNThlNjgifQ"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/RuleTreeReport.java#L58-L101",
+          "version": "repo-lines-v1:sha256:201fbf50d149601aee724fb0a97c2654a869c54a4a6f68fd26b24b23711a62bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmMTg5NDI3NmJiY2UxNDRiNDAzYmQ1ODk2MWEyMjFiMjk1OTcwMzkwMmU2NGZiNDRkNmFhYzA4M2QwYjQ1YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1NTI0M2ZkYjdkZmU1MjY2MzBmYzFlMTBmZTNkMDNlNzk5MTdhZTlhMjUyMDRiMDNjYWFhODhkYWYyMjVlOTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c92fd30cf284426a8a320e81d7916dc2",
+      "statement": "Each rule in the HTML report splits the ArchUnit description at ', because ' into a Checks and a Why part and shows a copyable exclusion snippet naming the rule.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/RuleTreeReport.java#L119-L164",
+          "version": "repo-lines-v1:sha256:f6f0db826b67d76a4132657f3ae7c0a3cd241adfdae7fea759f58517a1a20826:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0ZjBiOGYyNDAyYmVhZjEyNTI2MzI4MDM2ZDU4NGZiOTUyNTU5YjE1ZWQ5Y2U1NGYwMDMzNzdkMjFmZWM5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5MmE4ZmU0OTVlYjZmMGIxNDU4MDk4NjQyYjEwNzQ5MzE3MTQ1NDU4ZGE4YTdkNWY1ZTM5MmJiM2VkZDg5MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkMDk1YjE4YzljMzRlZDJlMmM4ZTViNjI2MjYyN2FmOGE0ZTY2MGFmOGNkZTYyMTI4MWFlMjZiZDEzM2VkOTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_da60b74f98294054a1d8d0a25eb1c4d4",
+      "statement": "The JSON renderer escapes '<' as < in addition to quotes, backslashes and control characters, so the JSON is safe to inline in HTML.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/RuleTreeReport.java#L254-L289",
+          "version": "repo-lines-v1:sha256:4a95814865e10f527a52176b5bbcb2cdd6885df1331b44e422cd32f673f9885d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmZGE2ZDgwZjdiMzcwNDc2ZmM5ZjEzNTdjNGU2NDQ5YmMzYjFjMmM5NjJlMmQ1MGNkYzJlMTBhMGMyNzZlNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a4c637dab034d85940dcc09d9891d72",
+      "statement": "The rulesTree Gradle task runs RuleTreeReport.main with the build/reports/rules-tree directory and the project version, writing index.html and rules-tree.json.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle#L113-L124",
+          "version": "repo-lines-v1:sha256:e1f62f88be13b610bee692e4a1ff0954cee590631383c89763d909703113afa2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYzE2ZDQyODQ1YjlkMmExMTZmMmJmNTM4Y2M3NWZmOTFmZTQ1ZWVlZTllMTE0MjllYzRmZWJhOTczZGQzNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyMjkzNGZlMGIyZjY2YmI3ODcxNGViZGNjZTI0ZTJkZTg3MDk3ODVlYzY1YTYxOGE0M2RkNzY0NjRjYmEyM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhYWIzZjdmY2VjYjk4OTcwZmQxZjg2YmM4MWNjMjg3MDgwOTM0NWIzOGRmNTE2OWZmNWZmNTUwOGIzNWEyZTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/RuleTreeReport.java#L32-L56",
+          "version": "repo-lines-v1:sha256:f592e0a2e1b22a44d4aa8d0d331bfb85e6e7a3f1970443224338b3d64a528684:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2N2ZiMzE5NTk2ZTIzM2I2MDc2NTNkYjI3YzY3OTU0MmYwZWFkYWIyMmNiMTMyZTRiZDhhYzMzOGY4MzYzNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1ZDIzMTQzMzIxMzJkMDk1M2MxNDRhZWRiYzlhZGJiYmIxNDlmM2IzZGQxNTdmNmYxNGY4ODRmOGVjNDA2ZGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_755814f1f45d47bdb3fcbf91cf0c0a3e",
+      "statement": "The generated page remembers the selected view in localStorage and reveals a rule when the URL fragment names it.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/com/ldiamond/archunittest/rules-tree-template.html#L149-L226",
+          "version": "repo-lines-v1:sha256:73b0303618354113e168785d3fb7e881317406b4b2453e7bfcadf7b567dbb4f2:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyZDUwNmQ4YzM1NzE2Mjk3N2Y1YjU5NTk1NmIwYjYyZGQzZTNlNTRkNjc0YWE5OGZjYmNkYWFjOWJlZmEyMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4N2EzNzQ4ZGIwMGZhOGJlODI0N2FkOTNhNWJjNTczNjJlYzMyOWUwM2E4MDVkYWYyMzI1ZWQ0NmQ2Zjc1ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNmZhMzlmNzVkMTQ5ZTQ3NGY1YjI0YzBiZGJhYTk5Y2JmYjA5ODk4MmU1NTNkNmQ1ZGQ5YjBmYTI3N2U3ODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyYTQ4MjgyMmMyYmMyYjFiNGVkYTRjYTlhNzFlYzI3OGVjYzJhZDEwNGFjMjgzYTBmZmVkNzA1ZWIwN2JjMWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4d229816eec42d0a45eee92afebd2bb",
+      "statement": "Tests require every rule to have a category, a major.minor.patch since-version and at least one tag, and every RuleCategory and RuleTag to be used by some rule.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/archunittest/TestRuleTree.java#L50-L89",
+          "version": "repo-lines-v1:sha256:c2a4231054e91c7dc01de86c14b1d0ab4b0c4a10851e6b6feaf93e7368f9278b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmZjg4N2JhZWNiYjhiODVkODM4MzQ3ZGYzODc2OTU5NzkzMTliOTJmYTgyZjE5ZGY4NGUzYmI0YjM2OWE3YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2Y2ExYmVmNGUwMTU1ZDE4NmNmNjJiMTk1MTQ1NzgwYjk2NWE0ZWQ5NmNhMGIyZTFlMWJmZDQxY2I2NjE1MjgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-11T00:10:59.877Z"
+  }
+}
