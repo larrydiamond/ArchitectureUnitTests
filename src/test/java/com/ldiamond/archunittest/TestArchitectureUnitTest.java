@@ -20,12 +20,17 @@
 package com.ldiamond.archunittest;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import com.tngtech.archunit.base.DescribedPredicate;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.domain.JavaMethod;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 
+import javax.tools.ToolProvider;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 
@@ -350,5 +355,16 @@ class TestArchitectureUnitTest {
         assertFalse(predicate.test(classes.get("com.ldiamond.archunittest.optionalnullable.bad.SpringNullableOptional").getMethod("find")));
         assertFalse(predicate.test(classes.get("com.ldiamond.archunittest.optionalnullable.good.GoodOptionalUsage").getMethod("find")));
         assertFalse(predicate.test(classes.get("com.ldiamond.archunittest.optionalnullable.good.GoodOptionalUsage").getMethod("findNonNull")));
+    }
+
+    @Test void testReturnTypeUsePredicateTreatsUnloadableClassesAsNotMatching(@TempDir Path dir) throws IOException {
+        // Compile a class into a directory that is not on the classpath: ArchUnit can import it from there,
+        // but reflection cannot load it, so the predicate takes its catch branch and reports "not matching"
+        Path source = Files.writeString(dir.resolve("NotOnClasspath.java"),
+                "public class NotOnClasspath { java.util.Optional<String> find() { return java.util.Optional.empty(); } }");
+        assertEquals(0, ToolProvider.getSystemJavaCompiler().run(null, null, null, source.toString()));
+        JavaClasses classes = new ClassFileImporter().importPath(dir);
+        JavaMethod method = classes.get("NotOnClasspath").getMethod("find");
+        assertFalse(ArchitectureRule.haveReturnTypeUseAnnotatedWith("org.jspecify.annotations.Nullable").test(method));
     }
 }
