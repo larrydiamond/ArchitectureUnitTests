@@ -1,0 +1,41 @@
+README.md
+  s_6a890cb301c4cb::t_6f6ce82ef89805 179
+src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java
+  s_6a890cb301c4cb::t_a07276a64ef078 292,294
+  s_6a890cb301c4cb::t_5e0218669dcf65 329-344
+  h_bb8abe7e00e0ce 293
+CHANGELOG.md
+  s_6a890cb301c4cb::t_6f6ce82ef89805 17-20
+src/main/java/com/ldiamond/archunittest/ArchitectureRule.java
+  s_6a890cb301c4cb::t_ae70c129a7d41e 27
+  s_6a890cb301c4cb::t_ed560ba96d75ff 446,452-460
+  h_bb8abe7e00e0ce 324
+  s_6a890cb301c4cb::t_849b2a2800a06b 346-381
+  s_6a890cb301c4cb::t_f61d6d2d15bbc0 345
+  s_6a890cb301c4cb::t_d049b87c23c515 461-462
+src/test/java/com/ldiamond/archunittest/springproxiedmodifiers/bad/BadProxiedModifiers.java
+  s_6a890cb301c4cb::t_30cedd77ad043d 1-24
+src/test/java/com/ldiamond/archunittest/springproxiedmodifiers/good/GoodProxiedModifiers.java
+  s_6a890cb301c4cb::t_f39195631cd041 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "603892fb9db05566f53f73b481cf60b084cb6670",
+  "prompts": {},
+  "humans": {
+    "h_bb8abe7e00e0ce": {
+      "author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  },
+  "sessions": {
+    "s_6a890cb301c4cb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "da069f2e-773b-443e-8eb8-0fe108fb4683",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
