@@ -10,7 +10,7 @@ public class BadProxiedModifiers {
 
     @Transactional
     private String saveAuthor(Long id) { // the proxy cannot override a private method, so no transaction is started
-        return "Jane Doe";
+        return "Jane Doe " + id;
     }
 
     @Cacheable("authors")

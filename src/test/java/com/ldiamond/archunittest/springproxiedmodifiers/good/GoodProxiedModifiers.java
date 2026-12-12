@@ -20,6 +20,7 @@ public class GoodProxiedModifiers {
 
     @Async
     public void sendEmail(Long id) {
+        // this method intentionally does nothing
     }
 
     // private, final and static methods without proxied annotations are fine
