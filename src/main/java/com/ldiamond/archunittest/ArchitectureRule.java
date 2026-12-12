@@ -24,6 +24,7 @@ import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaFieldAccess;
 import com.tngtech.archunit.core.domain.JavaMethod;
 import com.tngtech.archunit.core.domain.JavaMethodCall;
+import com.tngtech.archunit.core.domain.JavaModifier;
 import com.tngtech.archunit.core.domain.properties.CanBeAnnotated;
 import com.tngtech.archunit.core.domain.properties.CanBeAnnotated.Predicates;
 import com.tngtech.archunit.lang.ArchCondition;
@@ -320,7 +321,7 @@ public enum ArchitectureRule {
      * Spring requires Async methods to be public since it creates proxies around them, non-public methods bypass the proxy and won't be executed asynchronously
      */
     METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC(methods().that().areAnnotatedWith("org.springframework.scheduling.annotation.Async").should().bePublic()
-            .because("Spring requires Async methods to be public").allowEmptyShould(true),
+            .because("Spring recommends Async methods to be public").allowEmptyShould(true),
             RuleCategory.SPRING_PROXIES, "5.1.0", RuleTag.SPRING, RuleTag.PROXIES, RuleTag.CONCURRENCY),
 
     /**
@@ -340,6 +341,43 @@ public enum ArchitectureRule {
                     "org.springframework.security.access.prepost.PostAuthorize",
                     "org.springframework.security.access.annotation.Secured"),
             RuleCategory.SPRING_PROXIES, "5.1.0", RuleTag.SPRING, RuleTag.PROXIES),
+
+    /**
+     * Annotation-driven Spring behaviour (transactions, caching, async execution, retries, method security, metrics...) is applied by a proxy
+     * that overrides the annotated method. A private, final or static method cannot be overridden, so the annotation is silently ignored:
+     * no transaction, no cache, no security check. A final method is worse, since it runs on the proxy instance whose injected fields are null.
+     */
+    SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC(
+            methods().that(annotatedWithAnyOf(
+                            "org.springframework.transaction.annotation.Transactional",
+                            "jakarta.transaction.Transactional",
+                            "org.springframework.scheduling.annotation.Async",
+                            "org.springframework.cache.annotation.Cacheable",
+                            "org.springframework.cache.annotation.CachePut",
+                            "org.springframework.cache.annotation.CacheEvict",
+                            "org.springframework.cache.annotation.Caching",
+                            "org.springframework.resilience.annotation.Retryable",
+                            "org.springframework.resilience.annotation.ConcurrencyLimit",
+                            "org.springframework.retry.annotation.Retryable",
+                            "org.springframework.retry.annotation.Recover",
+                            "org.springframework.security.access.prepost.PreAuthorize",
+                            "org.springframework.security.access.prepost.PostAuthorize",
+                            "org.springframework.security.access.prepost.PreFilter",
+                            "org.springframework.security.access.prepost.PostFilter",
+                            "org.springframework.security.access.annotation.Secured",
+                            "jakarta.annotation.security.RolesAllowed",
+                            "jakarta.annotation.security.PermitAll",
+                            "jakarta.annotation.security.DenyAll",
+                            "io.micrometer.core.annotation.Timed",
+                            "io.micrometer.core.annotation.Counted",
+                            "io.micrometer.observation.annotation.Observed")
+                            .as("are annotated with an annotation applied by a Spring proxy"))
+                    .should().notHaveModifier(JavaModifier.PRIVATE)
+                    .andShould().notHaveModifier(JavaModifier.FINAL)
+                    .andShould().notHaveModifier(JavaModifier.STATIC)
+                    .allowEmptyShould(true)
+                    .because("SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC Spring proxies cannot override private, final or static methods, so annotations such as @Transactional, @Async, @Cacheable, @Retryable, @PreAuthorize or @Timed on them are silently ignored"),
+            RuleCategory.SPRING_PROXIES, "6.0.0", RuleTag.SPRING, RuleTag.PROXIES),
 
     /**
      * org.apache.commons.lang3.tuple classes (Pair, Triple, etc) remove the context of what the actual object represents and prevent creating custom methods specific to the business need. Make a real class instead.
@@ -405,13 +443,21 @@ public enum ArchitectureRule {
      * Annotations are matched by name so the annotated library does not have to be on this library's classpath.
      */
     static ArchRule methodsAnnotatedWithShouldNotBeCalledInsideSameClass(String because, String... annotationClassNames) {
-        DescribedPredicate<CanBeAnnotated> annotated = Arrays.stream(annotationClassNames)
-                .map(Predicates::annotatedWith)
-                .reduce((left, right) -> left.or(right))
-                .orElseThrow(() -> new IllegalArgumentException("at least one annotation is required"));
+        DescribedPredicate<CanBeAnnotated> annotated = annotatedWithAnyOf(annotationClassNames);
         // ArchUnit's own areAnnotatedWith() reads "that are annotated with", keep the same wording
         return noMethods().that(annotated.as("are %s", annotated.getDescription()))
                 .should(beCalledByAnyMethodInTheSameClass()).allowEmptyShould(true).because(because);
+    }
+
+    /*
+     * Matches anything annotated with at least one of the given annotations.
+     * Annotations are matched by name so the annotated library does not have to be on this library's classpath.
+     */
+    static DescribedPredicate<CanBeAnnotated> annotatedWithAnyOf(String... annotationClassNames) {
+        return Arrays.stream(annotationClassNames)
+                .map(Predicates::annotatedWith)
+                .reduce((left, right) -> left.or(right))
+                .orElseThrow(() -> new IllegalArgumentException("at least one annotation is required"));
     }
 
     /*
