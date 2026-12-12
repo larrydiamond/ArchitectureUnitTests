@@ -130,10 +130,10 @@ class TestArchitectureUnitTest {
 
     @Test void testRestateNegativeIsNotFailsRuleset () { // negative test for RESTATE_ISNOT_METHODS_AS_POSITIVE
         AssertionError ae = assertThrowsExactly(AssertionError.class, () -> ArchitectureUnitTest.testArchitecture("com.ldiamond.archunittest.restatePositive.hasNegative"));
-        assertTrue(ae.toString().contains("Architecture Violation [Priority: MEDIUM] - Rule 'no methods that have name matching 'isNot[A-Z][a-zA-Z]+' should have name starting with 'isNot', because isNot methods should be rewritten as positive conditions since if (!isNotSomething() is confusing' was violated (1 times):"));
-        assertTrue(ae.toString().contains("Method <com.ldiamond.archunittest.restatePositive.hasNegative.Blah.isNotBlah()> has name starting with 'isNot' in (Blah.java:23)"));
+        assertTrue(ae.toString().contains("Architecture Violation [Priority: MEDIUM] - Rule 'no methods should have name matching 'isNot[A-Z][a-zA-Z]+', because isNot methods should be rewritten as positive conditions since if (!isNotSomething() is confusing' was violated (1 times):"));
+        assertTrue(ae.toString().contains("Method <com.ldiamond.archunittest.restatePositive.hasNegative.Blah.isNotBlah()> has name matching 'isNot[A-Z][a-zA-Z]+' in (Blah.java:23)"));
         boolean rightLength = switch (ae.toString().length()) {
-            case 482, 483 -> // line endings are different
+            case 454, 455 -> // line endings are different
                     true;
             default -> false;
         };

@@ -238,7 +238,7 @@ public enum ArchitectureRule {
      * This rule encourages positive boolean methods to avoid confusing if (!isNotSomething()) methods
      * Positive test method is testRestateNegativeIsNotDoesNotFailRuleset, negative test method is testRestateNegativeIsNotFailsRuleset
      */
-    RESTATE_ISNOT_METHODS_AS_POSITIVE(noMethods().that().haveNameMatching("isNot[A-Z][a-zA-Z]+").should().haveNameStartingWith("isNot").because("isNot methods should be rewritten as positive conditions since if (!isNotSomething() is confusing").allowEmptyShould(true),
+    RESTATE_ISNOT_METHODS_AS_POSITIVE(noMethods().should().haveNameMatching("isNot[A-Z][a-zA-Z]+").because("isNot methods should be rewritten as positive conditions since if (!isNotSomething() is confusing").allowEmptyShould(true),
             RuleCategory.NAMING, "1.0.0", RuleTag.NAMING, RuleTag.BOOLEANS),
 
     /**
