@@ -289,8 +289,9 @@ class TestArchitectureUnitTest {
 
     @Test void testAsyncMethodNotPublicFailsRuleset() { // negative test for METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC
         AssertionError ae = assertThrowsExactly(AssertionError.class, () -> ArchitectureUnitTest.testArchitecture("com.ldiamond.archunittest.springasync.bad"));
-        assertTrue(ae.toString().contains("Architecture Violation [Priority: MEDIUM] - Rule 'methods that are annotated with @Async should be public, because Spring requires Async methods to be public' was violated (1 times):"));
-        assertTrue(ae.toString().contains("Method <com.ldiamond.archunittest.springasync.bad.BadAsync.doSomethingAsync()> does not have modifier PUBLIC in (BadAsync.java:11)"));
+        String message = ae.toString();
+        assertTrue(message.contains("Architecture Violation [Priority: MEDIUM] - Rule 'methods that are annotated with @Async should be public, because Spring recommends Async methods to be public' was violated (1 times):"), message);
+        assertTrue(message.contains("Method <com.ldiamond.archunittest.springasync.bad.BadAsync.doSomethingAsync()> does not have modifier PUBLIC in (BadAsync.java:11)"), message);
     }
 
     @Test void testAsyncMethodPublicDoesNotFailRuleset() { // positive test for METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC
@@ -323,6 +324,22 @@ class TestArchitectureUnitTest {
         assertTrue(ae.toString().contains("was violated (1 times):"));
         assertTrue(ae.toString().contains("MixedSelfInjection.sendEmail(java.lang.Long) is called by com.ldiamond.archunittest.springproxiedselfcall.mixed.MixedSelfInjection.viaThis(java.lang.Long)"));
         assertFalse(ae.toString().contains("MixedSelfInjection.viaProxy"));
+    }
+
+    @Test
+    void testSpringProxiedMethodsPrivateFinalOrStaticFailsRuleset() { // negative test for SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC
+        AssertionError ae = assertThrowsExactly(AssertionError.class, () -> ArchitectureUnitTest.testArchitecture("com.ldiamond.archunittest.springproxiedmodifiers.bad"));
+        String message = ae.toString();
+        assertTrue(message.contains("Rule 'methods that are annotated with an annotation applied by a Spring proxy should not have modifier PRIVATE and should not have modifier FINAL and should not have modifier STATIC, because SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC"), message);
+        assertTrue(message.contains("was violated (3 times):"), message);
+        assertTrue(message.contains("BadProxiedModifiers.saveAuthor(java.lang.Long)> has modifier PRIVATE"), message);
+        assertTrue(message.contains("BadProxiedModifiers.findAuthor(java.lang.Long)> has modifier FINAL"), message);
+        assertTrue(message.contains("BadProxiedModifiers.sendEmail(java.lang.Long)> has modifier STATIC"), message);
+    }
+
+    @Test
+    void testSpringProxiedMethodsOverridableDoesNotFailRuleset() { // positive test for SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC
+        assertDoesNotThrow(() -> ArchitectureUnitTest.testArchitecture("com.ldiamond.archunittest.springproxiedmodifiers.good"));
     }
 
     @Test void testApacheCommonsLang3TupleConstructionFailsRuleset() { // negative test for DO_NOT_CONSTRUCT_APACHE_COMMONS_LANG3_TUPLE_CLASSES
