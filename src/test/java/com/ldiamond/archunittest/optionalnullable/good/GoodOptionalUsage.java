@@ -1,18 +1,20 @@
 package com.ldiamond.archunittest.optionalnullable.good;
 
+import jakarta.annotation.Nullable;
 import java.util.Optional;
+import org.jspecify.annotations.NonNull;
 
 public class GoodOptionalUsage {
     Optional<String> find() {
         return Optional.empty();
     }
 
-    @org.jspecify.annotations.NonNull
+    @NonNull
     Optional<String> findNonNull() {
         return Optional.empty();
     }
 
-    @jakarta.annotation.Nullable
+    @Nullable
     String jakartaNullableString() {
         return null;
     }

@@ -140,7 +140,7 @@ class TestRuleTree {
     @Test
     void inputOrderAndDuplicatesDoNotMatter() {
         List<ArchitectureRule> shuffled = new ArrayList<>(ALL);
-        java.util.Collections.reverse(shuffled);
+        Collections.reverse(shuffled);
         shuffled.addAll(ALL);
         RuleTreeNode a = RuleTree.byCategory(ALL);
         RuleTreeNode b = RuleTree.byCategory(shuffled);

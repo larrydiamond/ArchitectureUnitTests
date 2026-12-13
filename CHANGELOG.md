@@ -14,6 +14,10 @@ users reference to exclude rules), `ArchitectureUnitTest` and the rules tree cla
 
 ### Added
 
+- `SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC`: Spring proxies cannot override private, final or static
+  methods, so `@Transactional`, `@Async`, the caching annotations, `@Retryable`, `@ConcurrencyLimit`, the Spring Security
+  and `jakarta.annotation.security` annotations, and Micrometer's `@Timed`, `@Counted` and `@Observed` are silently
+  ignored on them.
 - `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS`: calling a method annotated with `@Transactional`,
   `@Cacheable`, `@CachePut`, `@CacheEvict`, `@Caching`, `@Async`, `@PreAuthorize`, `@PostAuthorize` or `@Secured` from
   another method in the same class bypasses the Spring proxy, so the annotation has no effect. Calls made through a
