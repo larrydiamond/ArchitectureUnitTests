@@ -1,0 +1,28 @@
+build.gradle
+  h_bb8abe7e00e0ce 196
+src/main/java/com/ldiamond/archunittest/ArchitectureRule.java
+  h_bb8abe7e00e0ce 34,93,99,111,117,244,250,256,262
+src/test/java/com/ldiamond/archunittest/TestRuleTree.java
+  h_bb8abe7e00e0ce 143
+src/test/java/com/ldiamond/archunittest/optionalnullable/bad/JSpecifyNullableOptional.java
+  h_bb8abe7e00e0ce 4,7
+src/test/java/com/ldiamond/archunittest/optionalnullable/bad/JakartaNullableOptional.java
+  h_bb8abe7e00e0ce 3,7
+src/test/java/com/ldiamond/archunittest/optionalnullable/bad/JavaxNullableOptional.java
+  h_bb8abe7e00e0ce 4,7
+src/test/java/com/ldiamond/archunittest/optionalnullable/bad/SpringNullableOptional.java
+  h_bb8abe7e00e0ce 4,7
+src/test/java/com/ldiamond/archunittest/optionalnullable/good/GoodOptionalUsage.java
+  h_bb8abe7e00e0ce 3,5,12,17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1a011b5675353a8116dd846db9cf08ca216725e2",
+  "prompts": {},
+  "humans": {
+    "h_bb8abe7e00e0ce": {
+      "author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
