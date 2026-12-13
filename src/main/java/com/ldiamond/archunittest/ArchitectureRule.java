@@ -31,10 +31,7 @@ import com.tngtech.archunit.lang.ArchRule;
 import com.tngtech.archunit.lang.ConditionEvents;
 import com.tngtech.archunit.lang.SimpleConditionEvent;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.EnumSet;
-import java.util.Set;
+import java.util.*;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.*;
 import static com.tngtech.archunit.library.GeneralCodingRules.*;
@@ -93,13 +90,13 @@ public enum ArchitectureRule {
     /**
      * This rule recommends replacing Vector with ArrayList since Vector is synchronized and generally slower than ArrayList
      */
-    USE_ARRAYLIST_INSTEAD_OF_VECTOR(noClasses().should().callConstructor(java.util.Vector.class).because("Use ArrayList instead of Vector because Arraylist is unsynchronized and faster"),
+    USE_ARRAYLIST_INSTEAD_OF_VECTOR(noClasses().should().callConstructor(Vector.class).because("Use ArrayList instead of Vector because Arraylist is unsynchronized and faster"),
             RuleCategory.SYNCHRONIZED_LEGACY_CLASSES, "1.0.0", RuleTag.PERFORMANCE, RuleTag.COLLECTIONS, RuleTag.CONCURRENCY),
 
     /**
      * This rule recommends replacing HashTable with HashMap since HashTable is synchronized and generally slower than HashMap
      */
-    USE_HASHMAP_INSTEAD_OF_HASHTABLE(noClasses().should().callConstructor(java.util.Hashtable.class).because("Use HashMap instead of HashTable because HashMap is unsynchronized and faster"),
+    USE_HASHMAP_INSTEAD_OF_HASHTABLE(noClasses().should().callConstructor(Hashtable.class).because("Use HashMap instead of HashTable because HashMap is unsynchronized and faster"),
             RuleCategory.SYNCHRONIZED_LEGACY_CLASSES, "1.0.0", RuleTag.PERFORMANCE, RuleTag.COLLECTIONS, RuleTag.CONCURRENCY),
 
     /**
@@ -111,13 +108,13 @@ public enum ArchitectureRule {
     /**
      * Skip lists are generally faster than balanced trees
      */
-    USE_CONCURRENTSKIPLISTSET_INSTEAD_OF_TREESET(noClasses().should().callConstructor(java.util.TreeSet.class).because("Use ConcurrentSkipListSet instead of TreeSet because the SkipList algo is faster than Balanced Tree"),
+    USE_CONCURRENTSKIPLISTSET_INSTEAD_OF_TREESET(noClasses().should().callConstructor(TreeSet.class).because("Use ConcurrentSkipListSet instead of TreeSet because the SkipList algo is faster than Balanced Tree"),
             RuleCategory.SORTED_COLLECTIONS, "1.0.0", RuleTag.PERFORMANCE, RuleTag.COLLECTIONS),
 
     /**
      * Skip lists are generally faster than balanced trees
      */
-    USE_CONCURRENTSKIPLISTMAP_INSTEAD_OF_TREEMAP(noClasses().should().callConstructor(java.util.TreeMap.class).because("Use ConcurrentSkipListMap instead of TreeMap because the SkipList algo is faster than Balanced Tree"),
+    USE_CONCURRENTSKIPLISTMAP_INSTEAD_OF_TREEMAP(noClasses().should().callConstructor(TreeMap.class).because("Use ConcurrentSkipListMap instead of TreeMap because the SkipList algo is faster than Balanced Tree"),
             RuleCategory.SORTED_COLLECTIONS, "1.0.0", RuleTag.PERFORMANCE, RuleTag.COLLECTIONS),
 
     /**
@@ -244,25 +241,25 @@ public enum ArchitectureRule {
     /**
      * Optional methods should return Empty and not be nullable.
      */
-    OPTIONAL_NOT_NULLABLE(noMethods().that().areAnnotatedWith("jakarta.annotation.Nullable").should().haveRawReturnType(java.util.Optional.class).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE Optional methods should return Optional.empty not null"),
+    OPTIONAL_NOT_NULLABLE(noMethods().that().areAnnotatedWith("jakarta.annotation.Nullable").should().haveRawReturnType(Optional.class).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE Optional methods should return Optional.empty not null"),
             RuleCategory.NULL_SAFETY, "1.0.0", RuleTag.NULL_SAFETY, RuleTag.JAKARTA),
 
     /**
      * Optional methods should return Empty and not be nullable.
      */
-    OPTIONAL_NOT_NULLABLE_JAVAX(noMethods().that().areAnnotatedWith("javax.annotation.Nullable").should().haveRawReturnType(java.util.Optional.class).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE_JAVAX Optional methods should return Optional.empty not null"),
+    OPTIONAL_NOT_NULLABLE_JAVAX(noMethods().that().areAnnotatedWith("javax.annotation.Nullable").should().haveRawReturnType(Optional.class).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE_JAVAX Optional methods should return Optional.empty not null"),
             RuleCategory.NULL_SAFETY, "1.0.0", RuleTag.NULL_SAFETY, RuleTag.JAVAX),
 
     /**
      * Optional methods should return Empty and not be nullable.
      */
-    OPTIONAL_NOT_NULLABLE_JSPECIFY(noMethods().that(haveReturnTypeUseAnnotatedWith("org.jspecify.annotations.Nullable")).should().haveRawReturnType(java.util.Optional.class).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE_JSPECIFY Optional methods should return Optional.empty not null"),
+    OPTIONAL_NOT_NULLABLE_JSPECIFY(noMethods().that(haveReturnTypeUseAnnotatedWith("org.jspecify.annotations.Nullable")).should().haveRawReturnType(Optional.class).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE_JSPECIFY Optional methods should return Optional.empty not null"),
             RuleCategory.NULL_SAFETY, "1.0.0", RuleTag.NULL_SAFETY, RuleTag.JSPECIFY),
 
     /**
      * Optional methods should return Empty and not be nullable.
      */
-    OPTIONAL_NOT_NULLABLE_SPRING(noMethods().that().areAnnotatedWith("org.springframework.lang.Nullable").should().haveRawReturnType(java.util.Optional.class).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE_SPRING Optional methods should return Optional.empty not null"),
+    OPTIONAL_NOT_NULLABLE_SPRING(noMethods().that().areAnnotatedWith("org.springframework.lang.Nullable").should().haveRawReturnType(Optional.class).allowEmptyShould(true).because("OPTIONAL_NOT_NULLABLE_SPRING Optional methods should return Optional.empty not null"),
             RuleCategory.NULL_SAFETY, "6.0.0", RuleTag.NULL_SAFETY, RuleTag.SPRING),
 
     /**

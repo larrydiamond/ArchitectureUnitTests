@@ -1,9 +1,10 @@
 package com.ldiamond.archunittest.optionalnullable.bad;
 
 import java.util.Optional;
+import org.springframework.lang.Nullable;
 
 public class SpringNullableOptional {
-    @org.springframework.lang.Nullable
+    @Nullable
     Optional<String> find() {
         return null;
     }

@@ -1,9 +1,10 @@
 package com.ldiamond.archunittest.optionalnullable.bad;
 
+import jakarta.annotation.Nullable;
 import java.util.Optional;
 
 public class JakartaNullableOptional {
-    @jakarta.annotation.Nullable
+    @Nullable
     Optional<String> find() {
         return null;
     }
