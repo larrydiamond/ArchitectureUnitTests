@@ -1,0 +1,14 @@
+build.gradle
+  h_bb8abe7e00e0ce 197
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "73de48ccb558ee61a378ddfea16b8c4b50dff582",
+  "prompts": {},
+  "humans": {
+    "h_bb8abe7e00e0ce": {
+      "author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
