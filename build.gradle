@@ -194,6 +194,7 @@ if (gradle.startParameter.taskNames.any { it.contains('rewrite') }) {
 		activeRecipe("org.openrewrite.staticanalysis.WriteOctalValuesAsDecimal")
 
 		activeRecipe("org.openrewrite.java.ShortenFullyQualifiedTypeReferences")
+		activeRecipe("org.openrewrite.java.UseStaticImport")
 		activeRecipe("org.openrewrite.java.migrate.CastArraysAsListToList")
 		activeRecipe("org.openrewrite.java.migrate.guava.NoGuavaJava11")
 		activeRecipe("org.openrewrite.java.migrate.guava.NoGuavaDirectExecutor")
