@@ -114,6 +114,71 @@ or
 gradle test
 ```
 
+## Fixing violations automatically with FixSilentBugs
+
+Fixes for many of the silent bugs these rules report are now available in
+[FixSilentBugsJava](https://github.com/larrydiamond/FixSilentBugsJava), a set of [OpenRewrite](https://docs.openrewrite.org)
+recipes published to Maven Central as `com.ldiamond:fixsilentbugsjava`. A silent bug compiles, runs and passes code
+review, but quietly does the wrong thing: a test JUnit never runs, or a `@Transactional` that never opens a transaction.
+ArchitectureUnitTests finds these bugs, and FixSilentBugs rewrites your code to fix them.
+
+| ArchitectureUnitTests rule | FixSilentBugs recipe |
+|---|---|
+| `JUNIT5_TESTS_CANT_BE_STATIC` | `JUnit5TestsCantBeStatic` |
+| `JUNIT5_TESTS_CANT_BE_PRIVATE` | `JUnit5TestsCantBePrivate` |
+| `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC` | `AsyncMethodsMustBePublic` |
+| `SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC` | `SpringProxiedMethodsMustNotBePrivateFinalOrStatic` (static methods are marked for review, not changed) |
+| `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS` | `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` |
+| `OPTIONAL_NOT_NULLABLE`, `OPTIONAL_NOT_NULLABLE_JAVAX`, `OPTIONAL_NOT_NULLABLE_JSPECIFY`, `OPTIONAL_NOT_NULLABLE_SPRING` | `OptionalMethodsShouldNotReturnNull` |
+
+`com.ldiamond.fixsilentbugs.FixSilentBugs` runs all the fixes. You can also run a single recipe or a group, such as
+`FixSilentJUnit5Bugs` or `FixSilentSpringProxyBugs`. All recipes are in the `com.ldiamond.fixsilentbugs` package. See the
+[FixSilentBugsJava README](https://github.com/larrydiamond/FixSilentBugsJava#readme) for the full list, with before and after examples.
+
+### Running the recipes with Gradle
+
+Add the OpenRewrite plugin and the recipes to your `build.gradle`:
+
+```gradle
+plugins {
+    id 'org.openrewrite.rewrite' version 'latest.release'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    rewrite 'com.ldiamond:fixsilentbugsjava:1.0.0'
+}
+
+rewrite {
+    activeRecipe 'com.ldiamond.fixsilentbugs.FixSilentBugs'
+}
+```
+
+Then preview the changes, or apply them:
+
+```
+./gradlew rewriteDryRun
+./gradlew rewriteRun
+```
+
+### Running the recipes with Maven
+
+No changes to your `pom.xml` are needed:
+
+```
+mvn -U org.openrewrite.maven:rewrite-maven-plugin:run \
+  -Drewrite.recipeArtifactCoordinates=com.ldiamond:fixsilentbugsjava:1.0.0 \
+  -Drewrite.activeRecipes=com.ldiamond.fixsilentbugs.FixSilentBugs
+```
+
+Use `dryRun` instead of `run` to preview the changes without applying them.
+
+After applying the recipes, review the diff and run your tests, including `ArchitectureUnitTest.testArchitecture`, to
+confirm that the violations are gone.
+
 ## What architecture tests do we have today?
 
 ### Browse them as a tree
