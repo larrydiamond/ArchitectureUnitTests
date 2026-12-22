@@ -20,10 +20,10 @@ sources:
     resource: repo://src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java
   - id: openwiki-source-d366f2a458028df30cbd3d0f
     resource: repo://src/test/java/com/ldiamond/archunittest/TestRuleTree.java
-generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
+generated: { by: "claude-code", at: "2026-12-22T02:06:47.633Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-22T01:59:17.461Z
+    at: 2026-12-22T02:06:47.633Z
 ---
 
 # Adding a New Rule
@@ -58,7 +58,7 @@ Conventions:
 The three arguments after the `ArchRule` are required; `TestRuleTree` fails the build without them.
 
 - **Category**: pick the most specific existing `RuleCategory`. Add a new one only for a genuinely new group, and declare it *after* its parent with a non-blank label and description. Every category must end up used by at least one rule.
-- **Since**: the version the rule will ship in, as `major.minor.patch` (for the current `6.0.0_snapshot`, use `"6.0.0"`). If yours is the first rule with that version, also add it to the expected list in `TestRuleTree.sinceTreeIsNewestFirst`.
+- **Since**: the version the rule will ship in, as `major.minor.patch` (the build is currently at `6.0.0`; a rule that misses that release ships in the next version, so use that). If yours is the first rule with that version, also add it to the expected list in `TestRuleTree.sinceTreeIsNewestFirst`.
 - **Tags**: at least one `RuleTag`. Use the namespace tags (`JAKARTA`, `JAVAX`, `JSPECIFY`) when a rule exists in several variants. A new tag must be used by some rule.
 
 The rule is picked up automatically: `testArchitecture` iterates `ArchitectureRule.values()`, and the rules tree reads the same enum, so there's no registry to update.

@@ -8,12 +8,16 @@ sources:
     resource: repo://.github/workflows/build.yml
   - id: openwiki-source-18fdeaac7d12c7b7f20e3a74
     resource: repo://build.gradle
+  - id: openwiki-source-ca6cb4b1a14fd7969dfae3ec
+    resource: repo://CHANGELOG.md
   - id: openwiki-source-b68c69ba290f0fee793ec69b
     resource: repo://gradle.properties
-generated: { by: "claude-code", at: "2026-12-22T01:59:17.461Z" }
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+generated: { by: "claude-code", at: "2026-12-22T02:06:47.633Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-22T01:59:17.461Z
+    at: 2026-12-22T02:06:47.633Z
 ---
 
 # Build, CI, and Release
@@ -26,7 +30,7 @@ Key settings in `build.gradle`:
 
 | Setting | Value / effect |
 |---|---|
-| `group` / `version` | `com.ldiamond` / `6.0.0_snapshot` on `main`. The README's dependency snippets show the last release (5.1.0). |
+| `group` / `version` | `com.ldiamond` / `6.0.0`, a release version, in preparation for the 6.0.0 release. The README's dependency snippets still show the last release (5.1.0). |
 | Java | Toolchain **JDK 25**, but every `JavaCompile` task uses `options.release = 17`, so the jar is Java 17 bytecode compiled against the Java 17 API and runs on Java 17+. |
 | Main dependency | `com.tngtech.archunit:archunit-junit5:1.5.1` (`implementation`). Pinned on purpose: the version is copied into the published POM, and a dynamic version would appear there as `RELEASE`. |
 | Test dependencies | JUnit Jupiter 6.x, plus Spring (context, web, tx), Jakarta Persistence, Jakarta Annotations, JSR-305, Guava and commons-lang3. They're `testImplementation` or `testCompileOnly`, needed only so fixture classes under `src/test` compile. |
@@ -98,9 +102,9 @@ The maintainer then uploads the zip in the Publisher Portal by hand.
 
 **Signing.** Central requires a GPG signature (`.asc`) for every file. The `signing { }` block, with `useGpgCmd()` and `sign publishing.publications.mavenJava`, is configured only when a requested task name contains `centralBundle`. Ordinary builds, CI and `publishToMavenLocal` don't need `gpg`. Signing uses the local `gpg` command and its default key; set `signing.gnupg.keyName` in `~/.gradle/gradle.properties` to choose another key.
 
-**No snapshots.** Central doesn't accept snapshot versions, so `centralBundle` fails with a clear message when the version contains `snapshot` in any case. With the current `6.0.0_snapshot` it fails until the version is set to a release.
+**No snapshots.** Central doesn't accept snapshot versions, so `centralBundle` fails with a clear message when the version contains `snapshot` in any case. With the version at `6.0.0` it builds `architectureunittests-6.0.0-central-bundle.zip`.
 
-Before a release, set a release `version`, move the CHANGELOG's `[Unreleased]` section under the new version, and update the README's dependency snippets.
+Before a release, set a release `version`, move the CHANGELOG's `[Unreleased]` section under the new version, and update the README's dependency snippets. For 6.0.0 the version is set, but the CHANGELOG still lists the changes under `[Unreleased]` and the README snippets still show 5.1.0.
 
 ## Architecture model
 

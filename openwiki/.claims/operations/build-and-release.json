@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a3d44b30399faea548d228472f925ff71bf297c10cbea3c9c4a1378d82c60940",
+  "pageVersion": "sha256:005915c05188758779877d7799a5fba59d94a515bcf44d88299369e5f6e91af1",
   "claims": [
     {
       "id": "claim_df3aedef5ccf4ab896c715663afc4e7e",
@@ -123,10 +123,28 @@
           "version": "repo-lines-v1:sha256:3abaf0911b120f878ff0d665de1ac5df89dc3a8c89bd605f8fb28248f420e734:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNDk0MTNiOWI4ZDBkMzg5NDJjMzQ0ZGNkOTMyMDgyM2ViMWY4OWM2NDhmYjQ5OTI0YzAwMWEzYTcxMDI0ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiM2U4YTRhNzFiN2E1ODVlMDgwOWI3MWNkY2ViODcxNjlhMmVmNjU3ZTUxNmRkMWUyZjEwZWM4NWI5MGI4M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_8a95d4d190ba4b1d87e15924063bd7ec",
+      "statement": "build.gradle sets the version to the 6.0.0 release version, while the README dependency snippets still show 5.1.0 and the CHANGELOG still lists the 6.0.0 changes under Unreleased.",
+      "evidence": [
+        {
+          "resource": "repo://CHANGELOG.md#L13-L16",
+          "version": "repo-lines-v1:sha256:1d083ffbbec3129dfc65ed3cba909b49a4b56dec9b550bbb1a0207e9ec4d99f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE4YWJjMTI4NDNjNDg0Y2ZkZGIzMjU1ODYyNWE4ZmU1YTI1NzU4MTQ2ZTc0OWMwMWI4MWMxMzUyNjRmNGY1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdmZmYwOWIyNjJkYWYwZDNmYzgzYTc1YTg4MjY0ODI1MDUzZDg2MTQ2ZmUzYTA1MTY2OTA2MGY2OTM2MmNmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTk4ZjFkNTgxNTZiNjc2MDQwYWQ1NWE3YmJiYzBiMjNmNTI3ZDg3MDQ0ZTY1NTFkYTU1NDAwMTgyOTgwY2ZmYSJ9"
+        },
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:7b8512ba44f14d3e808fb7bd46641df7e7647abee5b1a6617df6a6e5714ab6f9"
+        },
+        {
+          "resource": "repo://build.gradle#L15-L16",
+          "version": "repo-lines-v1:sha256:974cbf40071ff3457dfc8532c5135aad30a173bd29fb1414c3f702a1cb96ee4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlmMzcyMDlhNDM3YWJjNmVkYmFjMWNlOTgzZjU3YTZkYTU3ODRiMzAwYmM4NTgxNGJmMWI3OWFmOTFmYWQwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTRkODQ2YWI1MjljZGY3YTg5NWM1N2YxYTNjNTk5ZTU4MmRiZWRhNDlmMWMzY2Y5YTE3MjJiNzJjMGE4MmQ0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgyNDk4YmQ0ZWQ3MzA1NDgyOTM4ODI2MTdjNjBkZTFkN2JjZTQwOTg2YzVjOTg2ODAyOTJhODY3NjlmNzY5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA4ODM5NzU5YWY4ZmYxYWFmNDI0N2QxNjA2ODdiMTU2Yjg5MWIzNWU5NWEwNWIzNTRhODBmYjY3ZjkzNmI5YiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-22T01:59:17.461Z"
+    "at": "2026-12-22T02:06:47.633Z"
   }
 }

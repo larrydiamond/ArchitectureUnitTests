@@ -9,7 +9,7 @@ sources:
 generated: { by: "claude-code", at: "2026-11-05T03:23:32.912Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-11T00:10:59.877Z
+    at: 2026-12-22T02:05:34.177Z
 ---
 
 # Rule Runner and Failure Aggregation

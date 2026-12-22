@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:92e00647a6e5b54607105a138e98c01dc70954805bed3bef5bbcb43047c301d3",
+  "pageVersion": "sha256:347d4f8cba4c08106aa0cee518cb4945464d94cdfcb54a8efaef1fb2185226f3",
   "claims": [
     {
       "id": "claim_a079424c25e54b46a484b67d07977f29",
@@ -18,11 +18,11 @@
     },
     {
       "id": "claim_cce78700e8dc4845a9b02f06261b82bd",
-      "statement": "The library is published as com.ldiamond:architectureunittests, and the main branch builds version 6.0.0_snapshot.",
+      "statement": "The library is published as com.ldiamond:architectureunittests, and build.gradle is set to the 6.0.0 release version.",
       "evidence": [
         {
           "resource": "repo://build.gradle#L15-L16",
-          "version": "repo-lines-v1:sha256:1f52317c26d74e83386457b27b9093b1d3b04c7e4469951d0a19f93567f3c787:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlmMzcyMDlhNDM3YWJjNmVkYmFjMWNlOTgzZjU3YTZkYTU3ODRiMzAwYmM4NTgxNGJmMWI3OWFmOTFmYWQwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGRiNTIyNzNkMjZmNWQ3NDUzODNmNDk0YTQwODU3NjQzMDQwZjdlZjExYmMwMWMwMmQ1OWUxMjViMzBkMzk0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgyNDk4YmQ0ZWQ3MzA1NDgyOTM4ODI2MTdjNjBkZTFkN2JjZTQwOTg2YzVjOTg2ODAyOTJhODY3NjlmNzY5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA4ODM5NzU5YWY4ZmYxYWFmNDI0N2QxNjA2ODdiMTU2Yjg5MWIzNWU5NWEwNWIzNTRhODBmYjY3ZjkzNmI5YiJ9"
+          "version": "repo-lines-v1:sha256:974cbf40071ff3457dfc8532c5135aad30a173bd29fb1414c3f702a1cb96ee4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlmMzcyMDlhNDM3YWJjNmVkYmFjMWNlOTgzZjU3YTZkYTU3ODRiMzAwYmM4NTgxNGJmMWI3OWFmOTFmYWQwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTRkODQ2YWI1MjljZGY3YTg5NWM1N2YxYTNjNTk5ZTU4MmRiZWRhNDlmMWMzY2Y5YTE3MjJiNzJjMGE4MmQ0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgyNDk4YmQ0ZWQ3MzA1NDgyOTM4ODI2MTdjNjBkZTFkN2JjZTQwOTg2YzVjOTg2ODAyOTJhODY3NjlmNzY5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA4ODM5NzU5YWY4ZmYxYWFmNDI0N2QxNjA2ODdiMTU2Yjg5MWIzNWU5NWEwNWIzNTRhODBmYjY3ZjkzNmI5YiJ9"
         },
         {
           "resource": "repo://build.gradle#L240-L243",
@@ -53,6 +53,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-22T01:59:17.461Z"
+    "at": "2026-12-22T02:06:47.633Z"
   }
 }

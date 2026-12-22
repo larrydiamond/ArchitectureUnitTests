@@ -10,15 +10,15 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b689dec9efff60172d53fbbb
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureUnitTest.java
-generated: { by: "claude-code", at: "2026-12-22T01:59:17.461Z" }
+generated: { by: "claude-code", at: "2026-12-22T02:06:47.633Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-22T01:59:17.461Z
+    at: 2026-12-22T02:06:47.633Z
 ---
 
 # Quickstart
 
-**ArchitectureUnitTests** (`com.ldiamond:architectureunittests`) is a Java 17+ library that bundles 44 opinionated [ArchUnit](https://www.archunit.org) rules. The latest release shown in the README is 5.1.0; `main` builds `6.0.0_snapshot`. A consumer project adds it as a test dependency and runs every rule with one call:
+**ArchitectureUnitTests** (`com.ldiamond:architectureunittests`) is a Java 17+ library that bundles 44 opinionated [ArchUnit](https://www.archunit.org) rules. The latest release shown in the README is 5.1.0; `build.gradle` is set to the `6.0.0` release version. A consumer project adds it as a test dependency and runs every rule with one call:
 
 ```java
 @Test
@@ -83,4 +83,4 @@ If any rule is violated, the test fails with one `AssertionError` listing every 
 - Every rule must declare a category, a since-version and tags, or `TestRuleTree` fails.
 - `build` fails if line or branch coverage drops below 98% / 90%, even when every test passes.
 - OpenRewrite tasks only exist when you name them (`./gradlew rewriteRun`); they aren't listed by `./gradlew tasks`.
-- Releases go to Maven Central by uploading the signed zip from `./gradlew centralBundle` to the Publisher Portal. The task signs with the local `gpg` and refuses snapshot versions, so it fails on the current `6.0.0_snapshot` until a release version is set.
+- Releases go to Maven Central by uploading the signed zip from `./gradlew centralBundle` to the Publisher Portal. The task signs with the local `gpg` and refuses snapshot versions; with the version at `6.0.0` it builds a bundle.
