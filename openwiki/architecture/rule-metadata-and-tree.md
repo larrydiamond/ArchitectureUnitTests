@@ -3,9 +3,6 @@ type: architecture
 title: Rule Metadata and the Rules Tree Report
 description: How every ArchitectureRule carries a category, since-version and tags; how RuleTree builds category, tag and version views from that metadata; and how RuleTreeReport and the rulesTree Gradle task render them as a self-contained HTML page and JSON.
 tags: [rules-tree, metadata, report, categories, tags, documentation]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-11T00:10:59.877Z
 sources:
   - id: openwiki-source-18fdeaac7d12c7b7f20e3a74
     resource: repo://build.gradle
@@ -21,12 +18,15 @@ sources:
     resource: repo://src/main/resources/com/ldiamond/archunittest/rules-tree-template.html
   - id: openwiki-source-d366f2a458028df30cbd3d0f
     resource: repo://src/test/java/com/ldiamond/archunittest/TestRuleTree.java
-generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:59:17.461Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:59:17.461Z
 ---
 
 # Rule Metadata and the Rules Tree Report
 
-With 43 rules, a flat README table is hard to browse. Each rule therefore carries metadata, and a small subsystem turns that metadata into navigable trees, rendered as an HTML page and as JSON. The metadata is declared on the rule itself, so a new rule shows up in every view without touching any report code.
+With 44 rules, a flat README table is hard to browse. Each rule therefore carries metadata, and a small subsystem turns that metadata into navigable trees, rendered as an HTML page and as JSON. The metadata is declared on the rule itself, so a new rule shows up in every view without touching any report code.
 
 ## The metadata
 

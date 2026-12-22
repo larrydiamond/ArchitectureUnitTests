@@ -5,7 +5,7 @@
       "unique-id": "maintainer",
       "node-type": "actor",
       "name": "Library maintainer",
-      "description": "Adds and refines rules, builds and publishes the library, and generates the rules tree report."
+      "description": "Adds and refines rules, builds and publishes the library, and generates the rules tree report and the Maven Central bundle."
     },
     {
       "unique-id": "consumer-project-test-suite",
@@ -44,6 +44,12 @@
       "description": "Generated index.html and rules-tree.json under build/reports/rules-tree that let people browse every rule by category, tag and the version that introduced it."
     },
     {
+      "unique-id": "maven-central-bundle",
+      "node-type": "data-asset",
+      "name": "Maven Central bundle",
+      "description": "Zip built by the centralBundle Gradle task under build/distributions: the library jar, sources and javadoc jars, POM and Gradle module file, each GPG-signed with checksums, in Maven repository layout. It is the unit a release is uploaded to Maven Central as."
+    },
+    {
       "unique-id": "archunit",
       "node-type": "system",
       "name": "ArchUnit",
@@ -53,7 +59,7 @@
       "unique-id": "maven-central",
       "node-type": "system",
       "name": "Maven Central",
-      "description": "Public Maven repository. Releases are published through Sonatype OSSRH, and consumer projects and CI builds resolve dependencies from it."
+      "description": "Public Maven repository. Releases are uploaded to it as a signed bundle through the Maven Central Publisher Portal, and consumer projects and CI builds resolve dependencies from it."
     },
     {
       "unique-id": "github-actions-ci",
@@ -155,8 +161,29 @@
       }
     },
     {
+      "unique-id": "library-packaged-as-maven-central-bundle",
+      "description": "The centralBundle task packages the library's signed release artifacts into the bundle.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "architecture-unit-tests-library" },
+          "destination": { "node": "maven-central-bundle" }
+        }
+      }
+    },
+    {
+      "unique-id": "maven-central-bundle-uploaded-to-maven-central",
+      "description": "The maintainer uploads the bundle to the Maven Central Publisher Portal, which validates it and releases its contents.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "maven-central-bundle" },
+          "destination": { "node": "maven-central" }
+        }
+      }
+    },
+    {
       "unique-id": "library-published-to-maven-central",
-      "description": "Releases are signed and published to Maven Central through Sonatype OSSRH.",
+      "description": "Releases are signed and published to Maven Central by uploading the Maven Central bundle to the Publisher Portal.",
       "protocol": "HTTPS",
       "relationship-type": {
         "connects": {
@@ -199,13 +226,14 @@
     },
     {
       "unique-id": "maintainer-interacts",
-      "description": "The maintainer develops and publishes the library and reads the generated rules tree report.",
+      "description": "The maintainer develops and publishes the library, builds and uploads the Maven Central bundle, and reads the generated rules tree report.",
       "relationship-type": {
         "interacts": {
           "actor": "maintainer",
           "nodes": [
             "architecture-unit-tests-library",
-            "rules-tree-report"
+            "rules-tree-report",
+            "maven-central-bundle"
           ]
         }
       }

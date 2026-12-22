@@ -3,9 +3,6 @@ type: testing
 title: Mutation Testing with PIT
 description: How PIT mutation testing is configured and enforced for ArchitectureUnitTests, how it runs in CI, how to read its reports, and why the score covers the runner, the custom rule logic and the rules tree code but not the declarative rule definitions.
 tags: [testing, pitest, mutation-testing, ci, quality-gate]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-11T00:10:59.877Z
 sources:
   - id: openwiki-source-7a80b79a6fb3618cbfab08a2
     resource: repo://.github/workflows/build.yml
@@ -15,7 +12,10 @@ sources:
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java
   - id: openwiki-source-b689dec9efff60172d53fbbb
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureUnitTest.java
-generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:59:17.461Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:59:17.461Z
 ---
 
 # Mutation Testing with PIT
@@ -74,8 +74,8 @@ The rule definitions themselves are built entirely in enum constant initializers
 
 Mutants in code that only runs during enum initialization can't be killed: the mutated method takes effect only in a JVM where it is called again, and the factories are called once, while the class loads. Expect survivors such as:
 
-- `beCalledByAnyMethodInTheSameClass()` and `methodsAnnotatedWithShouldNotBeCalledInsideSameClass()` returning `null`;
-- the lambda that builds the combined annotation predicate in the proxy rule builder.
+- `beCalledByAnyMethodInTheSameClass()`, `methodsAnnotatedWithShouldNotBeCalledInsideSameClass()` and `annotatedWithAnyOf()` returning `null`;
+- the lambdas in `annotatedWithAnyOf()` that OR the annotation predicates together and throw when none are given. Both proxy rules call it, but only during enum initialization.
 
 To keep these out of the score you could add their methods to `excludedMethods` in the `pitest` block. Other survivors in `RuleTreeReport` (for example a removed `forEach` over a rule's tags in the HTML) are ordinary test gaps that a more specific assertion would kill.
 

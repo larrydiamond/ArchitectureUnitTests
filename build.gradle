@@ -220,8 +220,6 @@ if (gradle.startParameter.taskNames.any { it.contains('rewrite') }) {
 	}
 }
 
-ext.isReleaseVersion = !version.endsWith("SNAPSHOT")
-
 publishing {
 
     repositories {
@@ -231,20 +229,12 @@ publishing {
             url = layout.buildDirectory.dir("repo")
         }
 
+        // Staging area for centralBundle, wiped before each bundle so only the current version is zipped
         maven {
-            def releaseRepo = "https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/"
-            def snapshotRepo = "https://s01.oss.sonatype.org/content/repositories/snapshots/"
-            
-            name = "OSSRH"
-            url = isReleaseVersion ? releaseRepo : snapshotRepo
-
-            allowInsecureProtocol = false
-            
-            credentials {
-                username = findProperty("ossrhUsername") ?: System.getenv("OSSRH_USERNAME")
-                password = findProperty("ossrhPassword") ?: System.getenv("OSSRH_PASSWORD")
-            }
+            name = 'centralStaging'
+            url = layout.buildDirectory.dir("central-staging")
         }
+
     }
 
     publications {
@@ -280,15 +270,43 @@ publishing {
     }
 }
 
-/* only needed when building release version 
-signing {
-    useGpgCmd()
-    sign configurations.runtimeElements
-    sign publishing.publications.mavenJava
+// Maven Central Publisher Portal bundle: ./gradlew centralBundle  (zip in build/distributions)
+// Contains the jar, sources and javadoc jars, POM and Gradle module file, each with a GPG signature (.asc) and
+// .md5/.sha1/.sha256/.sha512 checksums, in Maven repository layout. Upload it at https://central.sonatype.com/publishing.
+// Signing uses the local gpg command (set signing.gnupg.keyName in ~/.gradle/gradle.properties to pick a key),
+// and only runs when centralBundle is requested, so ordinary builds and publishToMavenLocal don't need gpg.
+def buildingCentralBundle = gradle.startParameter.taskNames.any { it.contains('centralBundle') }
+if (buildingCentralBundle) {
+    signing {
+        useGpgCmd()
+        sign publishing.publications.mavenJava
+    }
 }
 
-publishMavenJavaPublicationToMavenLocal.dependsOn signRuntimeElements
-publish.dependsOn signRuntimeElements
-publishMavenJavaPublicationToOSSRHRepository.dependsOn signRuntimeElements
-publishMavenJavaPublicationToMyRepoRepository.dependsOn signRuntimeElements
-/* */
+def centralStagingDir = layout.buildDirectory.dir('central-staging')
+def bundleVersion = version.toString()
+
+tasks.register('cleanCentralStaging', Delete) {
+    delete centralStagingDir
+}
+
+tasks.named('publishMavenJavaPublicationToCentralStagingRepository') {
+    dependsOn 'cleanCentralStaging'
+}
+
+tasks.register('centralBundle', Zip) {
+    group = 'publishing'
+    description = 'Builds the signed zip bundle to upload to the Maven Central Publisher Portal.'
+    dependsOn 'publishMavenJavaPublicationToCentralStagingRepository'
+    archiveFileName = "architectureunittests-${bundleVersion}-central-bundle.zip"
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from centralStagingDir
+    // Central computes its own metadata and rejects bundles that carry it
+    exclude '**/maven-metadata.xml*'
+    doFirst {
+        if (bundleVersion.toLowerCase().contains('snapshot')) {
+            throw new GradleException("Maven Central does not accept snapshot versions in a bundle; set a release version instead of ${bundleVersion}")
+        }
+    }
+    doLast { logger.lifecycle("Maven Central bundle: ${archiveFile.get().asFile}") }
+}

@@ -5,7 +5,7 @@ description: How the ArchitectureUnitTests library is put together — the Archi
 tags: [architecture, overview, archunit, calm]
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-11T00:10:59.877Z
+    at: 2026-12-22T01:59:17.461Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -19,7 +19,7 @@ sources:
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java
   - id: openwiki-source-b689dec9efff60172d53fbbb
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureUnitTest.java
-generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:59:17.461Z" }
 ---
 
 # Architecture Overview
@@ -32,7 +32,7 @@ All production code is in the `com.ldiamond.archunittest` package:
 
 | Class | Role |
 |---|---|
-| `ArchitectureRule` (enum) | The rule registry. Each of the 43 constants wraps one ArchUnit `ArchRule` (`getRule()`) and declares metadata: a `RuleCategory` (`getCategory()`), the library version that introduced it (`getSince()`, e.g. `"5.1.0"`), and an unmodifiable set of `RuleTag`s (`getTags()`). It also holds the hand-written ArchUnit extensions (see [Custom Conditions and Predicates](../rules/custom-conditions.md)). |
+| `ArchitectureRule` (enum) | The rule registry. Each of the 44 constants wraps one ArchUnit `ArchRule` (`getRule()`) and declares metadata: a `RuleCategory` (`getCategory()`), the library version that introduced it (`getSince()`, e.g. `"5.1.0"`), and an unmodifiable set of `RuleTag`s (`getTags()`). It also holds the hand-written ArchUnit extensions (see [Custom Conditions and Predicates](../rules/custom-conditions.md)). |
 | `ArchitectureUnitTest` | The facade consumers call. A private constructor and two static `testArchitecture` overloads that import classes and check every rule that isn't excluded. |
 | `RuleCategory`, `RuleTag` | Enums describing the rule metadata: a category hierarchy (each category has an optional parent) and flat cross-cutting labels. |
 | `RuleTree`, `RuleTreeNode`, `RuleTreeReport` | Build navigable views of the rules (by category, by tag, by version) and render them as a self-contained HTML page and JSON. Used by the `rulesTree` Gradle task. See [Rule Metadata and the Rules Tree Report](rule-metadata-and-tree.md). |
@@ -59,11 +59,11 @@ Steps 3–4 are covered in detail in [Rule Runner and Failure Aggregation](rule-
 
 `calm.json` at the repository root describes this architecture in [CALM](https://calm.finos.org), the open-source FINOS specification for machine-readable, version-controlled architecture models (schema release 1.3). It models:
 
-- the library, composed of three components: the `ArchitectureUnitTest` entry point, the `ArchitectureRule` catalog, and the rules tree report generator, plus the generated report as a data asset;
+- the library, composed of three components: the `ArchitectureUnitTest` entry point, the `ArchitectureRule` catalog, and the rules tree report generator, plus two generated data assets: the rules tree report and the Maven Central bundle (the signed zip built by the `centralBundle` Gradle task);
 - **consumer project test suites**, which call the entry point in-process and download the library from Maven Central;
 - **ArchUnit**, used by both the entry point (class import) and the rule catalog (rule definitions);
-- **Maven Central** (publishing through Sonatype OSSRH), **GitHub Actions CI**, and **SonarQube Cloud**;
-- the **maintainer** as the actor who develops and publishes the library and reads the report.
+- **Maven Central**, which releases reach by uploading the Maven Central bundle to the Publisher Portal over HTTPS, plus **GitHub Actions CI** and **SonarQube Cloud**;
+- the **maintainer** as the actor who develops and publishes the library, builds and uploads the Maven Central bundle, and reads the report.
 
 `AGENTS.md` requires that any change that alters this architecture (a new public entry point, external system or connection) updates `calm.json` in the same commit and is validated with `npx @finos/calm-cli validate -a calm.json`. Adding or editing a rule doesn't count as an architecture change.
 
@@ -82,4 +82,4 @@ Steps 3–4 are covered in detail in [Rule Runner and Failure Aggregation](rule-
 - [Rule Catalog](../rules/rule-catalog.md) — every rule grouped by category.
 - [Rule Metadata and the Rules Tree Report](rule-metadata-and-tree.md) — categories, tags and the generated report.
 - [Custom Conditions and Predicates](../rules/custom-conditions.md) — the hand-written ArchUnit extensions.
-- [Build, CI, and Release](../operations/build-and-release.md) — how the jar is built, checked and published.
+- [Build, CI, and Release](../operations/build-and-release.md) — how the jar is built, checked and bundled for Maven Central.

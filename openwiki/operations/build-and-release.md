@@ -3,9 +3,6 @@ type: operations
 title: Build, CI, and Release
 description: How ArchitectureUnitTests is built with Gradle (JDK 25 toolchain, Java 17 bytecode, configuration cache), which quality gates run, how the GitHub Actions jobs are ordered, how on-demand OpenRewrite works, and how releases are published to Maven Central.
 tags: [build, gradle, ci, github-actions, release, sonar, openrewrite, calm]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-11T00:10:59.877Z
 sources:
   - id: openwiki-source-7a80b79a6fb3618cbfab08a2
     resource: repo://.github/workflows/build.yml
@@ -13,7 +10,10 @@ sources:
     resource: repo://build.gradle
   - id: openwiki-source-b68c69ba290f0fee793ec69b
     resource: repo://gradle.properties
-generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:59:17.461Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:59:17.461Z
 ---
 
 # Build, CI, and Release
@@ -33,7 +33,7 @@ Key settings in `build.gradle`:
 | Repositories | Maven Central, plus Spring milestone and snapshot repositories |
 | Tests | `useJUnitPlatform()`; `test` is `finalizedBy jacocoTestReport` (XML, CSV, and HTML in `build/jacocoHtml`) |
 | Coverage gate | `jacocoTestCoverageVerification` fails below **98% line** or **90% branch** coverage. `check` (and so `build`) depends on it. |
-| Artifacts | `withJavadocJar()` and `withSourcesJar()` produce the extra jars Maven Central requires |
+| Artifacts | `withJavadocJar()` and `withSourcesJar()` produce the extra jars Maven Central requires; `centralBundle` packages everything for upload |
 
 ### Testing on another JDK
 
@@ -46,6 +46,7 @@ Key settings in `build.gradle`:
 ./gradlew test -PtestJdk=21       # tests on another JDK
 ./gradlew pitest                  # mutation testing (see the Mutation Testing page)
 ./gradlew rulesTree               # HTML/JSON rules tree in build/reports/rules-tree
+./gradlew centralBundle           # signed Maven Central bundle in build/distributions (release versions only)
 ./gradlew rewriteDryRun           # preview OpenRewrite changes (patch in build/)
 ./gradlew rewriteRun              # apply the OpenRewrite recipes to the sources
 ./gradlew dependencyUpdates       # ben-manes report of newer dependency versions
@@ -78,21 +79,32 @@ The `sonar { }` block targets project `larrydiamond_ArchitectureUnitTests` in or
 
 ## Publishing
 
-`maven-publish` defines a `mavenJava` publication with artifactId `architectureunittests` and full POM metadata (Apache 2.0 license, developer, SCM URLs). There are two repositories:
+`maven-publish` defines a `mavenJava` publication with artifactId `architectureunittests` and full POM metadata (Apache 2.0 license, developer, SCM URLs). There are two repositories, both local directories:
 
-- `myRepo` — a local directory at `build/repo`, useful for checking the published layout.
-- `OSSRH` — Sonatype `s01`. `isReleaseVersion` is `!version.endsWith("SNAPSHOT")`; release versions go to release staging and snapshots to the snapshots repository. Credentials come from the Gradle properties `ossrhUsername`/`ossrhPassword` or the environment variables `OSSRH_USERNAME`/`OSSRH_PASSWORD`.
+- `myRepo` at `build/repo`, useful for checking the published layout.
+- `centralStaging` at `build/central-staging`, the staging area for the Maven Central bundle.
 
-Two release gotchas:
+There is no remote repository. The old Sonatype OSSRH repository has been removed, since Sonatype retired OSSRH. `./gradlew publish` therefore only writes to those two directories.
 
-- **Signing is commented out.** The `signing { ... }` block and the `dependsOn sign...` wiring at the end of `build.gradle` sit inside a block comment marked "only needed when building release version". To cut a release you un-comment it, which uses `useGpgCmd()`. Publishing to Maven Central without it fails, because Central requires signatures.
-- **The snapshot check is case-sensitive.** The current version, `6.0.0_snapshot`, is lower case, so `endsWith("SNAPSHOT")` is false and it would be treated as a release version and sent to release staging. Use `-SNAPSHOT` in upper case for snapshot publishing.
+### The Maven Central bundle
 
-Before a release, move the CHANGELOG's `[Unreleased]` section under the new version, and update the README's dependency snippets.
+Releases reach Maven Central through the [Central Publisher Portal](https://central.sonatype.com/publishing), which accepts a zip "bundle" in Maven repository layout. `./gradlew centralBundle` builds it:
+
+1. `cleanCentralStaging` deletes `build/central-staging`, so the zip never contains an older version.
+2. `publishMavenJavaPublicationToCentralStagingRepository` publishes the jar, sources and javadoc jars, POM and Gradle `.module` file there, each with `.md5`, `.sha1`, `.sha256` and `.sha512` checksums.
+3. `centralBundle` (a `Zip` task, group `publishing`) zips the staging directory to `build/distributions/architectureunittests-<version>-central-bundle.zip`, leaving out `maven-metadata.xml` files.
+
+The maintainer then uploads the zip in the Publisher Portal by hand.
+
+**Signing.** Central requires a GPG signature (`.asc`) for every file. The `signing { }` block, with `useGpgCmd()` and `sign publishing.publications.mavenJava`, is configured only when a requested task name contains `centralBundle`. Ordinary builds, CI and `publishToMavenLocal` don't need `gpg`. Signing uses the local `gpg` command and its default key; set `signing.gnupg.keyName` in `~/.gradle/gradle.properties` to choose another key.
+
+**No snapshots.** Central doesn't accept snapshot versions, so `centralBundle` fails with a clear message when the version contains `snapshot` in any case. With the current `6.0.0_snapshot` it fails until the version is set to a release.
+
+Before a release, set a release `version`, move the CHANGELOG's `[Unreleased]` section under the new version, and update the README's dependency snippets.
 
 ## Architecture model
 
-`calm.json` describes the build-time and run-time connections on this page (CI, SonarQube Cloud, Maven Central, ArchUnit) in FINOS CALM. When a change adds or removes one of these systems or connections, `AGENTS.md` requires updating `calm.json` in the same commit and validating it:
+`calm.json` describes the build-time and run-time connections on this page (CI, SonarQube Cloud, Maven Central, ArchUnit, and the Maven Central bundle as a data asset) in FINOS CALM. When a change adds or removes one of these systems or connections, `AGENTS.md` requires updating `calm.json` in the same commit and validating it:
 
 ```bash
 npx @finos/calm-cli validate -a calm.json -f pretty

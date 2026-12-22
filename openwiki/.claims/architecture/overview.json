@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7da31589410e3d07d0dba809276c31b17d366c032d67a489a47d93090922d8ae",
+  "pageVersion": "sha256:31bfe577fb658edaef7613fed47e700d3f4fa30c1fcc02870dfbb30974294ce1",
   "claims": [
     {
       "id": "claim_8bb3030f9e0d4047ac3358b5276da4be",
@@ -35,7 +35,7 @@
           "version": "repo-lines-v1:sha256:348f645b2aa834d05c836b93f07cba83efa0241ff9d840ba5a51e422394f3b52:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYTMxNDVhZWUwZGEwNTkyNGQzYWQwYjFlZWI0YWRlNzc2MWI2NjdkOGE5NjE0NmRlZWYzOWFiZDFjZTQ4Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiMGY2NTJjOTVkYTcyZDBhOWRjZTMzZjVhMDYxYzU2MjgyMTY4YmE5Y2NhZDdiOGZjYWQ4ZTUwZGZjYzQ5N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5OTdmOGU2MTgwNjk1MmY5NGY4ZWVmZjJhN2FlNzQ4MDhhMzE1ZTA1NWE3MjJhZGExYjVjNWFjMWQ3NzdiMDcifQ"
         },
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L158-L189",
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L156-L187",
           "version": "repo-lines-v1:sha256:e92912aa10588ee2bd4ca4a45d8b39db0a60d04d44cf553bafcc9c1ae52d7be4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiOWY2ZDZlMTJkNjNhMWMzZjdkMTIzNTQ1NDllOTkzYjM1MjE4NDdhOTJjNzcwMTI3NGUzYjYzZmM1ZTA5OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYzMyODQ5Y2I0YjA5YWYxYzZmMjc1M2RiZjQ5YmYxNzYzNTRmZmQzZTAxN2UyOTJlMTA3NjQ5YjBmY2ZmNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMjdhYmJlMGIxOGE3ODVkMTM3MTJhN2U2MWRmOTcxM2VjMDVlMWVkN2RiNWJiNmZkM2U1YTVjMjYwYThhYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiOGU2M2FiYTc3ZmEwZjUwMjYyNGFhNDExNDAxZjc2ODJiYjFiMDkzZGY1YmM3ODY0NTk2ZGIxMTk4M2QyYzIifQ"
         }
       ]
@@ -45,7 +45,7 @@
       "statement": "Most rules call allowEmptyShould(true) so that a rule whose selection matches no classes passes rather than failing.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L132-L145",
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L130-L143",
           "version": "repo-lines-v1:sha256:853c321fcd16171c7b5d7e209702234ff3c66d32ca6a17b58382b2442375f5dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlMTM1ZGM4YmNkMjg1NDFkZDg5YjY0YjFlNzhlZDcwNDg1MDM3NDc4OTY0Y2M0OTFlNmY0NzViNGQ5NGJmMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MGE1MDZjMDZlM2VjMTQzNzgwZWQ1NmM2YzA2ZjM4N2RmNTMwOGM5MDk1MjIzOTNjOTkwNDllMGUxMTRlNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkYzgxNTlkZjkxYjUyZmMyY2IyZTE1NzI3YzQ0M2M4ZjkwYjc3YzQwY2JjNjljMjkzNTU2NTBmY2IxYWY2NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkMzlkMmY2MWE5MTZjMDUzZDhhNzUzMTE4ZDI3ZWVkZjA0M2E5MjhiOTk3MmQxNTdkOTE0ODdkYTJlZDlmYzAifQ"
         }
       ]
@@ -55,7 +55,7 @@
       "statement": "Each ArchitectureRule constant wraps one ArchUnit ArchRule and declares a RuleCategory, the library version that introduced it, and an unmodifiable set of RuleTags as constructor arguments.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L352-L400",
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L387-L435",
           "version": "repo-lines-v1:sha256:9b0a9d2f1d468cd8ce2d250d78d95fd72d8b0c866f26b7970b9c8ad664011763:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MzZlMDU2MWEyYWM5N2MzZDM4Mzk3NDA5ZTgyZTkzMmM1ZTE2NDE0NTM2MTU4YjIxMTBjNzUzNjc1MDAyNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNmFjOGQ2NjBmYWRkZDI0NTQzNDYzMTU5YTM1NzkxZWFkNWQ2ZmFlZDE4MGYyNDhjZTQ1ZTA3ZDYxZmI1MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0YTc1YmM5MmNkYjZlMWMxNjZjMTI4MmRlOGI3YTk0Y2FkY2Y2ODI0MDhhZDYyMGFjNzNhZDQ5NzY1N2NmZjAifQ"
         }
       ]
@@ -72,11 +72,11 @@
     },
     {
       "id": "claim_3439184a35ae4c61a2042804fb87e35f",
-      "statement": "calm.json models the library as a CALM 1.3 architecture composed of the ArchitectureUnitTest entry point, the ArchitectureRule catalog and the rules tree report generator, connected to consumer test suites, ArchUnit, Maven Central, GitHub Actions CI and SonarQube Cloud.",
+      "statement": "calm.json models the library as a CALM 1.3 architecture composed of the ArchitectureUnitTest entry point, the ArchitectureRule catalog and the rules tree report generator, with the rules tree report and the Maven Central bundle as data assets, connected to consumer test suites, ArchUnit, Maven Central (reached by uploading the bundle to the Publisher Portal), GitHub Actions CI and SonarQube Cloud.",
       "evidence": [
         {
           "resource": "repo://calm.json",
-          "version": "repo-file-v1:sha256:d4fbdfc5f17a3c61c5728e5e216895cb07aef61d26d2ea803a5945bd8898884e"
+          "version": "repo-file-v1:sha256:b095f484dd8461b372345fc00357eb48192feba17cda40884625bed0450db648"
         }
       ]
     },
@@ -93,6 +93,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-11T00:10:59.877Z"
+    "at": "2026-12-22T01:59:17.461Z"
   }
 }

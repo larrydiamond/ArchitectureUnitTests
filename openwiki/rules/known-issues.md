@@ -3,9 +3,6 @@ type: reference
 title: Known Rule Issues and Gaps
 description: Defects, surprising behaviour and missing negative tests in the current ArchitectureRule definitions — wrong because messages, rules that match more or less than their names suggest, and the 21 rules no fixture proves can fire.
 tags: [rules, defects, gaps, testing]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-11T00:10:59.877Z
 sources:
   - id: openwiki-source-340a47dea971929d3117d18b
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java
@@ -13,7 +10,10 @@ sources:
     resource: repo://src/test/java/com/ldiamond/archunittest/springannotations/bad/BadService.java
   - id: openwiki-source-2e9f8da6848eaf286c587815
     resource: repo://src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java
-generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:59:17.461Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:59:17.461Z
 ---
 
 # Known Rule Issues and Gaps
@@ -22,7 +22,7 @@ This page records problems found by reading the current rule definitions and tes
 
 ## Fixed
 
-- **`OPTIONAL_NOT_NULLABLE*` could never report a violation** (fixed for 6.0.0). The rules checked whether the return type carried an *annotation* named `java.util.Optional`, which is always false. They now use `haveRawReturnType(java.util.Optional.class)`, the JSpecify variant reads the type-use annotation by reflection, and a fourth rule, `OPTIONAL_NOT_NULLABLE_SPRING`, covers Spring's `@Nullable`. All four have a violating fixture. Projects that return `@Nullable Optional` start failing these rules when they upgrade. See [Custom Conditions and Predicates](custom-conditions.md#type-use-annotation-predicate-jspecify-nullable).
+- **`OPTIONAL_NOT_NULLABLE*` could never report a violation** (fixed for 6.0.0). The rules checked whether the return type carried an *annotation* named `java.util.Optional`, which is always false. They now use `haveRawReturnType(Optional.class)`, the JSpecify variant reads the type-use annotation by reflection, and a fourth rule, `OPTIONAL_NOT_NULLABLE_SPRING`, covers Spring's `@Nullable`. All four have a violating fixture. Projects that return `@Nullable Optional` start failing these rules when they upgrade. See [Custom Conditions and Predicates](custom-conditions.md#type-use-annotation-predicate-jspecify-nullable).
 
 ## Defects
 
@@ -67,7 +67,7 @@ These rules accept methods declared in classes annotated **directly** with `@Res
 
 ## Rules with no test proving they fire
 
-Most tests run **all** rules against a fixture package (see [Test Suite and Fixture Packages](../testing/test-suite.md)), so every rule gets checked for false positives against every fixture. But only rules with a fixture that violates them are proven to *detect* anything. These 21 of the 43 rules have no such fixture:
+Most tests run **all** rules against a fixture package (see [Test Suite and Fixture Packages](../testing/test-suite.md)), so every rule gets checked for false positives against every fixture. But only rules with a fixture that violates them are proven to *detect* anything. These 21 of the 44 rules have no such fixture:
 
 - ArchUnit built-ins (7): `ARCHUNIT_ASSERTIONS_SHOULD_HAVE_DETAIL_MESSAGE`, `ARCHUNIT_DEPRECATED_API_SHOULD_NOT_BE_USED`, `ARCHUNIT_NO_CLASSES_SHOULD_USE_FIELD_INJECTION`, `ARCHUNIT_NO_CLASSES_SHOULD_USE_JAVA_UTIL_LOGGING`, `ARCHUNIT_NO_CLASSES_SHOULD_THROW_GENERIC_EXCEPTIONS`, `ARCHUNIT_NO_CLASSES_SHOULD_ACCESS_STANDARD_STREAMS`, `ARCHUNIT_NO_CLASSES_SHOULD_USE_JODATIME`
 - Collections/concurrency (4): `USE_STRINGBUILDER_INSTEAD_OF_STRINGBUFFER`, `USE_CONCURRENTSKIPLISTSET_INSTEAD_OF_TREESET`, `USE_CONCURRENTSKIPLISTMAP_INSTEAD_OF_TREEMAP`, `USE_EXECUTORSERVICE_INSTEAD_OF_THREADGROUP`

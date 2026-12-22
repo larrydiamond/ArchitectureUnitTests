@@ -3,9 +3,6 @@ type: testing
 title: Test Suite and Fixture Packages
 description: How ArchitectureUnitTests is tested — fixture packages that break or follow specific rules, positive and negative tests through testArchitecture, exact-length message assertions, direct rule checks, the rule-metadata and report tests, and the JaCoCo coverage gate.
 tags: [testing, junit, fixtures, archunit, coverage, jacoco]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-11T00:10:59.877Z
 sources:
   - id: openwiki-source-18fdeaac7d12c7b7f20e3a74
     resource: repo://build.gradle
@@ -13,7 +10,10 @@ sources:
     resource: repo://src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java
   - id: openwiki-source-d2bd8a8137fbf46e65cd113f
     resource: repo://src/test/java/com/ldiamond/archunittest/testpackage/ClassWithViolationsUnderTest.java
-generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:59:17.461Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:59:17.461Z
 ---
 
 # Test Suite and Fixture Packages
@@ -36,7 +36,7 @@ Fixtures usually come in pairs named by intent:
 |---|---|
 | `<topic>.bad` / `<topic>.good` | `springasync`, `springcache`, `springtransactional`, `springannotations`, `commonslang3tuple`, `primitiveBooleanIs`, `optionalnullable` |
 | descriptive names | `jparest.hasProblem` / `jparest.hasNoProblem`, `restatePositive.hasNegative` / `hasPositive`, `IsReturnsBoolean.IsDoesNotReturnBoolean` / `IsDoesReturnBoolean` |
-| one package per scenario | `impl.hasImplInterface`, `impl.doesNotHaveImplInterface`, `impl.doesNotHaveInterfaces`; `springdependencies.allgood`, `servicedependsoncontroller`, `repositorydependsoncontroller`, `repositorydependsonservice`; `springproxiedselfcall.bad`, `badcacheevict`, `good`, `mixed` |
+| one package per scenario | `impl.hasImplInterface`, `impl.doesNotHaveImplInterface`, `impl.doesNotHaveInterfaces`; `springdependencies.allgood`, `servicedependsoncontroller`, `repositorydependsoncontroller`, `repositorydependsonservice`; `springproxiedselfcall.bad`, `badcacheevict`, `good`, `mixed`; `springproxiedmodifiers.bad`, `good` |
 | single-file packages | `guavacache`, `guavaeventbus` |
 | general violations | `testpackage.ClassWithViolationsUnderTest` creates a `Vector` and a `Hashtable` |
 | JUnit fixtures | `invalidjunittests` (a static and a private `@Test`) and `validjunittests` |
@@ -54,7 +54,7 @@ Fixtures usually come in pairs named by intent:
 2. `contains(...)` on the specific violation line, including the fixture's source file and line number, for example `(ClassWithViolationsUnderTest.java:26)`
 3. the **exact length** of `ae.toString()`, accepting two values (such as `case 865, 867`) to allow for LF vs CRLF line endings
 
-The length check is what pins the result down: it fails if any *other* rule also fires on the fixture, or if a message changes at all. Newer tests (the Spring proxy, `@Async`, Guava and commons-lang3 tuple tests) leave the length check out and assert `contains` on the message and `was violated (1 times)`.
+The length check is what pins the result down: it fails if any *other* rule also fires on the fixture, or if a message changes at all. Newer tests (the Spring proxy, `@Async`, Guava and commons-lang3 tuple tests) leave the length check out and assert `contains` on the message and the violation count, usually `was violated (1 times)`. The `springproxiedmodifiers.bad` test expects `was violated (3 times)`, one per forbidden modifier, and passes the full message to each assertion so a failure prints it.
 
 **Direct rule checks.** A few tests bypass the runner and call `rule.getRule().check(classes)` on one rule. `testNullableOptionalFailsRuleset` loops over the four `OPTIONAL_NOT_NULLABLE*` rules against `optionalnullable.bad` and asserts each reports exactly one violation, which a single combined message can't show per rule. `testReturnTypeUsePredicate` calls the package-private `ArchitectureRule.haveReturnTypeUseAnnotatedWith` directly.
 

@@ -3,9 +3,6 @@ type: guide
 title: Quickstart
 description: Orientation for the ArchitectureUnitTests repository — what the library does, how consumers call it, how to build, test and browse the rules, and which wiki page to read for each task.
 tags: [quickstart, overview, navigation]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-11T00:10:59.877Z
 sources:
   - id: openwiki-source-18fdeaac7d12c7b7f20e3a74
     resource: repo://build.gradle
@@ -13,12 +10,15 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b689dec9efff60172d53fbbb
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureUnitTest.java
-generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:59:17.461Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:59:17.461Z
 ---
 
 # Quickstart
 
-**ArchitectureUnitTests** (`com.ldiamond:architectureunittests`) is a Java 17+ library that bundles 43 opinionated [ArchUnit](https://www.archunit.org) rules. The latest release shown in the README is 5.1.0; `main` builds `6.0.0_snapshot`. A consumer project adds it as a test dependency and runs every rule with one call:
+**ArchitectureUnitTests** (`com.ldiamond:architectureunittests`) is a Java 17+ library that bundles 44 opinionated [ArchUnit](https://www.archunit.org) rules. The latest release shown in the README is 5.1.0; `main` builds `6.0.0_snapshot`. A consumer project adds it as a test dependency and runs every rule with one call:
 
 ```java
 @Test
@@ -47,7 +47,7 @@ If any rule is violated, the test fails with one `AssertionError` listing every 
 | `src/main/java/com/ldiamond/archunittest/RuleTree*.java` + `src/main/resources/…/rules-tree-template.html` | The browsable rules tree (HTML/JSON) |
 | `src/test/java/com/ldiamond/archunittest/Test*.java` | The three test classes |
 | `src/test/java/com/ldiamond/archunittest/<topic>/{good,bad}/…` | Fixture packages that pass or break specific rules |
-| `build.gradle`, `settings.gradle`, `gradle.properties` | Build: JDK 25 toolchain, Java 17 bytecode, coverage and PIT gates, on-demand OpenRewrite, Sonar, publishing |
+| `build.gradle`, `settings.gradle`, `gradle.properties` | Build: JDK 25 toolchain, Java 17 bytecode, coverage and PIT gates, on-demand OpenRewrite, Sonar, the `centralBundle` Maven Central bundle |
 | `.github/workflows/build.yml` | CI: build + Sonar, tests on JDK 17/21, PIT |
 | `calm.json` | FINOS CALM model of the architecture; `AGENTS.md` says when to update it |
 | `README.md`, `CHANGELOG.md` | User docs with the rule table ("Since" versions), and release notes |
@@ -83,4 +83,4 @@ If any rule is violated, the test fails with one `AssertionError` listing every 
 - Every rule must declare a category, a since-version and tags, or `TestRuleTree` fails.
 - `build` fails if line or branch coverage drops below 98% / 90%, even when every test passes.
 - OpenRewrite tasks only exist when you name them (`./gradlew rewriteRun`); they aren't listed by `./gradlew tasks`.
-- Release signing is commented out in `build.gradle` and must be re-enabled to publish to Maven Central.
+- Releases go to Maven Central by uploading the signed zip from `./gradlew centralBundle` to the Publisher Portal. The task signs with the local `gpg` and refuses snapshot versions, so it fails on the current `6.0.0_snapshot` until a release version is set.

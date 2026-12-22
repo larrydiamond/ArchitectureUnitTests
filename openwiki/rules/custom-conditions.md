@@ -3,9 +3,6 @@ type: concept
 title: Custom Conditions and Predicates
 description: The hand-written ArchUnit extensions in ArchitectureRule — the Spring proxy self-invocation rule builder and its self-injection check, the reflection-based type-use annotation predicate used for JSpecify @Nullable, and the primitive-boolean predicate — with their boundaries and tests.
 tags: [archunit, custom-condition, spring, proxy, jspecify, predicate]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-11T00:10:59.877Z
 sources:
   - id: openwiki-source-340a47dea971929d3117d18b
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java
@@ -15,14 +12,19 @@ sources:
     resource: repo://src/test/java/com/ldiamond/archunittest/springcache/bad/BadCache.java
   - id: openwiki-source-e50ef1143915d268e5389eed
     resource: repo://src/test/java/com/ldiamond/archunittest/springcache/good/GoodCacheCaller.java
+  - id: openwiki-source-b0dfb93f95c1bacc72ad8368
+    resource: repo://src/test/java/com/ldiamond/archunittest/springproxiedmodifiers/bad/BadProxiedModifiers.java
   - id: openwiki-source-2e9f8da6848eaf286c587815
     resource: repo://src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java
-generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:59:17.461Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:59:17.461Z
 ---
 
 # Custom Conditions and Predicates
 
-Almost every rule in `ArchitectureRule` is built only from ArchUnit's fluent DSL. Three rules need logic the DSL doesn't offer, and the code for them is the only hand-written rule logic in the library. The helpers are package-private static methods at the bottom of the enum, so tests can call them directly.
+Almost every rule in `ArchitectureRule` is built only from ArchUnit's fluent DSL. A few rules need logic the DSL doesn't offer, and the code for them is the only hand-written rule logic in the library. The helpers are package-private static methods at the bottom of the enum, so tests can call them directly.
 
 ## Spring proxy self-invocation
 
@@ -38,7 +40,7 @@ Spring applies many annotations by wrapping a bean in a **proxy**: transactions,
 
 The builder:
 
-1. turns each name into ArchUnit's `Predicates.annotatedWith(name)` and ORs them together. With no names it throws `IllegalArgumentException("at least one annotation is required")`;
+1. calls `annotatedWithAnyOf(names...)` (see [below](#proxied-methods-must-be-overridable)), which turns each name into ArchUnit's `Predicates.annotatedWith(name)` and ORs them together. With no names it throws `IllegalArgumentException("at least one annotation is required")`;
 2. relabels the combined predicate as `are annotated with …`, matching the wording of ArchUnit's own `areAnnotatedWith()`;
 3. returns `noMethods().that(<annotated>).should(beCalledByAnyMethodInTheSameClass()).allowEmptyShould(true).because(…)`.
 
@@ -71,7 +73,7 @@ Consequences:
 - A recursive call (a method calling itself) has the same origin and target owner, so it **is** reported, unless it goes through a self-injected field.
 - Only calls among the imported classes are seen. A call from a class outside the packages passed to `testArchitecture` can't be detected.
 - Only annotations on the method itself select it. A class-level `@Transactional` doesn't select the class's methods.
-- `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC` covers a related proxy problem (non-public `@Async` methods) with the built-in `bePublic()` check and doesn't use this condition.
+- Two rules cover a related proxy problem, annotated methods the proxy can't override, without this condition: `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC` (built-in `bePublic()`) and `SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC` (below).
 
 ### Tests
 
@@ -87,6 +89,47 @@ Consequences:
 
 The negative tests assert the "is called by … in the same class …" message.
 
+## Proxied methods must be overridable
+
+### Why it exists
+
+A Spring proxy applies an annotation's behaviour by overriding the annotated method in a CGLIB subclass. It can't override a `private`, `final` or `static` method, so on those the annotation is ignored without any error: no transaction, no cache lookup, no retry, no security check. A `final` method is worse, because it runs on the proxy instance itself, whose injected fields are `null`.
+
+### The shared predicate: `annotatedWithAnyOf(names...)`
+
+`annotatedWithAnyOf` returns a `DescribedPredicate<CanBeAnnotated>` that ORs `Predicates.annotatedWith(name)` for every name, and throws `IllegalArgumentException("at least one annotation is required")` when given none. Matching by name keeps Spring, Spring Security, Spring Retry and Micrometer off the library's classpath. Both proxy rules use it.
+
+### The rule
+
+`SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC` (since 6.0.0) is plain DSL on top of that predicate:
+
+```java
+methods().that(annotatedWithAnyOf(...).as("are annotated with an annotation applied by a Spring proxy"))
+        .should().notHaveModifier(JavaModifier.PRIVATE)
+        .andShould().notHaveModifier(JavaModifier.FINAL)
+        .andShould().notHaveModifier(JavaModifier.STATIC)
+        .allowEmptyShould(true)
+```
+
+It covers 22 annotations, a wider list than the self-invocation rule's nine:
+
+- `@Transactional` (Spring and `jakarta.transaction`) and `@Async`
+- `@Cacheable`, `@CachePut`, `@CacheEvict`, `@Caching`
+- `@Retryable` and `@ConcurrencyLimit` from `org.springframework.resilience.annotation` (Framework 7), plus `@Retryable` and `@Recover` from Spring Retry
+- `@PreAuthorize`, `@PostAuthorize`, `@PreFilter`, `@PostFilter`, `@Secured`, and `jakarta.annotation.security` `@RolesAllowed`, `@PermitAll`, `@DenyAll`
+- Micrometer's `@Timed`, `@Counted` and `@Observed`
+
+Each modifier is reported separately, for example `Method <...findAuthor(java.lang.Long)> has modifier FINAL`. A private `@Async` method therefore produces two violations, one from this rule and one from `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC`.
+
+Boundaries: only annotations on the method itself select it, so a `final` method in a class annotated `@Transactional` at class level isn't caught. `protected` and package-private methods aren't flagged, because CGLIB proxies can override them.
+
+### Tests
+
+| Fixture package | Expectation |
+|---|---|
+| `springproxiedmodifiers.bad`: a private `@Transactional`, a final `@Cacheable` and a static `@Async` method | fails, 3 violations, one per modifier |
+| `springproxiedmodifiers.good`: public and protected annotated methods, plus unannotated private, final and static methods | passes |
+
 ## Type-use annotation predicate (JSpecify `@Nullable`)
 
 `OPTIONAL_NOT_NULLABLE_JSPECIFY` can't use `areAnnotatedWith`. JSpecify's `@Nullable` is a `TYPE_USE` annotation, so on `@Nullable Optional<String> find()` it's attached to the **return type**, not the method, and ArchUnit doesn't import type annotations. The rule uses `haveReturnTypeUseAnnotatedWith("org.jspecify.annotations.Nullable")` instead:
@@ -95,7 +138,7 @@ The negative tests assert the "is called by … in the same class …" message.
 - It calls `javaMethod.reflect().getAnnotatedReturnType().getAnnotations()` and matches by annotation class name.
 - It works only for annotations with **runtime** retention (JSpecify's are), and only when the scanned class can be loaded by the test's class loader. If reflection throws a `RuntimeException` or `LinkageError` (class not on the classpath, a missing parameter type), the method is treated as **not matching** rather than failing the run.
 
-The other three Optional rules (`jakarta`, `javax`, Spring's `@Nullable`) use declaration annotations and plain `areAnnotatedWith`. All four then require `haveRawReturnType(java.util.Optional.class)` under `noMethods()`.
+The other three Optional rules (`jakarta`, `javax`, Spring's `@Nullable`) use declaration annotations and plain `areAnnotatedWith`. All four then require `haveRawReturnType(Optional.class)` under `noMethods()`.
 
 `testReturnTypeUsePredicate` checks the description and that the predicate matches the JSpecify fixture but not the Spring-annotated one, an unannotated `Optional` method, or a method annotated with JSpecify's `@NonNull`.
 

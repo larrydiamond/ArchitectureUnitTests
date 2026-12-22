@@ -3,9 +3,6 @@ type: workflow
 title: Adding a New Rule
 description: Step-by-step guide to adding an ArchitectureRule — the enum constant with its category, since-version and tags, fixture packages, positive and negative tests, README and CHANGELOG entries, and when calm.json needs updating.
 tags: [workflow, contributing, rules, testing]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-11T00:10:59.877Z
 sources:
   - id: openwiki-source-ca6cb4b1a14fd7969dfae3ec
     resource: repo://CHANGELOG.md
@@ -17,13 +14,16 @@ sources:
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureUnitTest.java
   - id: openwiki-source-45eba8eb3e6ce8ae2a83d897
     resource: repo://src/test/java/com/ldiamond/archunittest/commonslang3tuple/bad/BadTupleUsage.java
-  - id: openwiki-source-2f528cb775cde40f176ed435
-    resource: repo://src/test/java/com/ldiamond/archunittest/springasync/bad/BadAsync.java
+  - id: openwiki-source-b0dfb93f95c1bacc72ad8368
+    resource: repo://src/test/java/com/ldiamond/archunittest/springproxiedmodifiers/bad/BadProxiedModifiers.java
   - id: openwiki-source-2e9f8da6848eaf286c587815
     resource: repo://src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java
   - id: openwiki-source-d366f2a458028df30cbd3d0f
     resource: repo://src/test/java/com/ldiamond/archunittest/TestRuleTree.java
 generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:59:17.461Z
 ---
 
 # Adding a New Rule

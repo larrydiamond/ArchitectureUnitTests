@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f911f6231b50536c3423eddc0d09ebc5508848b65639e3c2944dfc31f7dcb93c",
+  "pageVersion": "sha256:92e00647a6e5b54607105a138e98c01dc70954805bed3bef5bbcb43047c301d3",
   "claims": [
     {
       "id": "claim_a079424c25e54b46a484b67d07977f29",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:1f018ba569ae7a1ff9d7575f2de6db2d47b8f44f4cbeac903e2dfa707ad39b2a"
+          "version": "repo-file-v1:sha256:7b8512ba44f14d3e808fb7bd46641df7e7647abee5b1a6617df6a6e5714ab6f9"
         },
         {
           "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureUnitTest.java#L37-L74",
@@ -25,8 +25,8 @@
           "version": "repo-lines-v1:sha256:1f52317c26d74e83386457b27b9093b1d3b04c7e4469951d0a19f93567f3c787:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlmMzcyMDlhNDM3YWJjNmVkYmFjMWNlOTgzZjU3YTZkYTU3ODRiMzAwYmM4NTgxNGJmMWI3OWFmOTFmYWQwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGRiNTIyNzNkMjZmNWQ3NDUzODNmNDk0YTQwODU3NjQzMDQwZjdlZjExYmMwMWMwMmQ1OWUxMjViMzBkMzk0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgyNDk4YmQ0ZWQ3MzA1NDgyOTM4ODI2MTdjNjBkZTFkN2JjZTQwOTg2YzVjOTg2ODAyOTJhODY3NjlmNzY5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA4ODM5NzU5YWY4ZmYxYWFmNDI0N2QxNjA2ODdiMTU2Yjg5MWIzNWU5NWEwNWIzNTRhODBmYjY3ZjkzNmI5YiJ9"
         },
         {
-          "resource": "repo://build.gradle#L248-L252",
-          "version": "repo-lines-v1:sha256:da78b2a287bc8f6dc3072b90448c0c09bc262ddd85ccbe070175c92fea32a0d2:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFiMzIzZjlhZWM0MzczNTQyNTI1NDZlZDgxZTE1Y2I1YmQyOTg5NTYzNDk3MTdiMDdmMTI2MWE0ZDI5NWYzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmOWY1NzNiY2M5OTc2YjEzNGJlYzAxMGI5N2Q5NDM4ZTdlMzU5ZWY2ZDlhMjExODdkMjBlODhiMTQ1NzczNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDc0ZGM5NTUxZDgxN2Q1MTBlYWYwMzE5ZTVlZjZkNWMzOWYyM2I4YzJkMTUxMjNkYTI3NDA4YzAwODY4ZWU0MCJ9"
+          "resource": "repo://build.gradle#L240-L243",
+          "version": "repo-lines-v1:sha256:6d4d45740eff9dee879633a0fa9a96b2e41f98297493b00209f8e05294c68034:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFiMzIzZjlhZWM0MzczNTQyNTI1NDZlZDgxZTE1Y2I1YmQyOTg5NTYzNDk3MTdiMDdmMTI2MWE0ZDI5NWYzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIzYTg3NDkxYTA4NjM0MmQxNzcyNzVjNzk4OTE4ZTdjYTZhNGQ5OGEyYTI0NzFiZWMzNzYxNjY5M2I3N2E3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE5MWMzYTIyOTI5YmExNDE1MzI4MTYyZTI0ZWI5MjMzNDk2YzI3ZWYxMTZlNTc5YTFlN2U3ZWZkNDI1NzJmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzg1NGI0ZWVkYTgwMTFlNzM0YjM5MjQ2YjdjYTgyNDFjOGM3NmIwNmNhZDk2YzE4OTA2ZjY4NDZkOGRlMmNjNyJ9"
         }
       ]
     },
@@ -39,10 +39,20 @@
           "version": "repo-lines-v1:sha256:92f77c2d147c4c998d6f6617ad992520dc2a0fd2061739f80fb51a3501fbf62e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc0YzBiZGI3ZmZiNjI4OWRiM2Q5ZTBlOGY2YzczMGNmODM1NjgwNjRjZGRlOTZiZGU2OWIwNjJiMWE5MWRmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE5Zjg2ZDI4ZTc4NGY5ZmQzMWZiNzJkMTVmNjBjYmNlYWFmZGQ2NjljYmQ1YjZkYTc4ODhhMDIzMzIxZWJiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWUyYjllMjFmZGM4NmZjMmMyZWU0NDcyMTg1ZDY3NjQ2N2JkZDFjYmYyZTI0YjRkYzY0NGFiMWFiYjMzMjU0NyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_32d3d4b6d56b41d2afd977a0ea50be09",
+      "statement": "Releases reach Maven Central by uploading the signed zip built by ./gradlew centralBundle, which refuses snapshot versions.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle#L274-L312",
+          "version": "repo-lines-v1:sha256:21e97ebb11d6ba88c2d2a68db31b1edda532f0eca04347378f0d9b1b8ce9674e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MjUwYTllNDE1OTdmODYzYmYxM2FhY2RkMWU3N2JiYjI0MmQ4ODhhNjIwOTcxZDc3ZDNiM2U4YjM3YTkzYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1YTI2YWE2NmE5MmUxZTc3MWM5OWFlMmFkMmQ2YjdmMzBjMDEzMjlmYmM2NGYwYjg4NmE3MGRlNzliOTc2YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-11T00:10:59.877Z"
+    "at": "2026-12-22T01:59:17.461Z"
   }
 }

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2ce002b5d4a834b4c574718c5e652031002f03c6e5f810fc47d6896b2359414a",
+  "pageVersion": "sha256:82a702b2993f6688e74d8f900c3399bbf897761b0e8dba83123352b0c226c781",
   "claims": [
     {
       "id": "claim_0bfcb2ecec154cfba7b9811149b494be",
       "statement": "SPRING_BOOT_POSTMAPPING_CONTROLLER's because message says 'GetMapping methods', and JPA_COUPLING_RESTFUL_POST_MAPPINGS_JAVAX's because message names JPA_COUPLING_RESTFUL_GET_MAPPINGS_JAVAX.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L176-L177",
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L174-L175",
           "version": "repo-lines-v1:sha256:c0b2a421aecf6233ccd51ab2b1e5bf746567a411307dde9531106d030fabdb36:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNhZmU1ODZjZmVmNTAyNzhlOWE4MWVhMThhNzEwODFkYjhhMjAxOTAzODQ3ZTJkN2VlNmRmYTdhNWZiMjg3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY0NDEwYTJlYmJmNTM2MWY4MzUwZjM1Yjc3MDgzOTFmMDNhNWNjYTJjNDU3Mzk0Zjk4MzljM2VjYmM3MDk5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZmMjEyYmE2MzNlNTZhMTJiY2RmMzgwZTFlNzVmNGNjYTJiNGZhMGU0YTAzNjc2NzAwMWM0MmQ5ZjcwYzk3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDVmMzc5NzU2NmEzY2I2YTcxMDJlZTIwOTBiYmUzNjJiOTg1Y2RiMGY0YzdlZDg1MWZiODZlYTg3MjI5MzA5MiJ9"
         },
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L212-L216",
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L210-L214",
           "version": "repo-lines-v1:sha256:dc7737dac0fa265f885e952a1d2ff8ba4ab587a89b04d26a93737a331d5686e9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQyZDcxOGQ2OGU0Y2Q3OWRjMzUxOGQ0MWI4MDM2ZjJmZGMwMzEwNjFmMTNkMzRiZTBmOWEzMTYxNjIyZmExZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI4ODc4ZWI3ZTI1ZDM0ZDdjZmMzMTY3ODIxM2I1N2Q1NGNlMGU0MzVkZmIzOWRmNzQzMmFlZjhiNTA5ZDE1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjI4ZjVjN2IwZmMzZGQ0OTE0Y2NlMGZjY2MxOWUwNjhhNmI1MzY1NzVlYTgxMmI3NDVmMWIwYTFlMzgzMGE3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQyNzQyOTE1N2FlNGIyZDVlMmViM2Y2MzgwMTcyNjI3NmYzMWM3MGNlM2NiODE5M2I4MmM1NDhkNTNhODIxMyJ9"
         }
       ]
@@ -21,11 +21,11 @@
       "statement": "The library has parallel Spring layering rules: one set based on ..service../..controller../..repository.. package patterns and one set based on @Service/@Repository/@Controller annotations.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L129-L145",
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L127-L143",
           "version": "repo-lines-v1:sha256:afc5b13a4c7e0dd1dfd4f1e4a8ac60233ef58ed07dcb1a25707c72bc5354bb79:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MGE1MDZjMDZlM2VjMTQzNzgwZWQ1NmM2YzA2ZjM4N2RmNTMwOGM5MDk1MjIzOTNjOTkwNDllMGUxMTRlNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxZDMxZGQ5NDE0ZTczYTU1NDQ5OWRkODZlMGE4Mjg5MzEzNjMxOWIwYWYxOWEyMGZhZmQ3MDZkMmExZGMzN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkMzlkMmY2MWE5MTZjMDUzZDhhNzUzMTE4ZDI3ZWVkZjA0M2E5MjhiOTk3MmQxNTdkOTE0ODdkYTJlZDlmYzAifQ"
         },
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L298-L317",
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L296-L315",
           "version": "repo-lines-v1:sha256:01220fddee3917fdc3c9b180ecc550e88a1824e33dd4cd667ddcc0e7f42437b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1NTE2N2JjMTg0NDY4ZDJmZTVkZDhiZmE3M2I4MWFhMGRkYjAyNDlkMzY5NjZkMGI4NTVhMGI2ZDRkMTY3ZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3NzAwMGI3ZTg4YmMxODRiMTIxNzdjZThmYTU4OWIwYjY3ZGM3YzEzOTI0YWVhMjkxZDgxYmQ5MTY2ZTMxZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmN2Q1ZTU4YTMxZTU0ODg2NmFmMTgyY2Q1YzkyMTBlMDc4MWQxOGIxMGE4MjZiMGQ0Nzg1YmFlMzg5NmIyNjMifQ"
         }
       ]
@@ -35,7 +35,7 @@
       "statement": "DO_NOT_CONSTRUCT_APACHE_COMMONS_LANG3_TUPLE_CLASSES forbids any dependency on org.apache.commons.lang3.tuple, not only constructor calls.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L344-L350",
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L379-L385",
           "version": "repo-lines-v1:sha256:b58aa6816b8610072125c29547802f15d4d5b6bfc810354ae624d56561f46b2c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYmJjNjU0NjlkYjFjYTI4NDJlZmQ5N2RmN2VlMmNlNmNjMTU3MTQ4MmQwMWExOGI3OTBhMTBjN2M1MTBmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmE0NTBmOWZlNjNkN2M5OTgxOWY2OTVhODk5ODA5MTkyZWI3YmU5ZmYyMWE1YTNiYWI1ZTRlNDliZTBkYTUwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZhOTA2ZmNmZjQ1ZmI3MmExNzhiY2ZlNjcwMTdiNDY4Y2U5NzJhZDNkZDlkZTgxZTc0MWUxMzNkODFlYzk5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDlhZDI1MmUxZGE0MmM0NTM2Njk2Y2QwNDRlMjU4NDZmZjJjODc2OTY1ZWEwZDY3MGY2YzJmYjk5Njg4ZTQzYiJ9"
         }
       ]
@@ -45,8 +45,8 @@
       "statement": "The collection and concurrency preference rules only flag constructor calls of Vector, Hashtable, StringBuffer, TreeSet, TreeMap, and ThreadGroup.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L93-L127",
-          "version": "repo-lines-v1:sha256:91c716b7940957b14850c3289dcf48c27b55113b0ae75b751fa7688d276a524f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MDgwNWU0MDhjOTg2NGMxZWMyN2E5NGM2Y2I5MGZkYWI5MWM1NDM1ODg1ZjE3MWI2OTE5ZDc0Y2U1MGFjYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzN2Q1NDNlMjUwNjU2MTkxOWZhMjE0MjAzYmZhZjY2NTg2MDdiMDk0NjFiNzlmMDhkZWRmMjE5MWNkNDNlMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZTA4MzYwZGIyMzcxZjY2YWUwNjFkNjAwYjc4NjFhNTQ5Y2ExYTNmNDIwNmFkZTc4NzBiZTlhMWFmNGJlMWQifQ"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L94-L125",
+          "version": "repo-lines-v1:sha256:2f36b1e2dcea36fad2cdec6ab9a9f89c4c3f1f85c8631ec35a28f87e7ebfb79f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlZjIyZjhjZmRkNGQ3M2FiMzI0NWRmOTkzY2Y2MTYzNWYyN2JkYzYxMDI2MGNhNjljZGQyMDM3NmIxMTE1ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MDgwNWU0MDhjOTg2NGMxZWMyN2E5NGM2Y2I5MGZkYWI5MWM1NDM1ODg1ZjE3MWI2OTE5ZDc0Y2U1MGFjYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlZTc2NTIwZTkwMTE5NGM3Y2ZjNGUzYzFkNzk2NjdjMmQzYjkzOGMyY2EyNWNlOWRmNDQyMjEzMThkM2Q1YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZTA4MzYwZGIyMzcxZjY2YWUwNjFkNjAwYjc4NjFhNTQ5Y2ExYTNmNDIwNmFkZTc4NzBiZTlhMWFmNGJlMWQifQ"
         }
       ]
     },
@@ -55,7 +55,7 @@
       "statement": "The tests labeled as covering SPRING_BOOT_REQUESTMAPPING_CONTROLLER use @GetMapping fixtures and assert the SPRING_BOOT_GETMAPPING_CONTROLLER message, so the RequestMapping and PostMapping placement rules have no violating fixture.",
       "evidence": [
         {
-          "resource": "repo://src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java#L199-L214",
+          "resource": "repo://src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java#L204-L219",
           "version": "repo-lines-v1:sha256:8877a1a4b432db42300dfe204c039746c56e3020627666b85d98b77edd966110:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMjRjYWJmM2I3Yzg1YTZlZTdkY2FkMDg5YmYzOTA3ZTNlN2Q5NmJmNDE1NDljZDM3M2JhMWJlY2M0ZDIwYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5OGJjN2Y2YjNiNWE3NjY3M2FiMGJhMmZhOGU4NWY0NDgyMTk0MjU4OTcxMDAwYTM1ZDhiZmFhZjllYTFkM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllYWM0MWRmYzE5YTQzYWE5NTU0YTgwNzE1ODQ1N2VhZTgwODFmMGYxMzI0Yzc1Zjg4MTQ0ZjhjMGE2ODc0NDIifQ"
         },
         {
@@ -66,35 +66,35 @@
     },
     {
       "id": "claim_04feadf1f3af4b83812da5d5c7192ef5",
-      "statement": "21 of the 43 rules, including all ArchUnit built-in rules, the package-based Spring rules, five JPA coupling rules and the RequestMapping and PostMapping placement rules, have no fixture package that violates them.",
+      "statement": "21 of the 44 rules, including all ArchUnit built-in rules, the package-based Spring rules, five JPA coupling rules and the RequestMapping and PostMapping placement rules, have no fixture package that violates them.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L50-L216",
-          "version": "repo-lines-v1:sha256:352c74d049bfde1917b2e3f3bd1f7336da9397eadeaff122adde735da0f1cbac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1Yjg4NzhlYjdlMjVkMzRkN2NmYzMxNjc4MjEzYjU3ZDU0Y2UwZTQzNWRmYjM5ZGY3NDMyYWVmOGI1MDlkMTUyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjNjM3MzljMGNlMDczZWYzNWQ4YTEwY2E3Y2E5MzRjMDU0OTAzYTcwZmVmNmExZTM4MDRmMzlkNDZhYWU1ZGFlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiZDI3NDI5MTU3YWU0YjJkNWUyZWIzZjYzODAxNzI2Mjc2ZjMxYzcwY2UzY2I4MTkzYjgyYzU0OGQ1M2E4MjEzIn0"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L48-L214",
+          "version": "repo-lines-v1:sha256:541a8fdfc528082c2de39f22b237b665ce48f4245de879e3b0d3bd9ab3476143:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1Yjg4NzhlYjdlMjVkMzRkN2NmYzMxNjc4MjEzYjU3ZDU0Y2UwZTQzNWRmYjM5ZGY3NDMyYWVmOGI1MDlkMTUyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjNjM3MzljMGNlMDczZWYzNWQ4YTEwY2E3Y2E5MzRjMDU0OTAzYTcwZmVmNmExZTM4MDRmMzlkNDZhYWU1ZGFlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiZDI3NDI5MTU3YWU0YjJkNWUyZWIzZjYzODAxNzI2Mjc2ZjMxYzcwY2UzY2I4MTkzYjgyYzU0OGQ1M2E4MjEzIn0"
         },
         {
           "resource": "repo://src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java",
-          "version": "repo-file-v1:sha256:401223452a4b06d147af02dcb86064fc4dec30e66fc129af65ed26730d8af480"
+          "version": "repo-file-v1:sha256:cfda7e05f676d625ddf0c15cb16f23e17ac49c473d6bf951d43b8c1ec29dd9a1"
         }
       ]
     },
     {
       "id": "claim_c01032aa157b4dbcb523a39faaa9e6dd",
-      "statement": "All four OPTIONAL_NOT_NULLABLE rules now require haveRawReturnType(java.util.Optional.class) and are each proven to report one violation against the optionalnullable.bad fixtures.",
+      "statement": "All four OPTIONAL_NOT_NULLABLE rules now require haveRawReturnType(Optional.class) and are each proven to report one violation against the optionalnullable.bad fixtures.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L244-L266",
-          "version": "repo-lines-v1:sha256:2170af14130e5520e56cadb92512d27dd5f82e99a9e8e7f40616db8257f4ea28:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZjRhMTk2YWZiNmM0NTE0ZTEyYjBjNTRhNzRmZjg4YmU3NGUyODlkM2QzYzk1YTQwODEyYTc4YTAxNWU5NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0YWEwYmE2OGY4YzUyNmVhNmNiMTlkYzA4NmRhMDIwOTdmN2QxZmQwMjdhMzhkMDZhODJmYzQyZDBhMjk1OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxOTIxZThmN2VkZGYyMDBkNjg2N2UzZWU0OTA2NWQwMDI3ZGYwYzhkYzc1ZDA5YTQyMWI4MzY1NGExZTNiMTAifQ"
+          "resource": "repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java#L245-L264",
+          "version": "repo-lines-v1:sha256:ec525dbee346ac501e62d2f69ebd57f7fe7fc357fd83cf8aac22b4fef9ca622c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MWQzM2FkMjUyMTg5ZmQ5YjEyOGM0MmU1ZjcxMmJhMzNjN2Y0ZDM3YjIxNGM3NTdjM2YzMTczMzA0ZTMxNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZjRhMTk2YWZiNmM0NTE0ZTEyYjBjNTRhNzRmZjg4YmU3NGUyODlkM2QzYzk1YTQwODEyYTc4YTAxNWU5NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiOWRhOTRjY2Q0ODUwNjM3N2Y2YzZkZTY5MjNhNDEzZjg1MTk0ZTg0Y2ZiNDcyNDY4MTUzMTQyYTk0MDkwZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxOTIxZThmN2VkZGYyMDBkNjg2N2UzZWU0OTA2NWQwMDI3ZGYwYzhkYzc1ZDA5YTQyMWI4MzY1NGExZTNiMTAifQ"
         },
         {
-          "resource": "repo://src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java#L332-L343",
-          "version": "repo-lines-v1:sha256:48c8856de3404caff8111df2017fcb59f4ad3afecd7f46d442e94d43610fa15e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNmZhNWFhYjk5ZDMyYjUyYjBhNDY0MmYzMTU2MTVmZTllODg3MGMwN2Y5MmZhMGMwZTg4ZTVmMWNkMzAzODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0ZTZlN2JmMGFmODA0MzJhZjBlZjU1MzRjZGUyMTIwYjkxYmYxODZkZTk5ZTBlODJjYTU3N2ZkNDZiZDQ3ZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzMWE0NzY1Y2VjOWJhZGVjNjJlNWZjODZiM2FiODA0YmMwOGM3MTRjZGE1MDIyNGU0Y2RjYzQzODM0OTk1ODQifQ"
+          "resource": "repo://src/test/java/com/ldiamond/archunittest/TestArchitectureUnitTest.java#L354-L361",
+          "version": "repo-lines-v1:sha256:b39476efad9465246419b5c6c611bb512d624704dff9bbc11f838b9e79506920:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE2ZmE1YWFiOTlkMzJiNTJiMGE0NjQyZjMxNTYxNWZlOWU4ODcwYzA3ZjkyZmEwYzBlODhlNWYxY2QzMDM4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRlNmU3YmYwYWY4MDQzMmFmMGVmNTUzNGNkZTIxMjBiOTFiZjE4NmRlOTllMGU4MmNhNTc3ZmQ0NmJkNDdkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmNjMjIxNTNjYmIxMWNmOGMyZWI3ODNiNWE4MGFlMTE4Y2NkYjk5YjJkY2Q5MDUyODg1NTYwMTUzNzJlZmZjZSJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-11T00:10:59.877Z"
+    "at": "2026-12-22T01:59:17.461Z"
   }
 }

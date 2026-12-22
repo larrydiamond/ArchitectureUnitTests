@@ -1,11 +1,8 @@
 ---
 type: reference
 title: Rule Catalog
-description: All 43 ArchitectureRule constants grouped by their RuleCategory, with how each group matches code, the version that introduced it, and the conventions every rule follows.
+description: All 44 ArchitectureRule constants grouped by their RuleCategory, with how each group matches code, the version that introduced it, and the conventions every rule follows.
 tags: [rules, catalog, archunit, spring, jpa]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-11T00:10:59.877Z
 sources:
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
@@ -13,12 +10,15 @@ sources:
     resource: repo://src/main/java/com/ldiamond/archunittest/ArchitectureRule.java
   - id: openwiki-source-5dfbec51b06d906a562db667
     resource: repo://src/main/java/com/ldiamond/archunittest/RuleCategory.java
-generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:59:17.461Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:59:17.461Z
 ---
 
 # Rule Catalog
 
-`ArchitectureRule` declares 43 constants. Each wraps one ArchUnit `ArchRule` and declares a category, the version that introduced it, and tags (see [Rule Metadata and the Rules Tree Report](../architecture/rule-metadata-and-tree.md)). The README's "What architecture tests do we have today?" table lists every constant with a one-line description and "(Since x.y)". `./gradlew rulesTree` generates a browsable version of this catalog. This page groups the rules by category and explains how they match.
+`ArchitectureRule` declares 44 constants. Each wraps one ArchUnit `ArchRule` and declares a category, the version that introduced it, and tags (see [Rule Metadata and the Rules Tree Report](../architecture/rule-metadata-and-tree.md)). The README's "What architecture tests do we have today?" table lists every constant with a one-line description and "(Since x.y)". `./gradlew rulesTree` generates a browsable version of this catalog. This page groups the rules by category and explains how they match.
 
 ## By category
 
@@ -45,7 +45,7 @@ generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
 | Layering › By package name | `SPRING_BOOT_SERVICES_SHOULD_NOT_CALL_CONTROLLERS`, `SPRING_BOOT_REPOSITORIES_SHOULD_NOT_CALL_CONTROLLERS`, `SPRING_BOOT_REPOSITORIES_SHOULD_NOT_CALL_SERVICES` | Classes in `..service..`/`..repository..` must not depend on `..controller..`/`..service..` | 2.0.0 |
 | Layering › By stereotype annotation | `SPRING_BOOT_SERVICES_SHOULD_NOT_CALL_CONTROLLER_METHODS`, `SPRING_BOOT_REPOSITORIES_SHOULD_NOT_CALL_CONTROLLER_METHODS`, `SPRING_BOOT_REPOSITORIES_SHOULD_NOT_CALL_SERVICE_METHODS` | `@Service`/`@Repository` classes must not depend on `@Controller`/`@Service` classes | 2.0.0 |
 | Web endpoints | `SPRING_BOOT_REQUESTMAPPING_CONTROLLER`, `SPRING_BOOT_GETMAPPING_CONTROLLER`, `SPRING_BOOT_POSTMAPPING_CONTROLLER` | Mapping-annotated methods must be declared in a `@RestController` **or** `@Controller` class | 4.0.0 |
-| Proxy pitfalls | `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC`, `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS` | `@Async` methods must be public; methods with any of nine proxied annotations must not be called from the same class | 5.1.0 |
+| Proxy pitfalls | `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC`, `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS`, `SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC` | `@Async` methods must be public; methods with any of nine proxied annotations must not be called from the same class; methods with any of 22 proxied annotations must not be `private`, `final` or `static` | 5.1.0, 6.0.0 |
 
 ### Persistence & API boundaries
 
@@ -70,7 +70,7 @@ generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
 
 **ArchUnit general coding rules.** These wrap the matching `GeneralCodingRules` constants, so their behaviour and messages come from the ArchUnit version the library is built against (pinned, currently 1.5.1). Only the field-injection rule adds `allowEmptyShould(true)`.
 
-**Naming.** `RESTATE_ISNOT_METHODS_AS_POSITIVE` is written as "no methods matching `isNot…` should have names starting with `isNot`". The condition always holds for the selected methods, so any `isNotX` method is a violation. `RENAME_IS_FIELDS` applies to fields of every type, not just booleans. `IS_METHODS_RETURN_PRIMITIVE_BOOLEAN` uses a custom predicate (see [Custom Conditions](custom-conditions.md#primitive-boolean-predicate)).
+**Naming.** `RESTATE_ISNOT_METHODS_AS_POSITIVE` is written as "no methods should have name matching `isNot[A-Z][a-zA-Z]+`", so any `isNotX` method is a violation. ArchUnit matches the whole name, so `isNothing` and `isNotA1` aren't flagged. `RENAME_IS_FIELDS` applies to fields of every type, not just booleans. `IS_METHODS_RETURN_PRIMITIVE_BOOLEAN` uses a custom predicate (see [Custom Conditions](custom-conditions.md#primitive-boolean-predicate)).
 
 **Null safety.** The four rules differ only in which `@Nullable` they recognise: `jakarta.annotation`, `javax.annotation`, `org.jspecify.annotations` or `org.springframework.lang` (which Spring 7 deprecates in favour of JSpecify). JSpecify's annotation is a type-use annotation, so that rule reads it by reflection; see [Custom Conditions](custom-conditions.md#type-use-annotation-predicate-jspecify-nullable).
 
@@ -78,7 +78,7 @@ generated: { by: "claude-code", at: "2026-12-11T00:10:59.877Z" }
 
 **Spring layering.** The two sets overlap on purpose: one works for projects that organize packages by layer, the other for projects that use stereotype annotations. Both sets run unless excluded.
 
-**Spring proxy pitfalls.** These catch code that compiles but where Spring's proxy-based behaviour (transactions, caching, async, method security) quietly doesn't apply. `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS` replaced the earlier separate `@Cacheable` and `@Transactional` rules, and allows calls through a self-injected reference. See [Custom Conditions and Predicates](custom-conditions.md).
+**Spring proxy pitfalls.** These catch code that compiles but where Spring's proxy-based behaviour (transactions, caching, async, method security) quietly doesn't apply. `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS` replaced the earlier separate `@Cacheable` and `@Transactional` rules, and allows calls through a self-injected reference. `SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC` catches annotated methods the CGLIB proxy can't override, across a wider list that includes retry, method-security and Micrometer annotations; a private `@Async` method is reported by both it and the `@Async` rule. See [Custom Conditions and Predicates](custom-conditions.md).
 
 **JPA ↔ REST coupling.** The aim is to stop database table layouts from defining API response shapes; endpoints should return DTOs. Only `@GetMapping`, `@PostMapping` and `@RequestMapping` are covered; `@PutMapping`, `@DeleteMapping` and `@PatchMapping` aren't.
 

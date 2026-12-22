@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c86c45c34009cdf8f68f51078bdbd6e3b43634dcd743e3ed04882cbfa5234518",
+  "pageVersion": "sha256:a3d44b30399faea548d228472f925ff71bf297c10cbea3c9c4a1378d82c60940",
   "claims": [
     {
       "id": "claim_df3aedef5ccf4ab896c715663afc4e7e",
@@ -24,21 +24,21 @@
     },
     {
       "id": "claim_6ba52fa512054d95a730d9023e8b02bc",
-      "statement": "Publishing targets a local build/repo directory and Sonatype OSSRH, choosing the snapshot or release staging URL depending on whether the version ends in SNAPSHOT, with credentials from Gradle properties or OSSRH_USERNAME/OSSRH_PASSWORD.",
+      "statement": "The mavenJava publication is published only to two local directory repositories, myRepo at build/repo and centralStaging at build/central-staging; there is no remote (OSSRH) repository.",
       "evidence": [
         {
-          "resource": "repo://build.gradle#L221-L244",
-          "version": "repo-lines-v1:sha256:393047da3b12b6017045d896ce8199f6a6b751559ac00f0564e549779da7a810:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YTEwYjRhYWVkNjEyODFkNWVmMTVkZGMxMzM1ZTNhZDA0NjZlMWZmMWY4YzNmNTk5Njk3NDdlZWNlN2QzMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzNzkwMmZkYTZjOWY1NTQyNDIzMmQ4ZjU1MzAwMTg5OTgzZDJjY2M5YjdlYTU4ZjkyYzc0ODlhNTBiMDY5MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgifQ"
+          "resource": "repo://build.gradle#L223-L271",
+          "version": "repo-lines-v1:sha256:1827f3f6b72f9aa58fe0da7bbf8761988d32df3f978eeeabb97e28a09624a3c9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwYzAzOGZjNTQyNjc0YWM0ZjU5OWZkMTlhYWNiYjQ0MGU5MmQxN2E4YTlmYTg3MzE2ZWQ2ODBkMTM1Y2EyNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4YWE0OTFiMTQzYzkyNTkwZjM3OWU4M2YwNmRhZTY0ODZlMGEwZDFiMGY1YjgyNDNhN2M3YTY0M2MzOWQ5YjYifQ"
         }
       ]
     },
     {
       "id": "claim_6dbd33d428924972b10b7bfa5662adaa",
-      "statement": "Artifact signing is commented out in build.gradle and must be re-enabled for release builds.",
+      "statement": "GPG signing of the mavenJava publication with useGpgCmd() is configured only when a requested task name contains centralBundle, so other builds do not need gpg.",
       "evidence": [
         {
-          "resource": "repo://build.gradle#L280-L292",
-          "version": "repo-lines-v1:sha256:4eb26062972367cb196ed2e7d9a630708adf574e0535982a5d3f6062557b1001:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjY2M1ZThhOWE3YWQ2MDhhMDRmMjQyNTMwMzQ1Njk0YmQ3MTUwYmQ3MzMxNTUxMzI4NDE0MmI2YTM5YmE0YjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmMjkxYzdjZTkxOWY0NjU0ZjY2ZTk0ZjY1NDdkMzQyYzU0MWQ2MGZlMjUwNTNjZTEyODc3NDcxN2QwMGFmMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://build.gradle#L278-L284",
+          "version": "repo-lines-v1:sha256:6b216f4058b6b090a8d88a31c2c7270a5a819c400c6ee062541a349b7a85817b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQyNTJhMmJiNTEwNDFkNzdjNzZjN2ZiMTQ0OTgzYzk0ZTc5ZTUwZjkxZDlhY2Y3NDUzOTUxNGJhNGZlY2FmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWY1NTAwYmZiYTIwYzE3NmYzYzkyODJjMTdiNDRiNGE5ZDEyNDJlYzc4ODljZWJjOWNmZWM3MjY3ZjBjNGEyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTNhZDUzNjc2YTdiNGQ4YmFkNmQ5NTBiNTlmZDFiNzlmOGUwNTVmOTM1ZTNlMWVkNjk3NjYwMjFjYmM0YWY4MiJ9"
         }
       ]
     },
@@ -47,8 +47,8 @@
       "statement": "The OpenRewrite plugin is pinned to 7.39.0, declared with apply false, and applied with its recipe dependencies and curated recipe list only when a requested task name contains 'rewrite'.",
       "evidence": [
         {
-          "resource": "repo://build.gradle#L151-L219",
-          "version": "repo-lines-v1:sha256:71af9885d503ac47adfe2b2ec7556dd90a5ebc2e1bc6ea40566311889a11ded7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkODhkYWVlMGM4ZDAxMmJjZjdmMjNkZGZiZjliMWJhODRmOThhYWE5NDdjZTZmM2Y0YTlmMzVlNWFjMzAxNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkOTc0NmYyM2JhZjJiYjRiNjFhMjI2YTg0OThiN2E2OGU1YWI1ZmNkZmEzNTczYTU4NTE0YzRlMGY0ODhjY2MifQ"
+          "resource": "repo://build.gradle#L151-L221",
+          "version": "repo-lines-v1:sha256:46fa1c4cd980539e1dacb74cb23851a8b27e42455007e49145b69aea507b2c4e:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkODhkYWVlMGM4ZDAxMmJjZjdmMjNkZGZiZjliMWJhODRmOThhYWE5NDdjZTZmM2Y0YTlmMzVlNWFjMzAxNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjMjUxNTBjZDExNDc2NzJhZjI4ZTFjNTQwNGVhNzA3MDU2MDkxZDgxMzA4NWYxMDg4NDBhMWViNjBlNDc3ZmEifQ"
         },
         {
           "resource": "repo://build.gradle#L8-L9",
@@ -105,32 +105,28 @@
       ]
     },
     {
-      "id": "claim_7aa4c235f43e40a0bbd791e7a6fc7ddc",
-      "statement": "isReleaseVersion checks for an upper-case SNAPSHOT suffix, so the lower-case version 6.0.0_snapshot is treated as a release version for OSSRH publishing.",
+      "id": "claim_8e4a56dcf54a485f859354c074d2d726",
+      "statement": "The centralBundle Zip task wipes build/central-staging, publishes the mavenJava publication there, and zips it to build/distributions/architectureunittests-<version>-central-bundle.zip, excluding maven-metadata.xml files, for upload to the Maven Central Publisher Portal.",
       "evidence": [
         {
-          "resource": "repo://build.gradle#L16-L16",
-          "version": "repo-lines-v1:sha256:0db52273d26f5d745383f494a40857643040f7ef11bc01c02d59e125b30d3946:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGRiNTIyNzNkMjZmNWQ3NDUzODNmNDk0YTQwODU3NjQzMDQwZjdlZjExYmMwMWMwMmQ1OWUxMjViMzBkMzk0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGRiNTIyNzNkMjZmNWQ3NDUzODNmNDk0YTQwODU3NjQzMDQwZjdlZjExYmMwMWMwMmQ1OWUxMjViMzBkMzk0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgxMWU5MmJiNjBmZDgwZmFmNDFlODllZGNkNjQ0OTc1ZTQ2ZjU2ZmNmNzE3MDE5MDY3N2JhYjJkZjgxYzkyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA4ODM5NzU5YWY4ZmYxYWFmNDI0N2QxNjA2ODdiMTU2Yjg5MWIzNWU5NWEwNWIzNTRhODBmYjY3ZjkzNmI5YiJ9"
-        },
-        {
-          "resource": "repo://build.gradle#L221-L238",
-          "version": "repo-lines-v1:sha256:bc5cc3da14ac95431d0a087f1311e134827aa942ad92d35f749dcdcdca6c571e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YTEwYjRhYWVkNjEyODFkNWVmMTVkZGMxMzM1ZTNhZDA0NjZlMWZmMWY4YzNmNTk5Njk3NDdlZWNlN2QzMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4MGJlMmFiOTk3M2NmYjc4OTI3Yjc0NzU5ZDRhY2E4N2U4ZDM4ZjY4NGFjZWUxMWU0OGZlNmYzNDI5NjBjZDUifQ"
+          "resource": "repo://build.gradle#L286-L312",
+          "version": "repo-lines-v1:sha256:fcd32857673a32cb5030fda1573e9057e0055097cd5a0dc2d60dbc4f60b7e1bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlMTQ3MmIwNmJmN2NhNDliZGRiMTM4ZWI5NWY3ZDU0MmM5MWY4YzFkMjcyOGYxN2M4YjA3ODJhY2M0N2M1NTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
-      "id": "claim_a2303b5703824aafbbf825b07d370d10",
-      "statement": "Release signing and the sign task dependencies are inside a block comment and must be re-enabled to publish a release.",
+      "id": "claim_910f75f135394463bf3be795b4be0c95",
+      "statement": "centralBundle fails with a GradleException when the version contains 'snapshot' in any case, because Maven Central does not accept snapshot versions.",
       "evidence": [
         {
-          "resource": "repo://build.gradle#L281-L292",
-          "version": "repo-lines-v1:sha256:f588eecf27d3b68139da9472e41f6bfb43218c37ab102df35a33b6b49b44a162:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYzgyYzQ5MDdkNmM5MzkyMzM1ZjhjNjZjNjk2ZTA2NzM3MTBjY2M3MGYwYTQ0OThjNzk4Zjg1ZGM4MTI2ZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjY2M1ZThhOWE3YWQ2MDhhMDRmMjQyNTMwMzQ1Njk0YmQ3MTUwYmQ3MzMxNTUxMzI4NDE0MmI2YTM5YmE0YjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://build.gradle#L297-L312",
+          "version": "repo-lines-v1:sha256:3abaf0911b120f878ff0d665de1ac5df89dc3a8c89bd605f8fb28248f420e734:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNDk0MTNiOWI4ZDBkMzg5NDJjMzQ0ZGNkOTMyMDgyM2ViMWY4OWM2NDhmYjQ5OTI0YzAwMWEzYTcxMDI0ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiM2U4YTRhNzFiN2E1ODVlMDgwOWI3MWNkY2ViODcxNjlhMmVmNjU3ZTUxNmRkMWUyZjEwZWM4NWI5MGI4M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-11T00:10:59.877Z"
+    "at": "2026-12-22T01:59:17.461Z"
   }
 }
