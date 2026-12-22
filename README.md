@@ -35,14 +35,14 @@ To use the ArchUnit Easy Access Java Library in your project, include the follow
 <dependency>
     <groupId>com.ldiamond</groupId>
     <artifactId>architectureunittests</artifactId>
-    <version>5.1.0</version>
+    <version>6.0.0</version>
 </dependency>
 ```
 
 or in your `build.gradle`:
 
 ```gradle
-testImplementation 'com.ldiamond:architectureunittests:5.1.0'
+testImplementation 'com.ldiamond:architectureunittests:6.0.0'
 ```
 
 or
